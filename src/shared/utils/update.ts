@@ -52,10 +52,10 @@ export async function canAutoUpdateCheck() {
 
 // Keys a major update's data reset should carry across relaunch, e.g. so the changelog still
 // shows and the user isn't re-flagged as first-time. These are the rewrite's own current key
-// names (`sgi-theme`/`closeToTrayNotified`, see `theme/applyTheme.ts`/`useTitlebar.ts`) - not
+// names (`moonly-theme`/`closeToTrayNotified`, see `theme/applyTheme.ts`/`useTitlebar.ts`) - not
 // `main`'s old ones, which this app no longer reads under those names at all.
 const KEYS_TO_PRESERVE = [
-  'sgi-theme',
+  'moonly-theme',
   'closeToTrayNotified',
   'seenNotifications',
   'dismissedBanners',

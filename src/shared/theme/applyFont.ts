@@ -5,7 +5,7 @@ import { FONT_CSS_VARS, FONT_SIZE_SCALE } from './font'
 // `useFont.ts` keeps current) so the first paint already shows the right font instead of flashing
 // `inter` before the async settings load resolves. Mirrors `applyTheme.ts`'s `THEME_STORAGE_KEY`
 // exactly.
-export const FONT_STORAGE_KEY = 'sgi-font'
+export const FONT_STORAGE_KEY = 'moonly-font'
 
 // Writes (or clears) `--font-sans`'s inline override on `<html>`, plus `--font-size-scale` for any
 // font with a `FONT_SIZE_SCALE` correction (see that map's own comment in font.ts). Inline styles

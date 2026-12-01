@@ -254,7 +254,7 @@ mod tests {
 
     #[test]
     fn parses_every_account_in_order_with_case_insensitive_keys() {
-        let dir = std::env::temp_dir().join(format!("sgi-vdf-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("moonly-vdf-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("loginusers.vdf");
         std::fs::write(&path, SAMPLE_VDF).unwrap();
@@ -284,7 +284,7 @@ mod tests {
 	"76561198158912649"
 	{
 		"AccountName"		"probablyragiing"
-		"PersonaName"		"zevnda"
+		"PersonaName"		"moonly"
 		"RememberPassword"		"1"
 		"WantsOfflineMode"		"0"
 		"SkipOfflineModeWarning"		"0"
@@ -307,7 +307,7 @@ mod tests {
     #[test]
     fn treats_auto_login_as_most_recent_when_legacy_keys_are_absent() {
         let dir =
-            std::env::temp_dir().join(format!("sgi-vdf-autologin-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("moonly-vdf-autologin-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("loginusers.vdf");
         std::fs::write(&path, AUTO_LOGIN_ONLY_VDF).unwrap();
@@ -331,7 +331,7 @@ mod tests {
     #[test]
     fn reads_each_accounts_timestamp_and_treats_zero_as_unknown() {
         let dir =
-            std::env::temp_dir().join(format!("sgi-vdf-timestamp-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("moonly-vdf-timestamp-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("loginusers.vdf");
         std::fs::write(
@@ -372,8 +372,10 @@ mod tests {
 
         assert_eq!(account_name, "probablyragiing");
 
-        let dir =
-            std::env::temp_dir().join(format!("sgi-vdf-autologin-update-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "moonly-vdf-autologin-update-{}",
+            std::process::id()
+        ));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("loginusers.vdf");
         std::fs::write(&path, &updated).unwrap();
@@ -408,7 +410,8 @@ mod tests {
 
         // Re-parse the rewritten content to confirm the flags actually flipped, rather than just
         // checking for substrings that could coincidentally match.
-        let dir = std::env::temp_dir().join(format!("sgi-vdf-update-test-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("moonly-vdf-update-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("loginusers.vdf");
         std::fs::write(&path, &updated).unwrap();

@@ -117,7 +117,7 @@ namespace SteamUtility.Core.Services
         private static string BuildCacheFilePath()
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            var dir = Path.Combine(appData, "com.zevnda.steam-game-idler", "cache");
+            var dir = Path.Combine(appData, "com.moonly.idle", "cache");
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, "game-whitelist.json");
         }

@@ -7,7 +7,7 @@ import { useSessionStore } from '@/shared/stores/sessionStore'
 
 // Opens by itself when the active account pauses because another Steam session on it (usually the
 // user's real Steam client) started playing a game, and closes by itself once it resumes - so
-// someone who never looked at the app (e.g. SGI running on a remote server) comes back to a normal
+// someone who never looked at the app (e.g. Moonly Idle running on a remote server) comes back to a normal
 // window, not a stale popup. Purely informational, unlike ReauthModal: nothing to reconnect, the
 // daemon/Rust host resume everything on their own (see src-tauri/src/steam_agent/playing.rs).
 // Closing it only hides it for the rest of *this* pause (playingSessionStore's `dismissed`); the

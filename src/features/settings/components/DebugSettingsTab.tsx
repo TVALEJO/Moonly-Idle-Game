@@ -14,7 +14,7 @@ type LibraryRunDirection = 'lock' | 'unlock'
 // Each log level as a colored icon instead of a text column, to give Message more width.
 // Decorative only (`aria-hidden`, no label or tooltip) - a deliberate trade-off for a compact
 // developer-facing log view. DEBUG/TRACE share one icon: they're filtered out at the default
-// `info` level and only appear with a custom `STEAM_GAME_IDLER_LOG` filter.
+// `info` level and only appear with a custom `MOONLY_IDLE_LOG` filter.
 const LEVEL_ICONS: Record<LogLevel, { Icon: IconType; className: string }> = {
   ERROR: { Icon: TbCircleX, className: 'text-danger' },
   WARN: { Icon: TbAlertTriangle, className: 'text-warning' },

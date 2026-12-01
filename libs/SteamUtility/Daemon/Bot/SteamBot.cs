@@ -74,7 +74,7 @@ namespace SteamUtility.Daemon.Bot
         // reconnect-in-progress as a fully-gone session. Second bool: whether the server
         // force-logged this client off *terminally* - EResult.LogonSessionReplaced (a second client
         // of the same logon type, e.g. another SteamKit2-based client on the same machine, no
-        // game-playing involved at all - confirmed by real-world testing: two SGI instances signed
+        // game-playing involved at all - confirmed by real-world testing: two Moonly Idle instances signed
         // into the same account with nothing idling on either side kicked each other in a tight ~2s
         // loop). Reconnecting there would just restart that fight, so it never auto-reconnects.
         //

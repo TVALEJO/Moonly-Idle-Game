@@ -23,7 +23,7 @@ type ReconnectPhase =
 
 // Re-establishes one specific already-known agent-mode account's session (flagged by
 // agentReauthStore after its session was replaced by another client of the same kind - usually a
-// second SGI instance; the user merely playing a game on their real Steam client never lands here,
+// second Moonly Idle instance; the user merely playing a game on their real Steam client never lands here,
 // that only pauses automation, see PlayingElsewhereModal) via `agent_login_with_token`, the same
 // saved-refresh-token resume every account already uses on app boot (useSessionBootstrap.ts's
 // `resumeAccount`), rather than asking for a password again: the daemon process for this account

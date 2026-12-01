@@ -51,11 +51,11 @@ const LOG_POLL_INTERVAL_MS = 1000
 
 // Session/identity-adjacent keys deliberately left out of an exported settings snapshot - mirrors
 // `main`'s ExportSettings.tsx excluding `apiKey`/`steamCookies` for the same "don't leak
-// account-identifying data into a bug-report paste" reason. `sgi.session.accounts` isn't a
+// account-identifying data into a bug-report paste" reason. `moonly.session.accounts` isn't a
 // "setting" anyway (it's login state, already covered by `account`/`isPortable` context above it).
 const EXCLUDED_LOCAL_STORAGE_KEYS = [
-  'sgi.session.accounts',
-  'sgi.session.account',
+  'moonly.session.accounts',
+  'moonly.session.account',
   'licenseKey',
   'cachedSubscription',
 ]

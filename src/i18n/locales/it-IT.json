@@ -92,10 +92,6 @@
       "title": "Avviso",
       "description": "Steam è chiuso. Riavvia Steam per continuare."
     },
-    "banner": {
-      "pastDue": "Il tuo abbonamento PRO è scaduto. Aggiorna il metodo di pagamento per evitare di perdere l'accesso.",
-      "manageSubscription": "Gestisci abbonamento"
-    },
     "badges": {
       "beta": "Beta"
     },
@@ -104,10 +100,6 @@
       "queue": "Coda",
       "overview": "Panoramica",
       "details": "Dettagli"
-    },
-    "connect": {
-      "automaticTab": "Automatico",
-      "manualTab": "Manuale"
     },
     "sort": {
       "nameAsc": "Nome (A-Z)",
@@ -119,11 +111,11 @@
   "versionPolicy": {
     "outdated": {
       "title": "Aggiornamento consigliato",
-      "description": "Questa versione di Steam Game Idler smetterà presto di funzionare. Aggiorna ora per continuare a usare l'app senza interruzioni."
+      "description": "Questa versione di Moonly Idle smetterà presto di funzionare. Aggiorna ora per continuare a usare l'app senza interruzioni."
     },
     "unsupported": {
       "title": "Aggiornamento necessario",
-      "description": "Questa versione di Steam Game Idler non è più supportata. Aggiorna all'ultima versione per continuare a usare l'app."
+      "description": "Questa versione di Moonly Idle non è più supportata. Aggiorna all'ultima versione per continuare a usare l'app."
     },
     "currentVersion": "La tua versione: {{version}}",
     "installUpdate": "Installa aggiornamento",
@@ -133,21 +125,10 @@
   "update": {
     "downloading": "Download dell'aggiornamento..."
   },
-  "legacyInstall": {
-    "title": "Rimuovere i vecchi file?",
-    "description": "Gli aggiornamenti non richiedono più i permessi di amministratore. La versione precedente ha lasciato alcuni file: Windows chiederà il permesso un'ultima volta per rimuoverli. Le attività in esecuzione non verranno interrotte.",
-    "remove": "Rimuovi",
-    "removed": "Vecchi file rimossi",
-    "declined": "I vecchi file non sono stati rimossi",
-    "failed": "Impossibile rimuovere i vecchi file"
-  },
   "toast": {
     "checkUpdate": {
       "none": "Hai già la versione più recente",
       "error": "Impossibile controllare gli aggiornamenti. Riprova."
-    },
-    "paypalCheckout": {
-      "error": "Impossibile avviare il checkout PayPal. Riprova."
     }
   },
   "notifications": {
@@ -173,7 +154,6 @@
     "guide": "Documentazione",
     "issue": "Segnala un problema",
     "feature": "Richiedi una funzionalità",
-    "joinDiscord": "Unisciti al nostro Discord",
     "changelog": "Registro delle modifiche",
     "update": "Controlla aggiornamenti"
   },
@@ -181,8 +161,7 @@
     "star": "Aggiungi una stella su GitHub"
   },
   "titlebar": {
-    "closeToTrayNotification": "Steam Game Idler continuerà a funzionare in background",
-    "helpDesk": "Servizio assistenza",
+    "closeToTrayNotification": "Moonly Idle continuerà a funzionare in background",
     "updateReady": "Aggiornamento pronto"
   },
   "tray": {
@@ -191,131 +170,6 @@
     "update": "Controlla aggiornamenti..",
     "quit": "Esci",
     "noUpdates": "Nessun aggiornamento disponibile"
-  },
-  "proMode": {
-    "hero": {
-      "headline": "Sblocca più funzionalità",
-      "subtext": "Le funzionalità principali di SGI sono <1>gratuite</1> e <3>lo saranno sempre</3>. PRO esiste esclusivamente per gli utenti che desiderano supportare lo sviluppo continuo di SGI: le funzionalità extra sono il nostro modo per dirti <5>grazie</5> per il tuo supporto.",
-      "viewTiers": "Visualizza piani PRO",
-      "startingAt": "A partire da ${{price}}/mese · Annulla quando vuoi"
-    },
-    "section": {
-      "topFeatures": "Funzionalità principali",
-      "seeAllFeatures": "Scopri tutte le funzionalità",
-      "chooseTier": "Scegli il tuo piano",
-      "comparePlans": "Confronta piani",
-      "faq": "FAQ"
-    },
-    "cards": {
-      "adFree": {
-        "title": "Esperienza senza annunci",
-        "description": "Usa SGI senza pubblicità per un'interfaccia completamente pulita e senza distrazioni."
-      },
-      "themes": {
-        "title": "Temi esclusivi",
-        "description": "Personalizza SGI con temi colore esclusivi e temi animati originali."
-      },
-      "customBackground": {
-        "title": "Immagine di sfondo personalizzata"
-      },
-      "customFont": {
-        "title": "Font personalizzati"
-      },
-      "liveSupport": {
-        "title": "Supporto live in tempo reale",
-        "description": "Salta la coda: chatta direttamente con lo sviluppatore tramite il servizio assistenza nell'app e ricevi supporto in tempo reale."
-      },
-      "credentials": {
-        "title": "Recupero automatico delle credenziali di Steam"
-      },
-      "multiAccount": {
-        "title": "Supporto multi-account",
-        "description": "Accedi e gestisci più account Steam contemporaneamente."
-      },
-      "autoFarmCards": {
-        "title": "Monitoraggio carte",
-        "description": "SGI monitora la tua libreria e avvia automaticamente la raccolta per qualsiasi gioco con carte ancora disponibili."
-      },
-      "gamesList": {
-        "title": "Aggiornamenti automatici dell'elenco dei giochi",
-        "description": "Il tuo elenco dei giochi si aggiorna automaticamente ogni 15 minuti mentre aggiungi e giochi nuovi titoli."
-      },
-      "multipleUnlockerGames": {
-        "title": "Sblocca obiettivi per più giochi",
-        "description": "Sblocca obiettivi per più giochi contemporaneamente in Sblocco obiettivi, invece di uno alla volta."
-      },
-      "freeGames": {
-        "title": "Riscatto dei giochi gratuiti",
-        "description": "Riscatta automaticamente i giochi gratuiti su Steam appena diventano disponibili: non perderti mai un titolo gratis."
-      },
-      "sellDupes": {
-        "title": "Vendi oggetti duplicati",
-        "description": "Metti facilmente in vendita tutti gli oggetti duplicati dell'inventario con un solo clic."
-      },
-      "customPresence": {
-        "title": "Stato Steam personalizzato"
-      }
-    },
-    "tier": {
-      "mostPopular": "Più popolare",
-      "perMonth": "/mese",
-      "everythingInCasualPlus": "Tutto ciò che è incluso in Casual, più",
-      "currentPlan": "Piano attuale",
-      "continueWithStripe": "Stripe",
-      "continueWithPaypal": "PayPal",
-      "processing": "Elaborazione...",
-      "cancelAnytime": "Annulla quando vuoi",
-      "casual": {
-        "name": "Casual",
-        "discordRole": "Ruolo PRO su Discord",
-        "multiAccount": "3 account contemporanei",
-        "multipleUnlockerGames": "Sblocca 3 giochi contemporaneamente"
-      },
-      "gamer": {
-        "name": "Gamer",
-        "freeGames": "Riscatto automatico dei giochi gratuiti",
-        "sellDupes": "Vendi oggetti duplicati dell'inventario",
-        "importTimings": "Importa tempistiche di sblocco obiettivi",
-        "multipleUnlockerGames": "Sblocca 32 giochi contemporaneamente",
-        "multiAccount": "10 account contemporanei"
-      }
-    },
-    "faq": {
-      "subscriptionNotActivated": {
-        "q": "Ho acquistato PRO ma il mio abbonamento non è attivo?",
-        "a": "Dopo aver completato il pagamento, riceverai un'email con la chiave di licenza. Apri l'app, vai in Impostazioni → Abbonamento, incolla la chiave nel campo di input e fai clic su Attiva. Se riscontri ancora problemi, contattaci tramite il servizio assistenza in alto a destra nell'app oppure all'indirizzo contact@steamgameidler.com."
-      },
-      "transferDevice": {
-        "q": "Come trasferisco la mia chiave di licenza su un nuovo dispositivo?",
-        "a": "La tua chiave di licenza è associata a un dispositivo alla volta. Per trasferirla, apri l'app sul nuovo dispositivo, vai in Impostazioni → Abbonamento, inserisci la chiave di licenza e fai clic su Attiva. Un messaggio ti chiederà di confermare il trasferimento. Una volta confermato, il nuovo dispositivo sarà attivo e il dispositivo precedente perderà l'accesso al prossimo avvio. Se hai reinstallato l'app sulla stessa macchina, non serve alcun trasferimento: il dispositivo viene riconosciuto tramite il suo ID hardware."
-      },
-      "cancel": {
-        "q": "Come annullo il mio abbonamento?",
-        "a": "Vai in Impostazioni → Abbonamento → Gestisci abbonamento e segui le istruzioni di annullamento. Dopo l'annullamento, manterrai l'accesso ai vantaggi PRO fino alla fine del periodo di fatturazione attuale."
-      },
-      "switchTier": {
-        "q": "Posso passare da un piano all'altro?",
-        "a": "Sì. Annulla l'abbonamento attuale e poi abbonati di nuovo al piano desiderato seguendo la procedura standard."
-      },
-      "invoices": {
-        "q": "Dove trovo fatture e ricevute?",
-        "a": "Riceverai una ricevuta via email dopo l'abbonamento. Per la cronologia completa dei pagamenti, vai in Impostazioni → Abbonamento → Gestisci abbonamento."
-      },
-      "refund": {
-        "q": "Qual è la politica di rimborso?",
-        "a": "Gli abbonamenti PRO sono considerati donazioni e in genere non sono rimborsabili. I rimborsi vengono valutati caso per caso. Contattaci tramite il servizio assistenza in alto a destra nell'app oppure all'indirizzo contact@steamgameidler.com."
-      },
-      "chargeback": {
-        "q": "Cosa succede se apro una contestazione di addebito?",
-        "a": "Le contestazioni di addebito fraudolente hanno un impatto significativo su questo piccolo progetto indipendente. Aprirne una senza averci contattato prima potrebbe comportare la revoca permanente dell'accesso a questa app. Se si è verificato un errore di fatturazione, siamo sempre felici di aiutarti a risolverlo il più rapidamente possibile: contattaci tramite il servizio assistenza in alto a destra nell'app oppure all'indirizzo contact@steamgameidler.com."
-      }
-    },
-    "modal": {
-      "footer": "I prezzi visualizzati sono in USD e non includono tasse e commissioni di conversione valuta, che possono variare in base alla tua posizione e al metodo di pagamento."
-    },
-    "comparisonTable": {
-      "learnMoreFeatures": "Scopri di più su ogni funzionalità"
-    }
   },
   "auth": {
     "landing": {
@@ -374,19 +228,10 @@
         "launchFailed": "Impossibile avviare il client Steam.",
         "summaryUnavailable": "Impossibile caricare i dettagli dell'account al momento."
       }
-    },
-    "hero": {
-      "idle": "Idle",
-      "farm": "Raccogli",
-      "unlock": "Sblocca",
-      "claim": "Riscatta"
     }
   },
   "dashboard": {
     "sidebar": {
-      "goPro": {
-        "title": "Sblocca i vantaggi PRO"
-      },
       "nav": {
         "games": "Giochi",
         "idling": "Idle",
@@ -402,9 +247,6 @@
         "confirmDescription": "Questo fermerà l'automazione attualmente in esecuzione per {{name}} e disconnetterà l'account.",
         "error": "La pulizia all'uscita non è stata completata del tutto, ma sei uscito dall'account."
       },
-      "tier": {
-        "free": "Gratis"
-      },
       "accountSwitcher": {
         "modeAgent": "Accesso effettuato con Steam",
         "modeLocal": "Client Steam locale",
@@ -413,16 +255,14 @@
         "addAccount": {
           "trigger": "Aggiungi un altro account",
           "capReachedMax": "Hai raggiunto il numero massimo di account che possono aver effettuato l'accesso con Steam contemporaneamente.",
-          "added": "{{name}} aggiunto",
-          "capReached_one": "Il piano {{tier}} consente {{count}} account con accesso Steam alla volta. Esci da un account per aggiungerne un altro oppure fai l'upgrade per averne di più.",
-          "capReached_other": "Il piano {{tier}} consente {{count}} account con accesso Steam alla volta. Esci da un account per aggiungerne un altro oppure fai l'upgrade per averne di più."
+          "added": "{{name}} aggiunto"
         },
         "reauth": {
           "badge": "Accesso effettuato altrove",
           "modalTitle": "Accesso effettuato su un altro dispositivo",
           "modalDescription": "{{account}} ha effettuato l'accesso su un altro dispositivo, quindi la sua automazione è stata messa in pausa. Accedi di nuovo per continuare.",
           "reconnect": "Riconnetti",
-          "sessionReplacedExplainer": "Di solito succede quando un'altra istanza di Steam Game Idler, o uno strumento simile, accede a questo account. Riconnettendoti qui, disconnetterai l'altra istanza.",
+          "sessionReplacedExplainer": "Di solito succede quando un'altra istanza di Moonly Idle, o uno strumento simile, accede a questo account. Riconnettendoti qui, disconnetterai l'altra istanza.",
           "useDifferentMethod": "Usa un metodo di accesso diverso",
           "sessionEnded": {
             "badge": "Accesso richiesto",
@@ -526,10 +366,6 @@
         "title": "Giochi gratuiti disponibili!",
         "bodyOne": "{{name}} è gratis su Steam in questo momento.",
         "bodyMany": "{{count}} nuovi giochi gratuiti sono disponibili su Steam."
-      },
-      "autoRedeem": {
-        "success": "{{name}} riscattato automaticamente",
-        "failure": "Impossibile riscattare automaticamente {{name}}"
       },
       "correction": {
         "granted": "{{name}} è stato effettivamente riscattato con successo: l'avviso di errore precedente era sbagliato."
@@ -698,9 +534,6 @@
         "title": "Nessun gioco escluso",
         "description": "Aggiungi giochi dalla scheda Giochi con carte per escluderli dalla raccolta. Lascia la lista vuota per non escludere nessun gioco."
       },
-      "connect": {
-        "automaticDescription": "Accede automaticamente a Steam Community per controllare le carte."
-      },
       "progress": {
         "activeTitleReadyFarm": "Raccolta ({{count}})",
         "activeTitleBulkIdle": "Accumulo del tempo di gioco ({{count}})",
@@ -739,10 +572,6 @@
           "title": "Salta i giochi rimborsabili",
           "description": "Non raccogliere carte da un gioco finché si trova ancora nel periodo di rimborso di Steam (acquistato negli ultimi 14 giorni con meno di 2 ore di gioco)."
         },
-        "autoFarmCards": {
-          "title": "Monitora le carte disponibili",
-          "description": "Controlla periodicamente i giochi posseduti con carte rimanenti e avvia automaticamente la raccolta."
-        },
         "skipNoPlaytime": {
           "title": "Salta giochi mai avviati",
           "description": "Non raccogliere carte dai giochi con zero tempo di gioco registrato."
@@ -778,10 +607,6 @@
         "hidden": {
           "title": "Salta obiettivi nascosti",
           "description": "Non sbloccare gli obiettivi contrassegnati da Steam come nascosti."
-        },
-        "multipleGames": {
-          "title": "Più giochi insieme",
-          "description": "Lavora su un massimo di {{count}} giochi in coda contemporaneamente invece che uno alla volta."
         },
         "interval": {
           "title": "Intervallo di sblocco",
@@ -856,20 +681,12 @@
         }
       },
       "importTimings": {
-        "title": "Importa tempistiche",
-        "cardTitle": "Copia un altro giocatore",
-        "cardDescription": "Recupera e usa gli orari reali di sblocco degli obiettivi di un altro giocatore",
-        "description": "Recupera gli orari reali di sblocco obiettivi di un altro giocatore e usali per ricavare ritardi realistici per ogni obiettivo.",
-        "inputPlaceholder": "SteamID64, URL del profilo o vanity URL",
-        "importButton": "Importa",
         "errors": {
           "profilePrivate": "Il profilo è privato oppure non ha dati pubblici sugli obiettivi.",
           "noTimestamps": "Questo giocatore non ha obiettivi con timestamp di sblocco per questo gioco.",
           "notFound": "Impossibile risolvere il profilo.",
           "generic": "Impossibile importare le tempistiche al momento. Riprova. ({{code}})"
-        },
-        "success_one": "Tempistica importata per {{count}} obiettivo",
-        "success_other": "Tempistiche importate per {{count}} obiettivi"
+        }
       },
       "progress": {
         "scanning": "Controllo dei giochi in coda per trovare obiettivi da sbloccare",
@@ -923,13 +740,9 @@
       "unlockHint": "Clicca per sbloccare e mettere in vendita",
       "badgeLevel": "Livello medaglia {{level}}",
       "noBadge": "Nessuna medaglia creata",
-      "connect": {
-        "automaticDescription": "Accede automaticamente a Steam Community per caricare il tuo inventario."
-      },
       "actions": {
         "listSelected": "Vendi selezionati ({{count}})",
         "sellAll": "Vendi tutti ({{count}})",
-        "sellDupes": "Vendi duplicati",
         "removeListings": "Rimuovi inserzioni",
         "lockItem": "Blocca vendita automatica",
         "listOne": "Metti in vendita",
@@ -943,10 +756,6 @@
         "sellAll": {
           "title": "Vendere tutti gli oggetti visibili?",
           "description": "Questo recupererà un prezzo di mercato e metterà in vendita fino a {{count}} oggetti attualmente mostrati, usando la preferenza di prezzo e i limiti di vendita delle impostazioni dell'inventario. Tempo stimato: {{time}}. Lascia l'app in esecuzione fino al completamento."
-        },
-        "sellDupes": {
-          "title": "Vendere gli oggetti duplicati?",
-          "description": "Questo recupererà un prezzo di mercato e metterà in vendita fino a {{count}} oggetti duplicati (conservando una copia di ciascuno), usando la preferenza di prezzo e i limiti di vendita delle impostazioni dell'inventario. Tempo stimato: {{time}}. Lascia l'app in esecuzione fino al completamento."
         },
         "removeListings": {
           "title": "Rimuovere tutte le inserzioni attive?",
@@ -1062,10 +871,6 @@
         "closeToTray": {
           "label": "Chiudi nella tray"
         },
-        "autoUpdateGamesList": {
-          "label": "Aggiornamento automatico lista giochi",
-          "description": "Aggiorna silenziosamente l'elenco dei giochi in background, così resta aggiornato senza un aggiornamento manuale."
-        },
         "personaState": {
           "label": "Stato online",
           "description": "Scegli quale stato mostrare agli amici mentre hai effettuato l'accesso.",
@@ -1080,11 +885,6 @@
             "offline": "Offline"
           }
         },
-        "customIdleStatus": {
-          "label": "Stato personalizzato durante l'idle",
-          "description": "Sostituisce il testo \"Sta giocando a [gioco]\" che gli amici vedono durante l'idle con un messaggio personalizzato.",
-          "placeholder": "es. Raccolta carte collezionabili"
-        },
         "gamesOnly": {
           "label": "Mostra solo giochi",
           "description": "Mostra nella libreria solo i giochi posseduti e condivisi in famiglia, nascondendo DLC, colonne sonore, video e strumenti. La modifica aggiorna l'elenco dei giochi."
@@ -1092,34 +892,7 @@
         "language": {
           "label": "Lingua",
           "description": "Scegli la lingua di visualizzazione dell'app.",
-          "helpTranslate": "Aiuta a tradurre SGI"
-        }
-      },
-      "subscription": {
-        "title": "Abbonamento",
-        "status": {
-          "title": "Stato abbonamento",
-          "description": "Il tuo piano attuale e i dettagli di fatturazione.",
-          "inactive": "Inattivo",
-          "renewsOn": "Si rinnova il {{date}}",
-          "cancelsOn": "Si annulla il {{date}}",
-          "manage": "Gestisci abbonamento",
-          "upgrade": "Fai l'upgrade"
-        },
-        "licenseKey": {
-          "title": "Chiave di licenza",
-          "description": "Attiva una chiave di licenza per sbloccare le funzionalità PRO su questo dispositivo.",
-          "placeholder": "Inserisci la tua chiave di licenza",
-          "activate": "Attiva",
-          "activated": "Chiave di licenza attivata",
-          "copied": "Chiave di licenza copiata"
-        },
-        "transfer": {
-          "title": "Trasferire questa chiave di licenza?",
-          "description": "Questa chiave di licenza è già attiva su un altro dispositivo. Attivandola qui, verrà disattivata lì."
-        },
-        "errors": {
-          "activationFailed": "Impossibile attivare questa chiave di licenza. Controlla che sia corretta e riprova."
+          "helpTranslate": "Aiuta a tradurre Moonly Idle"
         }
       },
       "customization": {
@@ -1134,51 +907,6 @@
           "cover": "Copertina",
           "banner": "Banner"
         },
-        "background": {
-          "label": "Immagine di sfondo",
-          "description": "Usa un'immagine personalizzata come sfondo dell'app.",
-          "choose": "Scegli immagine",
-          "saved": "Sfondo aggiornato",
-          "cleared": "Sfondo cancellato",
-          "signatureThemeActive": "Le immagini di sfondo sono disattivate quando è attivo un tema animato originale."
-        },
-        "theme": {
-          "label": "Tema",
-          "description": "Scegli un tema colore per l'app.",
-          "saved": "Tema aggiornato",
-          "names": {
-            "default": "Predefinito",
-            "blue": "Blu",
-            "red": "Rosso",
-            "purple": "Viola",
-            "pink": "Rosa",
-            "orange": "Arancione",
-            "black": "Nero",
-            "white": "Bianco",
-            "synthwave": "Synthwave",
-            "aurora": "Aurora",
-            "nebula": "Nebulosa",
-            "terminal": "Terminale",
-            "ember": "Brace",
-            "abyss": "Abisso",
-            "sugarDay": "Sugar Day",
-            "sugarNight": "Sugar Night",
-            "sakura": "Sakura",
-            "lofiRain": "Pioggia lo-fi",
-            "fireflies": "Lucciole",
-            "holo": "Ologramma",
-            "blackHole": "Buco nero",
-            "lavaLamp": "Lampada lava",
-            "circuit": "Circuito",
-            "luxe": "Lusso",
-            "arcade": "Arcade"
-          }
-        },
-        "font": {
-          "label": "Font",
-          "description": "Scegli il font dell'app.",
-          "saved": "Font aggiornato"
-        },
         "errors": {
           "backgroundInvalid": "Impossibile usare questa immagine: controlla tipo e dimensione del file e riprova.",
           "generic": "Qualcosa è andato storto durante l'aggiornamento delle impostazioni di personalizzazione. Riprova. ({{code}})"
@@ -1187,8 +915,6 @@
       "steamCredentials": {
         "title": "Credenziali di Steam",
         "description": "Le credenziali di Steam sono necessarie per usare le funzionalità Raccolta carte e Gestione inventario.",
-        "agentModeNote": "Non necessario. Questo account accede tramite Steam e ottiene automaticamente la sua sessione Steam Community.",
-        "automaticDescription": "Accede automaticamente a Steam Community e salva qui i cookie.",
         "errors": {
           "storeIoFailed": "Impossibile leggere o scrivere le credenziali di Steam salvate.",
           "generic": "Qualcosa è andato storto durante l'aggiornamento delle credenziali di Steam. Riprova. ({{code}})"
@@ -1198,14 +924,6 @@
         "notifications": {
           "label": "Notifiche giochi gratuiti",
           "description": "Ricevi una notifica quando un nuovo gioco gratuito è disponibile su Steam."
-        },
-        "autoRedeem": {
-          "label": "Auto-riscatto giochi gratis",
-          "description": "Riscatta automaticamente per questo account i giochi gratuiti appena trovati.",
-          "signIn": "Accedi a Steam",
-          "reauthenticate": "Autenticati di nuovo",
-          "sessionEstablished": "Accesso al Negozio di Steam effettuato",
-          "sessionCleared": "Uscita dal Negozio di Steam effettuata"
         },
         "errors": {
           "ioFailed": "Impossibile leggere o scrivere le impostazioni dei giochi gratuiti di questo account.",
@@ -1317,7 +1035,7 @@
         }
       },
       "footer": {
-        "version": "Steam Game Idler v{{version}}",
+        "version": "Moonly Idle v{{version}}",
         "github": "Visualizza sorgente su GitHub"
       },
       "errors": {

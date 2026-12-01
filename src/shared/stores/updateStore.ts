@@ -19,7 +19,7 @@ interface UpdateStore {
   setShowChangelog: (value: boolean) => void
   // This launch's first update check has finished without starting an install (nothing found,
   // skipped, or failed). An install never gets here: it ends with the app restarting. Lets
-  // anything that shouldn't appear over an imminent restart (LegacyInstallPrompt) wait for it.
+  // anything that shouldn't appear over an imminent restart wait for it.
   initialCheckSettled: boolean
   setInitialCheckSettled: (value: boolean) => void
 }

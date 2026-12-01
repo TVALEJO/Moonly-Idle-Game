@@ -9,7 +9,7 @@ import { create } from 'zustand'
 
 export type GameCardStyle = 'cover' | 'banner'
 
-const STORAGE_KEY = 'sgi-game-card-style'
+const STORAGE_KEY = 'moonly-game-card-style'
 
 // Height as a share of width, and the narrowest a card gets before the grid drops a column. The CSS
 // side of these (`--game-card-*` in globals.css) must match, since skeletons and non-virtualized

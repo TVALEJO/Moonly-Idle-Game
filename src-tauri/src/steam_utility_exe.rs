@@ -142,7 +142,7 @@ fn resolve_steam_utility(mut base_dir: PathBuf) -> AppResult<PathBuf> {
 
 /// `current_exe()`-relative lookup - correct for every Windows build (NSIS install and the
 /// portable zip both keep `libs/` sitting next to the `.exe`) and for a dev build on every
-/// platform (`libs/*` lands next to `target/debug/steam-game-idler` too). Only ever reached by the
+/// platform (`libs/*` lands next to `target/debug/moonly-idle` too). Only ever reached by the
 /// CLI-mode-only call sites below (`run_once`, in turn only reachable from `local_steam::
 /// ownership`/`achievements`), which never run on Linux at all - see [`locate_for_agent`] for the
 /// one call site that must resolve correctly on every Linux packaging format too.

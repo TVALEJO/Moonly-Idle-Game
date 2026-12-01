@@ -58,7 +58,7 @@ namespace SteamUtility
         {
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
             Console.WriteLine(
-                $"SteamUtility {version} by zevnda - https://github.com/zevnda/steam-game-idler"
+                $"SteamUtility {version} - Moonly Idle (https://github.com/TVALEJO/Moonly-Idle-Game), based on Steam Game Idler by zevnda"
             );
             Console.WriteLine();
             Console.WriteLine("Usage:");

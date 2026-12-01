@@ -11,8 +11,7 @@ use crate::platform;
 
 /// Emitted right before a tray-started update downloads and installs, and again if that then
 /// fails, so the frontend can mirror its own `performUpdate` flow (`useCheckForUpdates.ts`): show
-/// `UpdateLoader`, and keep the old-install prompt (`LegacyInstallPrompt.tsx`) from opening over an
-/// update that's about to restart the app.
+/// `UpdateLoader`.
 const TRAY_UPDATE_STARTED_EVENT: &str = "tray-update-started";
 const TRAY_UPDATE_FAILED_EVENT: &str = "tray-update-failed";
 
@@ -78,7 +77,7 @@ pub fn setup(app_handle: &AppHandle) -> tauri::Result<()> {
     TrayIconBuilder::with_id("main")
         .icon(icon)
         .icon_as_template(cfg!(target_os = "macos"))
-        .tooltip("Steam Game Idler")
+        .tooltip("Moonly Idle")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_tray_icon_event(|tray, event| {

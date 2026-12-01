@@ -8,7 +8,7 @@ import { useActiveThemeStore } from '@/shared/stores/activeThemeStore'
 // `useTheme.ts` keeps current) so the first paint already shows the right theme instead of
 // flashing `default` before the async settings load resolves. Stores a `ThemePreset` key, not the
 // resolved tokens - see that script for why a key lookup is enough for named presets.
-export const THEME_STORAGE_KEY = 'sgi-theme'
+export const THEME_STORAGE_KEY = 'moonly-theme'
 
 // Writes (or clears) every theme token as an inline custom property on `<html>`. Inline styles win
 // over `theme.css`'s stylesheet rules unconditionally, so applying/un-applying a theme never needs

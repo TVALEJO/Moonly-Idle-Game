@@ -9,7 +9,6 @@ import { ContextMenu } from '@/shared/components/ContextMenu'
 import { DashboardShell } from '@/shared/components/dashboard/DashboardShell'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { FullscreenLoader } from '@/shared/components/FullscreenLoader'
-import { LegacyInstallPrompt } from '@/shared/components/LegacyInstallPrompt'
 import { LinuxResizeHandles } from '@/shared/components/LinuxResizeHandles'
 import { SplashScreen } from '@/shared/components/SplashScreen'
 import { Titlebar } from '@/shared/components/titlebar/Titlebar'
@@ -185,7 +184,6 @@ const AppContent = ({ Component, pageProps, onBootstrapPhaseChange }: AppContent
       {showOutdatedPrompt && <VersionPolicyDialog variant='outdated' />}
       {/* Waits its turn behind every dialog above, and for this launch's update check - see its
           own doc comment. Not mounted at all while updating (the early return above). */}
-      {bootstrapPhase !== 'checking' && <LegacyInstallPrompt />}
       {/* The routed page (dashboard or pre-dashboard) is held back until useSessionBootstrap has
           re-validated any persisted session - see that hook's doc comment. App's FullscreenLoader
           covers the window meanwhile. Everything above this (Titlebar, toasts, the Chatway

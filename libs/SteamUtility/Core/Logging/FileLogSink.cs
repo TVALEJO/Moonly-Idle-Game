@@ -10,7 +10,7 @@ namespace SteamUtility.Core.Logging
     // across processes would need its own locking scheme - but lives in the same cache directory.
     //
     // Note: this always targets the non-portable install location
-    // (%AppData%\com.zevnda.steam-game-idler\cache) since this process has no access to Tauri's
+    // (%AppData%\com.moonly.idle\cache) since this process has no access to Tauri's
     // app_handle to determine portable-vs-installed mode - a known, acceptable limitation.
     internal sealed class FileLogSink
     {
@@ -21,7 +21,7 @@ namespace SteamUtility.Core.Logging
         public FileLogSink()
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            var dir = Path.Combine(appData, "com.zevnda.steam-game-idler", "cache");
+            var dir = Path.Combine(appData, "com.moonly.idle", "cache");
             Directory.CreateDirectory(dir);
             _logFilePath = Path.Combine(dir, "steamutility.log");
         }

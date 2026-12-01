@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Steam Game Idler",
-  "mainBinaryName": "Steam Game Idler",
-  "version": "6.5.2",
-  "identifier": "com.zevnda.steam-game-idler",
+  "productName": "Moonly Idle",
+  "mainBinaryName": "Moonly Idle",
+  "version": "2.0.0",
+  "identifier": "com.moonly.idle",
   "build": {
     "beforeDevCommand": "pnpm run dev",
     "beforeBuildCommand": "pnpm run build",
@@ -13,7 +13,7 @@
   "bundle": {
     "active": true,
     "category": "Utility",
-    "copyright": "Copyright © 2024-2026 zevnda",
+    "copyright": "Copyright © 2026 TVALEJO. Based on Steam Game Idler, Copyright © 2024-2026 zevnda (Elastic License 2.0)",
     "targets": "all",
     "externalBin": [],
     "icon": [
@@ -33,8 +33,8 @@
         "installerHooks": "./installer-hooks.nsh"
       }
     },
-    "longDescription": "Idle any game in your Steam library",
-    "shortDescription": "Steam Game Idler",
+    "longDescription": "Idle games, farm trading cards and manage achievements in your Steam library",
+    "shortDescription": "Moonly Idle",
     "macOS": {
       "entitlements": null,
       "exceptionDomain": "",
@@ -75,7 +75,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Steam Game Idler",
+        "title": "Moonly Idle",
         "width": 1300,
         "height": 850,
         "minWidth": 920,

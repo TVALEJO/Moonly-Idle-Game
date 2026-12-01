@@ -1,9 +1,9 @@
 [package]
-name = "steam-game-idler"
-version = "6.5.2"
-authors = ["zevnda"]
+name = "moonly-idle"
+version = "2.0.0"
+authors = ["TVALEJO", "zevnda (original Steam Game Idler)"]
 license = "Elastic-2.0"
-repository = "https://github.com/zevnda/steam-game-idler"
+repository = "https://github.com/TVALEJO/Moonly-Idle-Game"
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -12,7 +12,7 @@ edition = "2021"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "steam_game_idler_lib"
+name = "moonly_idle_lib"
 # Desktop-only app (Windows + Linux): the exe only links the rlib. Tauri's
 # Android/iOS targets need "staticlib"/"cdylib" re-added if mobile is ever added.
 crate-type = ["rlib"]
@@ -54,25 +54,6 @@ tauri-plugin-single-instance = "2.4.2"
 tauri-plugin-autostart = "2.7.0"
 tauri-plugin-notification = "2.6.0"
 tauri-plugin-clipboard-manager = "2.4.2"
-
-# Win32 access for `legacy_install` (registry, shell links, self-elevation). Both are the versions
-# tauri/wry (`windows`) and auto-launch (`windows-registry`) already pull in, so neither adds a
-# second copy of the crate to the build.
-[target.'cfg(windows)'.dependencies]
-windows-registry = "0.6"
-windows = { version = "0.62", features = [
-  "Win32_Foundation",
-  "Win32_Storage_EnhancedStorage",
-  "Win32_Storage_FileSystem",
-  "Win32_System_Com",
-  "Win32_System_Com_StructuredStorage",
-  "Win32_System_Registry",
-  "Win32_System_Threading",
-  "Win32_System_Variant",
-  "Win32_UI_Shell",
-  "Win32_UI_Shell_PropertiesSystem",
-  "Win32_UI_WindowsAndMessaging",
-] }
 
 # AppKit access for `macos_titlebar` (traffic light placement). Same version tao/wry already pull
 # in, so it adds no second copy of the crate to the build.

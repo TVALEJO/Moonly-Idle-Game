@@ -89,10 +89,6 @@
       "title": "Aviso",
       "description": "Steam foi encerrado. Favor reinicie o aplicativo para prosseguir."
     },
-    "banner": {
-      "pastDue": "Sua assinatura PRO está próxima de vencer. Favor atualize seu método de pagamento para não perder acesso.",
-      "manageSubscription": "Gerenciamento de assinatura"
-    },
     "badges": {
       "beta": "Beta"
     },
@@ -101,10 +97,6 @@
       "queue": "Fila",
       "overview": "Visão geral",
       "details": "Detalhes"
-    },
-    "connect": {
-      "automaticTab": "Automático",
-      "manualTab": "Manual"
     },
     "sort": {
       "nameAsc": "Nome (A-Z)",
@@ -116,7 +108,7 @@
   "versionPolicy": {
     "outdated": {
       "title": "Atualização recomendada",
-      "description": "Esta versão do Steam Game Idler irá parar de funcionar em breve. Atualize agora para continuar usando sem interrupções."
+      "description": "Esta versão do Moonly Idle irá parar de funcionar em breve. Atualize agora para continuar usando sem interrupções."
     }
   },
   "update": {
@@ -126,9 +118,6 @@
     "checkUpdate": {
       "none": "Você já está na versão mais recente",
       "error": "Não foi possível checar por atualizações. Por favor, tente novamente."
-    },
-    "paypalCheckout": {
-      "error": "Não pode ser iniciado o pagamento via PayPal. Por favor, tente novamente."
     }
   },
   "notifications": {
@@ -139,7 +128,6 @@
     "guide": "Documentação",
     "issue": "Reportar problemas",
     "feature": "Pedir novas funções",
-    "joinDiscord": "Junte-se ao nosso Discord",
     "changelog": "Lista de atualizações",
     "update": "Checar por atualizações"
   },
@@ -147,8 +135,7 @@
     "star": "Estrelar no GitHub"
   },
   "titlebar": {
-    "closeToTrayNotification": "Steam Game Idler irá continuar funcionando em segundo plano",
-    "helpDesk": "Central de ajuda",
+    "closeToTrayNotification": "Moonly Idle irá continuar funcionando em segundo plano",
     "updateReady": "Atualização disponível"
   },
   "tray": {
@@ -156,127 +143,6 @@
     "recenter": "Restaurar posição da janela",
     "update": "Checando por atualizações..",
     "quit": "Sair"
-  },
-  "proMode": {
-    "hero": {
-      "headline": "Destravar mais funções",
-      "subtext": "As funções principais do SGI são <1>gratuita</1>, e<3>sempre será</3>. PRO existe unicamente para usuários que desejam apoiar o desenvolvimento da SGI - As funções extras são o nosso jeito de dizer <5>Obrigado</5> pelo seu apoio.",
-      "viewTiers": "Ver os níveis de PRO",
-      "startingAt": "Começão a ${{price}} por mês - Pode cancelar a qualquer momento"
-    },
-    "section": {
-      "topFeatures": "Principais recursos",
-      "seeAllFeatures": "Veja todos os recursos",
-      "chooseTier": "Escolha seu nível",
-      "comparePlans": "Comparar níveis",
-      "faq": "Perguntas frequentes"
-    },
-    "cards": {
-      "adFree": {
-        "title": "Experiencia sem anúncios",
-        "description": "Use o SGI sem anúncios para uma ‘interface’ limpa e sem distrações."
-      },
-      "themes": {
-        "title": "Temas exclusivos"
-      },
-      "customBackground": {
-        "title": "Imagem de fundo customizada"
-      },
-      "customFont": {
-        "title": "Fontes customizadas"
-      },
-      "liveSupport": {
-        "title": "Suporte técnico em tempo real",
-        "description": "Pule as filas - fale diretamente com o desenvolvedor via a central de ajuda no aplicativo e tenha suporte em tempo real."
-      },
-      "credentials": {
-        "title": "Recuperação automática de credenciais Steam"
-      },
-      "multiAccount": {
-        "title": "Suporte para múltiplas contas",
-        "description": "Faça login e gerencie múltiplas contas Steam simultaneamente."
-      },
-      "autoFarmCards": {
-        "description": "O SGI monitora a sua biblioteca e automaticamente começa a farmar qualquer jogo que ainda possua drops restantes."
-      },
-      "gamesList": {
-        "title": "Update da lista de jogos automáticos",
-        "description": "A sua lista de jogos atualiza automaticamente a cada 15 minutos conforme você adiciona e joga seus jogos."
-      },
-      "multipleUnlockerGames": {
-        "title": "Destrave conquistas para múltiplos jogos",
-        "description": "Destrave conquistas para múltiplos jogos ao mesmo tempo, no destravador de conquistas ao invés de um por vez."
-      },
-      "freeGames": {
-        "title": "Resgatar jogos gratuitos",
-        "description": "Automaticamente resgata jogos gratuitos no Steam assim que ficam disponíveis - Nunca perca um presente."
-      },
-      "sellDupes": {
-        "description": "Liste com facilidade a venda todos os itens duplicados do seu inventário com um único clique."
-      },
-      "customPresence": {
-        "title": "Status do Steam customizado"
-      }
-    },
-    "tier": {
-      "mostPopular": "Populares",
-      "perMonth": "/por Mês",
-      "everythingInCasualPlus": "Tudo do Casual, Plus",
-      "currentPlan": "Plano atual",
-      "continueWithStripe": "Stripe",
-      "continueWithPaypal": "PayPal",
-      "processing": "Processando...",
-      "cancelAnytime": "Cancele a qualquer momento",
-      "casual": {
-        "name": "Casual",
-        "discordRole": "Título no Discord PRO",
-        "multiAccount": "3 contas simultâneas",
-        "multipleUnlockerGames": "Destrave 3 jogos de uma só vez"
-      },
-      "gamer": {
-        "name": "Gamer",
-        "freeGames": "Resgate automático de jogos",
-        "importTimings": "Importe o tempo de destrave das conquistas",
-        "multipleUnlockerGames": "Destrave 32 jogos de uma só vez",
-        "multiAccount": "10 contas simultâneas"
-      }
-    },
-    "faq": {
-      "subscriptionNotActivated": {
-        "q": "Eu comprei o PRO, mas a minha assinatura não foi ativada?",
-        "a": "Após o pagamento, você receberá um email contendo sua chave de licença. Abra o aplicativo, vá em configurações → Assinaturas, copie sua chave no campo e clique ativar. Se ainda estiver tendo problemas, contate-nos através da central de ajuda no campo superior direito do aplicativo ou através do contact@steamgameidler.com."
-      },
-      "transferDevice": {
-        "q": "Como transferir minha chave para um dispositivo novo?",
-        "a": "Sua chave de licença está vinculada a um dispositivo por vez. Para transferi-la, abra o aplicativo no seu novo dispositivo, acesse Configurações → Assinatura, insira sua chave de licença e clique em Ativar. Uma mensagem solicitará a confirmação da transferência. Após a confirmação, seu novo dispositivo estará ativo e o dispositivo anterior perderá o acesso ao aplicativo na próxima vez que for iniciado. Se você reinstalou o aplicativo no mesmo dispositivo, não é necessário fazer nenhuma transferência — ele será reconhecido pelo seu ID de hardware."
-      },
-      "cancel": {
-        "q": "Como faço para cancelar a minha assinatura?",
-        "a": "Acesse Configurações → Geral → Gerenciar assinatura PRO e siga as instruções de cancelamento. Você manterá o acesso PRO até o final do seu período de faturamento atual."
-      },
-      "switchTier": {
-        "q": "Posso alternar entre níveis?",
-        "a": "Sim. Cancele sua assinatura atual e, em seguida, assine novamente o plano desejado seguindo o processo de assinatura padrão."
-      },
-      "invoices": {
-        "q": "Onde posso encontrar faturas e recibos?",
-        "a": "Você receberá um recibo por e-mail após a assinatura. Para ver o histórico completo de faturamento, acesse Configurações → Geral → Gerenciar assinatura Pro."
-      },
-      "refund": {
-        "q": "Qual é a política de reembolso?",
-        "a": "As assinaturas PRO são consideradas doações e, geralmente, não são reembolsáveis. Os reembolsos são analisados caso a caso. Entre em contato conosco através da central de ajuda no canto superior direito do aplicativo ou pelo e-mail contact@steamgameidler.com."
-      },
-      "chargeback": {
-        "q": "O que acontece se eu solicitar um estorno?",
-        "a": "Estornos fraudulentos impactam significativamente este pequeno projeto independente. Abrir uma reclamação sem comunicação prévia pode resultar na revogação permanente do seu acesso ao aplicativo. Caso tenha ocorrido algum erro de cobrança, teremos prazer em ajudá-lo a resolvê-lo o mais rápido possível. Entre em contato conosco através da central de ajuda no canto superior direito do aplicativo ou pelo e-mail contact@steamgameidler.com."
-      }
-    },
-    "modal": {
-      "footer": "Os preços exibidos estão em USD e não incluem impostos e taxas de conversão de moeda, que podem ser aplicados dependendo da sua localização e método de pagamento."
-    },
-    "comparisonTable": {
-      "learnMoreFeatures": "Saiba mais sobre cada recurso"
-    }
   },
   "auth": {
     "landing": {
@@ -342,9 +208,6 @@
         "confirmDescription": "Isso vai parar a automação que está rodando para {{name}} e desconectar essa conta.",
         "error": "A limpeza após sair não terminou totalmente, mas você foi desconectado."
       },
-      "tier": {
-        "free": "Grátis"
-      },
       "accountSwitcher": {
         "modeAgent": "Entrar com Steam",
         "modeLocal": "Cliente Steam local",
@@ -353,9 +216,7 @@
         "addAccount": {
           "trigger": "Adicionar outra conta",
           "capReachedMax": "Você atingiu o número máximo de contas que podem estar logadas no Steam ao mesmo tempo.",
-          "added": "{{name}} adicionado",
-          "capReached_one": "O plano {{tier}} permite {{count}} contas conectadas ao Steam ao mesmo tempo. Saia de uma para adicionar outra ou faça um upgrade para ter mais.",
-          "capReached_other": "O plano {{tier}} permite {{count}} contas conectadas ao Steam ao mesmo tempo. Saia de uma para adicionar outra ou faça um upgrade para ter mais."
+          "added": "{{name}} adicionado"
         },
         "reauth": {
           "badge": "Conectado em outro lugar",
@@ -445,10 +306,6 @@
         "title": "Novos jogos disponíveis!",
         "bodyOne": "{{name}} está de graça na Steam agora.",
         "bodyMany": "{{count}} novos jogos grátis estão disponíveis na Steam."
-      },
-      "autoRedeem": {
-        "success": "Resgatado automaticamente {{name}}",
-        "failure": "Não foi possível resgatar automaticamente {{name}}"
       },
       "correction": {
         "granted": "{{name}} foi resgatado com sucesso — o erro passado era falso."
@@ -582,9 +439,6 @@
       "blacklistEmpty": {
         "title": "Sem jogos Não permitidos"
       },
-      "connect": {
-        "automaticDescription": "Entre com a Comunidade Steam para checar drops automaticamente."
-      },
       "progress": {
         "activeTitleReadyFarm": "Farmando ({{count}})",
         "activeTitleBulkIdle": "Tempo de jogo ({{count}})",
@@ -618,9 +472,6 @@
         "skipRefundableGames": {
           "title": "Pular jogos reembolsáveis",
           "description": "Não farmar um jogo que ainda está na janela de reembolso (comprado dentro de 14 dias e abaixo de 2 horas de jogo)."
-        },
-        "autoFarmCards": {
-          "description": "Checar periodicamente para jogos possuídos com drop de cartas faltantes e farmar automaticamente eles."
         },
         "skipNoPlaytime": {
           "title": "Pular jogos nunca jogados",
@@ -658,10 +509,6 @@
           "title": "Ignorar conquistas ocultas",
           "description": "Não desbloquear conquistas marcadas como ocultas."
         },
-        "multipleGames": {
-          "title": "Executar vários jogos de uma vez",
-          "description": "Trabalhar {{count}} jogos na fila ao invés de um só."
-        },
         "interval": {
           "title": "Intervalo de desbloqueio",
           "description": "Esperar um tempo randômico entre {{min}} e {{max}} minutos entre os desbloqueios.",
@@ -687,18 +534,12 @@
         }
       },
       "importTimings": {
-        "title": "Importar tempos",
-        "description": "Obtenha os tempos reais de desbloqueio de conquistas de outro jogador e use-os para calcular atrasos realistas por conquista.",
-        "inputPlaceholder": "SteamID64, URL do perfil, ou nome de usuário",
-        "importButton": "Importar",
         "errors": {
           "profilePrivate": "Este perfil é privado ou não tem dados de conquista públicos.",
           "noTimestamps": "Este jogador não tem conquistas com tempo de desbloqueio para esse jogo.",
           "notFound": "Não pode resolver esse perfil.",
           "generic": "Não foi possível importar tempos agora. Por favor, tente novamente. ({{code}})"
-        },
-        "success_one": "Tempo importado para {{count}} conquista",
-        "success_other": "Tempos importados para {{count}} conquistas"
+        }
       },
       "progress": {
         "scanning": "Verificando jogos na fila para desbloquear conquistas",
@@ -740,9 +581,6 @@
       "fetchingPrice": "Buscando preço…",
       "badgeLevel": "Nível da Insígnia {{level}}",
       "noBadge": "Sem insígnia fabricada",
-      "connect": {
-        "automaticDescription": "Entrar com sua co"
-      },
       "actions": {
         "listSelected": "Anunciar selecionados ({{count}})",
         "removeListings": "Remover anúncios",
@@ -858,10 +696,6 @@
         "closeToTray": {
           "label": "Fechar para a bandeja"
         },
-        "autoUpdateGamesList": {
-          "label": "Atualizar automaticamente a lista de jogos",
-          "description": "Atualiza a lista de jogos em segundo plano de forma silenciosa, para que se mantenha sem a necessidade de atualizar manualmente."
-        },
         "personaState": {
           "label": "Status online",
           "description": "Escolher qual status você aparece para a lista de amigos quando conectado.",
@@ -876,11 +710,6 @@
             "offline": "Desconectado"
           }
         },
-        "customIdleStatus": {
-          "label": "Status personalizado enquanto farma",
-          "description": "Substitua o texto \"Jogando [jogo]\" que seus amigos veem enquanto farm com sua mensagem personalizada.",
-          "placeholder": "por exemplo, farmar cartas"
-        },
         "gamesOnly": {
           "label": "Mostrar apenas jogos",
           "description": "Mostrar apenas jogos comprados e compartilhados na família Steam na sua biblioteca, escondendo DLC, músicas, vídeos e ferramentas. Alterar isso atualiza sua lista de jogos."
@@ -888,34 +717,7 @@
         "language": {
           "label": "Idioma",
           "description": "Escolha o idioma de exibição do aplicativo.",
-          "helpTranslate": "Ajude a traduzir o SGI"
-        }
-      },
-      "subscription": {
-        "title": "Assinatura",
-        "status": {
-          "title": "Status da inscrição",
-          "description": "Seu plano atual e detalhes de cobrança.",
-          "inactive": "Inativo",
-          "renewsOn": "Renova em {{date}}",
-          "cancelsOn": "Cancela em {{date}}",
-          "manage": "Gerenciar Assinatura",
-          "upgrade": "Melhorar"
-        },
-        "licenseKey": {
-          "title": "Chave de licença",
-          "description": "Ativa uma licença para desbloquear funções Pro neste dispositivo.",
-          "placeholder": "Inserir Chave da Licença",
-          "activate": "Ativar",
-          "activated": "Chave de licença ativada",
-          "copied": "Chave de licença copiada"
-        },
-        "transfer": {
-          "title": "Transferir chave de licença?",
-          "description": "Esta chave já está ativa em outro dispositivo. Ativar ela aqui vai desativar la."
-        },
-        "errors": {
-          "activationFailed": "Não foi possível ativar essa chave de licença. Verifique se está correto e tente novamente."
+          "helpTranslate": "Ajude a traduzir o Moonly Idle"
         }
       },
       "customization": {
@@ -923,33 +725,6 @@
         "tooltips": {
           "label": "Desativar dicas",
           "description": "Ocultar dicas de ferramenta ao passar o mouse por todo o aplicativo."
-        },
-        "background": {
-          "label": "Imagem de fundo",
-          "description": "Usar uma imagem customizada para o papel de parede do aplicativo.",
-          "choose": "Escolher imagem",
-          "saved": "Papel de parede atualizado",
-          "cleared": "Papel de parede limpo"
-        },
-        "theme": {
-          "label": "Tema",
-          "description": "Escolher a cor do tema para o aplicativo.",
-          "saved": "Tema atualizado",
-          "names": {
-            "default": "Padrão",
-            "blue": "Azul",
-            "red": "Vermelho",
-            "purple": "Roxo",
-            "pink": "Rosa",
-            "orange": "Laranja",
-            "black": "Preto",
-            "white": "Branco"
-          }
-        },
-        "font": {
-          "label": "Fonte",
-          "description": "Escolha a fonte do aplicativo.",
-          "saved": "Fonte atualizada"
         },
         "errors": {
           "backgroundInvalid": "Esta imagem não pode ser utilizada - verifique o tipo do arquivo e tamanho e tente novamente.",
@@ -959,8 +734,6 @@
       "steamCredentials": {
         "title": "Credenciais da Steam",
         "description": "As credenciais da Steam são necessárias para usar os recursos de Farm de Cartas e o Gerenciador de Inventário.",
-        "agentModeNote": "Não necessário. Esta conta entra via Steam e obtém sua sessão Comunidade Steam automaticamente.",
-        "automaticDescription": "Entrar com Comunidade Steam automaticamente e salvar os cookies aqui.",
         "errors": {
           "storeIoFailed": "Não foi possível ler ou escrever as configurações do seu inventário.",
           "generic": "Algo deu errado atualizando suas credenciais Steam. Por favor, tente de novo. ({{code}})"
@@ -970,14 +743,6 @@
         "notifications": {
           "label": "Notificações de jogos grátis",
           "description": "Receba uma notificação quando um novo jogo grátis estiver disponível na Steam."
-        },
-        "autoRedeem": {
-          "label": "Resgate automático de jogos grátis",
-          "description": "Resgatar automaticamente jogos grátis recentes para esta conta.",
-          "signIn": "Entrar com Steam",
-          "reauthenticate": "Reautenticar",
-          "sessionEstablished": "Conectado à loja Steam",
-          "sessionCleared": "Desconectado da Loja Steam"
         },
         "errors": {
           "ioFailed": "Não foi possível ler ou gravar as configurações de jogos gratuitos desta conta.",
@@ -1065,7 +830,7 @@
         }
       },
       "footer": {
-        "version": "Steam Game Idler v{{version}}",
+        "version": "Moonly Idle v{{version}}",
         "github": "Ver código-fonte no GitHub"
       },
       "errors": {

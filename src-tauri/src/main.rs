@@ -1,15 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    // Must stay the first thing main() does: the elevated cleanup of an old per-machine install
-    // (`--remove-legacy-install`, see `legacy_install::elevated`) has to run before Tauri - in
-    // particular before tauri-plugin-single-instance, which would see the running copy and hand
-    // this launch over to it instead of running it.
-    #[cfg(windows)]
-    if let Some(code) = steam_game_idler_lib::run_elevated_task_from_args() {
-        std::process::exit(code);
-    }
-
     // EXPERIMENTAL, untested on real hardware: try to let the AppImage run under native Wayland
     // instead of the XWayland compatibility layer linuxdeploy-plugin-gtk's bundled AppRun script
     // forces by default (the cause of the AppImage's known lag vs .deb/.rpm) - adapted from the
@@ -70,7 +61,7 @@ fn main() {
         }
     }
 
-    steam_game_idler_lib::run();
+    moonly_idle_lib::run();
 }
 
 /// When running as an AppImage on a system that has its own WebKitGTK 4.1, re-exec once with the
@@ -186,7 +177,7 @@ fn appimage_prefer_system_libraries() {
 
     // The resolved path, not `/proc/self/exe` itself - exec'ing the symlink path names the new
     // process `exe` (comm comes from the exec'd path's basename), so it'd show up as "exe" in
-    // system monitors and `pgrep steam-game-idler` would stop finding it.
+    // system monitors and `pgrep moonly-idle` would stop finding it.
     let exe = match std::env::current_exe() {
         Ok(exe) => exe,
         Err(err) => {
@@ -196,7 +187,7 @@ fn appimage_prefer_system_libraries() {
     };
 
     let mut args = std::env::args_os();
-    let arg0 = args.next().unwrap_or_else(|| "steam-game-idler".into());
+    let arg0 = args.next().unwrap_or_else(|| "moonly-idle".into());
     let mut command = std::process::Command::new(exe);
     command
         .arg0(arg0)

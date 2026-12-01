@@ -178,7 +178,7 @@ namespace SteamUtility.Core.Errors
         public GameWhitelistRateLimitedException()
             : base(
                 "game_whitelist_rate_limited",
-                "Steam Game Idler's game database is temporarily rate-limited and no cached copy is available yet"
+                "The game database is temporarily rate-limited and no cached copy is available yet"
             ) { }
     }
 
@@ -187,7 +187,7 @@ namespace SteamUtility.Core.Errors
         public GameWhitelistUnavailableException(string reason)
             : base(
                 "game_whitelist_unavailable",
-                $"Could not reach Steam Game Idler's game database and no cached copy is available: {reason}"
+                $"Could not reach the game database and no cached copy is available: {reason}"
             ) { }
     }
 }

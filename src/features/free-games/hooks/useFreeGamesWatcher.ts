@@ -25,7 +25,7 @@ export async function fetchFreeGames() {
 }
 
 const POLL_INTERVAL_MS = 60 * 60 * 1000
-const SEEN_APP_IDS_STORAGE_KEY = 'sgi.freeGames.seenAppIds'
+const SEEN_APP_IDS_STORAGE_KEY = 'moonly.freeGames.seenAppIds'
 
 // Discovery has no account concept (see discovery.rs's doc comment), so "seen before" is tracked
 // app-wide in localStorage, not per-account - mirrors `main`'s own `freeGamesIds` key

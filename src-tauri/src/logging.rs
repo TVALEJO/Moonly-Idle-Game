@@ -17,7 +17,7 @@ use crate::embedded_api_key;
 /// card-farming decisions, idling state changes - see each feature module's own `tracing::info!`
 /// calls) actually reaches their log file; filtering it out by default in release would make that
 /// entire logging investment silently useless for the builds that matter most. `warn`/`error`-only
-/// is still available for anyone who wants a quieter file via `STEAM_GAME_IDLER_LOG=warn`.
+/// is still available for anyone who wants a quieter file via `MOONLY_IDLE_LOG=warn`.
 ///
 /// The returned `WorkerGuard` must be kept alive for the lifetime of the app - dropping it flushes
 /// and closes the non-blocking file writer, so it's stashed in Tauri's managed state by the caller.
@@ -25,21 +25,21 @@ pub fn init(app_handle: &tauri::AppHandle) -> Result<WorkerGuard, Box<dyn std::e
     let log_dir = log_dir(app_handle)?;
     std::fs::create_dir_all(&log_dir)?;
 
-    // `rolling::daily(dir, "steam-game-idler.log")` would append the rotation date *after* the
-    // given filename (e.g. `steam-game-idler.log.2026-07-16`), making the OS-visible extension the
+    // `rolling::daily(dir, "moonly-idle.log")` would append the rotation date *after* the
+    // given filename (e.g. `moonly-idle.log.2026-07-16`), making the OS-visible extension the
     // date rather than `.log` - GitHub's issue attachment upload rejects that as an unrecognized
     // file type. `Builder` with an explicit prefix/suffix keeps the date in the middle instead
-    // (`steam-game-idler.2026-07-16.log`), so `.log` stays the real trailing extension.
+    // (`moonly-idle.2026-07-16.log`), so `.log` stays the real trailing extension.
     let file_appender = tracing_appender::rolling::Builder::new()
         .rotation(tracing_appender::rolling::Rotation::DAILY)
-        .filename_prefix("steam-game-idler")
+        .filename_prefix("moonly-idle")
         .filename_suffix("log")
         .build(&log_dir)?;
     let (non_blocking, guard) = tracing_appender::non_blocking(file_appender);
     install_panic_hook(log_dir.clone());
 
     let filter =
-        EnvFilter::try_from_env("STEAM_GAME_IDLER_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
+        EnvFilter::try_from_env("MOONLY_IDLE_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
 
     let file_layer = fmt::layer()
         .with_writer(non_blocking)
@@ -134,7 +134,7 @@ fn install_panic_hook(log_dir: PathBuf) {
 
         // `{:?}` quotes and escapes the message, keeping a multi-line panic message on one line.
         let line = format!(
-            "{timestamp} ERROR steam_game_idler_lib::panic: app panicked, process will exit message={message:?} location={location} thread={thread_name}\n"
+            "{timestamp} ERROR moonly_idle_lib::panic: app panicked, process will exit message={message:?} location={location} thread={thread_name}\n"
         );
 
         if let Some(path) = newest_log_file(&log_dir) {
@@ -322,9 +322,9 @@ mod tests {
     // panicking tests elsewhere in the suite don't keep writing into this temp file.
     #[test]
     fn panic_hook_appends_a_parseable_error_line() {
-        let dir = std::env::temp_dir().join(format!("sgi-panic-hook-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("moonly-panic-hook-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let log_file = dir.join("steam-game-idler.2026-01-01.log");
+        let log_file = dir.join("moonly-idle.2026-01-01.log");
         std::fs::write(&log_file, "existing line\n").unwrap();
 
         let previous_hook = std::panic::take_hook();
@@ -348,12 +348,12 @@ mod tests {
         );
         let line = contents
             .lines()
-            .find(|l| l.contains("steam_game_idler_lib::panic:"))
+            .find(|l| l.contains("moonly_idle_lib::panic:"))
             .expect("panic line written");
         // Same shape parseLogLine.ts expects: `<rfc3339>Z ERROR <target>: <message>`.
         let (timestamp, rest) = line.split_once(' ').unwrap();
         assert!(chrono::DateTime::parse_from_rfc3339(timestamp).is_ok());
-        assert!(rest.starts_with("ERROR steam_game_idler_lib::panic: "));
+        assert!(rest.starts_with("ERROR moonly_idle_lib::panic: "));
         assert!(
             line.contains(r#"message="boom\nsecond line""#),
             "newline escaped: {line}"

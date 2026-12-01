@@ -2,7 +2,7 @@ import type { AccountKey } from './sessionStore'
 import { create } from 'zustand'
 
 // Why an account's session ended, which decides what can bring it back:
-// - `replaced`: another client of the same kind (usually a second SGI instance) took over. The saved
+// - `replaced`: another client of the same kind (usually a second Moonly Idle instance) took over. The saved
 //   token still works, so reconnecting with it takes the session back.
 // - `sessionEnded`: Steam refused to let the session reconnect (e.g. a password change revoked the
 //   saved token). Replaying that token can never work, so only a fresh sign-in helps.

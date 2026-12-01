@@ -1,105 +1,73 @@
 <div align="center">
-<img src="./src-tauri/icons/icon.png" width="80" alt="app logo">
+<img src="./src-tauri/icons/icon.png" width="80" alt="Moonly Idle">
 
-<h1>Steam Game Idler</h1>
+<h1>Moonly Idle</h1>
 
-Steam Game Idler (SGI) is a Steam automation tool for farming trading cards, managing achievements, and boosting playtime across all games in your Steam library.
+App de escritorio para automatizar tu cuenta de Steam: idle de horas, farmeo de cromos,
+gestor de logros, inventario y juegos gratis. **No necesita el cliente de Steam abierto.**
 
-Full **Windows**, **Linux** and **macOS** (Apple Silicon) support. No local Steam client required.
+[Descargar](https://github.com/TVALEJO/Moonly-Idle-Game/releases/latest) ·
+[Reportar un problema](https://github.com/TVALEJO/Moonly-Idle-Game/issues) ·
+[Privacidad](PRIVACY.md)
 
-See how it stacks up against other software, such as **[ArchiSteamFarm](https://steamgameidler.com/alternatives/archisteamfarm)**, **[Steam Achievement Manager](https://steamgameidler.com/alternatives/steam-achievement-manager)**, and **[Idle Master](https://steamgameidler.com/alternatives/idle-master)**.
-
-[![Downloads][downloads]](https://github.com/zevnda/steam-game-idler/releases)
-[![Release][release]](https://github.com/zevnda/steam-game-idler/releases/latest)
-![Build][build]
-[![Discord][discord]](https://discord.com/invite/5kY2ZbVnZ8)
-
-[![Windows][windows]](https://github.com/zevnda/steam-game-idler/releases/latest)
-[![Linux][linux]](https://github.com/zevnda/steam-game-idler/releases/latest)
-[![macOS][macos]](https://github.com/zevnda/steam-game-idler/releases/latest)
-
-<img src="./public/example.webp" width="700" alt="example image"><br />
-
-<a href="./public/example_2.webp"><img src="./public/example_2.webp" width="172" alt="example image 2"></a>
-<a href="./public/example_3.webp"><img src="./public/example_3.webp" width="172" alt="example image 3"></a>
-<a href="./public/example_4.webp"><img src="./public/example_4.webp" width="172" alt="example image 4"></a>
-<a href="./public/example_5.webp"><img src="./public/example_5.webp" width="172" alt="example image 5"></a><br />
-<sub>Click a thumbnail to view it full size</sub>
 </div>
 
-# Installation
+## Instalación
 
-1. Download the latest release for your OS from the **[releases page](https://github.com/zevnda/steam-game-idler/releases/latest)** or the **[website](https://steamgameidler.com/download)**
-    * **Windows (installer)**: Run the installer and follow the steps
-    * **Windows (portable)**: Extract the contents of the `.zip` file and run `Steam Game Idler.exe`
-    * **Linux**: See the **[Linux install guide](https://steamgameidler.com/docs/get-started/install#linux)** for the full steps
-    * **macOS**: See the **[macOS install guide](https://steamgameidler.com/docs/get-started/install#macos)** for the full steps
-2. Choose between **[Steam Sign-in](https://steamgameidler.com/docs/get-started/how-to-sign-in#steam-sign-in)** or **[Local Sign-in](https://steamgameidler.com/docs/get-started/how-to-sign-in#local-sign-in)** mode
-3. Start idling!
+1. Descarga el instalador (`Moonly Idle_x.y.z_x64-setup.exe`) desde
+   **[Releases](https://github.com/TVALEJO/Moonly-Idle-Game/releases/latest)**.
+2. Ejecútalo y sigue los pasos.
+3. Inicia sesión con **Steam Sign-in** (usuario y contraseña o QR, sin cliente de Steam) o con
+   **Local Sign-in** (usa el cliente de Steam abierto en tu PC, solo Windows).
 
-Or if you prefer, you can **[build it yourself](https://steamgameidler.com/docs/get-started/build-it-yourself)** on either platform.
+## Funciones
 
-# Features
-Refer to the **[documentation](https://steamgameidler.com/docs/)** for a detailed guide on all features and settings
+| Función | |
+|---|---|
+| Inicio de sesión con QR o usuario/contraseña + Steam Guard, sin cliente de Steam | ✅ |
+| Idle de horas en varios juegos a la vez | ✅ |
+| Farmeo automático de cromos | ✅ |
+| Gestor de logros y desbloqueo automático (un juego a la vez) | ✅ |
+| Inventario: ver cromos, duplicados y precios del mercado | ✅ |
+| Aviso de juegos gratis | ✅ |
+| Estado de Steam (en línea, ausente, invisible…) mientras idleas | ✅ |
+| Bandeja del sistema, atajos de teclado, varios idiomas | ✅ |
 
-* **[Multi-Account Support](https://steamgameidler.com/docs/get-started/multi-account)**: Easily manage all features for multiple Steam accounts at the same time
-* **[Card Farming](https://steamgameidler.com/docs/features/card-farming)**: Farm trading cards to sell for a profit or use in badge crafting
-  * **[Two-phase farming engine](https://steamgameidler.com/docs/features/card-farming/how-it-works)**: Automatically optimizes farming to ensure cards drop as fast as possible
-  * **[Skip refundable games](https://steamgameidler.com/docs/settings/card-farming#skip-refundable-games-steam-sign-in-only)**: Avoid farming games still inside Steam's refund window
-  * **[Farm multiple games](https://steamgameidler.com/docs/settings/card-farming#farm-multiple-games-at-once)**: Farm up to 32 games at the same time
-  * **[Blacklist games](https://steamgameidler.com/docs/features/card-farming/blacklisting-games)**: Permanently exclude certain games from card farming
-  * **[Whitelist games](https://steamgameidler.com/docs/features/card-farming#farm-specific-games-only)**: Restrict farming to only a chosen list of games
-  * **[Auto-farm cards](https://steamgameidler.com/docs/settings/card-farming#automatically-farm-cards)**: Automatically starts farming in the background with no manual trigger needed
-* **[Achievement Unlocker](https://steamgameidler.com/docs/features/achievement-unlocker)**: Unlock achievements automatically with human-like behavior
-  * **[Import achievement timings](https://steamgameidler.com/docs/features/achievement-unlocker/import-timings)**: Copy another Steam user's exact unlock order and delays
-  * **[Custom unlock order & delay](https://steamgameidler.com/docs/features/achievement-unlocker/custom-order-and-unlock-delay)**: Reorder achievements, skip specific ones, and set a custom delay between each unlock
-  * **[Randomized unlock intervals](https://steamgameidler.com/docs/settings/achievement-unlocker#unlock-interval)**: Set a min/max delay range so unlocks don't happen at fixed intervals
-  * **[Scheduled unlocking](https://steamgameidler.com/docs/settings/achievement-unlocker#only-unlock-during-a-schedule)**: Only unlock achievements during a set time window
-  * **[Unlock multiple games](https://steamgameidler.com/docs/settings/achievement-unlocker#run-multiple-games-at-once)**: Run up to 32 games at the same time
-  * **[Idle while unlocking](https://steamgameidler.com/docs/settings/achievement-unlocker#idle-while-unlocking)**: Automatically idle a game for playtime while its achievements unlock
-* **[Achievement Manager](https://steamgameidler.com/docs/features/achievement-manager)**: Manually unlock or lock any achievement for any game
-  * **[Full stats editor](https://steamgameidler.com/docs/features/achievement-manager#statistics)**: View and edit a game's numeric statistics, not just its achievements
-  * **[Special flags handling](https://steamgameidler.com/docs/features/achievement-manager/special-flags)**: Clearly see which achievements or stats are Protected, IncrementOnly, or Hidden and can't be freely changed
-  * **[Bulk management](https://steamgameidler.com/docs/features/achievement-manager#achievements)**: Set a mix of unlocks and locks across multiple achievements, then apply them all in one go
-* **[Inventory Manager](https://steamgameidler.com/docs/features/inventory-manager)**: Easily sell your inventory items on the Steam marketplace
-  * **[Sell duplicates](https://steamgameidler.com/docs/features/inventory-manager)**: One click lists every duplicate item in your inventory, leaving one copy behind
-  * **[Auto-pricing](https://steamgameidler.com/docs/features/inventory-manager/pricing-details)**: Automatically prices items from live highest buy or lowest sell order data, with min/max guardrails
-  * **[Bulk-remove listings](https://steamgameidler.com/docs/features/inventory-manager#removing-listings)**: Cancel every active market listing in one go
-  * **[Fee-aware pricing](https://steamgameidler.com/docs/features/inventory-manager/marketplace-fees)**: Listing prices automatically account for Steam's marketplace fees
-* **[Playtime Booster](https://steamgameidler.com/docs/features/playtime-booster)**: Increase a game's total playtime by idling it manually
-* **[Automatic Idler](https://steamgameidler.com/docs/features/auto-idler)**: Automatically idle chosen games when SGI is launched
-* **[Task Scheduling](https://steamgameidler.com/docs/features/task-scheduling)**: When one feature finishes, automatically start another one
-* **[Free Game Alerts](https://steamgameidler.com/docs/features/free-games)**: Get notified when there are free Steam games to claim
-  * **[Auto-redeem](https://steamgameidler.com/docs/features/free-games#automated-redemption)**: Automatically claim free games for any signed-in account
-* **[Favorites](https://steamgameidler.com/docs/features/favorites)**: Save your favorite games for quick access
-* **[Manually Add Games](https://steamgameidler.com/docs/features/manual-add)**: Add any games you own that have since been removed from the Steam store
-* **[Customization](https://steamgameidler.com/docs/settings/customization)**: Customize the app with 25 built-in themes, 10+ unique fonts, and custom background images
-  * **[Custom idling status](https://steamgameidler.com/docs/settings/general#custom-status-while-idling-steam-sign-in-only--pro-gamer-tier)**: Replace the default "Playing game" status with your own custom text while idling
-  * **[Per-account online status](https://steamgameidler.com/docs/settings/general#online-status-steam-sign-in-only)**: Set your Steam status to Online, Away, Invisible, and more, per account
-* **[Multiple Sign-In Methods](https://steamgameidler.com/docs/get-started/how-to-sign-in)**: Choose exactly how you want to sign in
-  * **[Local Steam accounts](https://steamgameidler.com/docs/get-started/how-to-sign-in#local-sign-in)**: Sign in with an account already logged in to your local Steam client, no username/password needed
-  * **[QR code scanning](https://steamgameidler.com/docs/get-started/how-to-sign-in#steam-sign-in)**: Scan a QR code with your Steam mobile app, no username/password needed
-  * **[Username and password](https://steamgameidler.com/docs/get-started/how-to-sign-in#steam-sign-in)**: Use your username/password as you would on the Steam client
-* **Public Source Code**: Rest assured that what you're downloading and running is safe
-* **Actively Maintained**: Regular updates with new features and bug fixes
+Las **cookies de Steam Community** (necesarias para cromos e inventario) se introducen a mano en
+*Ajustes → Credenciales de Steam*.
 
-# Supported Languages
-Help contribute to this project by adding new translations or improving existing ones. **[Read more here](https://github.com/zevnda/steam-game-idler/discussions/148)**
+## Desarrollo
 
-| Language             | Flag | Language | Flag | Language | Flag |
-| -------------------- | ---- | -------- | ---- | -------- | ---- |
-| Chinese (Simplified) | 🇨🇳    | English  | 🇬🇧    | French   | 🇫🇷    |
-| German               | 🇩🇪    | Italian  | 🇮🇹    | Polish   | 🇵🇱    |
-| Portuguese (Brazil)  | 🇧🇷    | Russian  | 🇷🇺    | Spanish  | 🇪🇸    |
-| Turkish              | 🇹🇷    |          |      |          |      |
+Requisitos: Node 22+, pnpm, Rust (MSVC), .NET 8 SDK y Visual Studio Build Tools con C++.
 
-# License
-Copyright © 2024-2026 zevnda — **[Elastic-2.0 License](./LICENSE)**
+```powershell
+pnpm install
+pnpm build:libs   # compila SteamUtility (el agente de Steam en C#)
+pnpm td           # abre la app en modo desarrollo
+pnpm tb           # genera el instalador en src-tauri/target/release/bundle/
+```
 
-[downloads]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapibase.vercel.app%2Fapi%2Fgh-downloads%3Fuser%3Dzevnda%26repo%3Dsteam-game-idler%26full%3Dfalse&query=results.grandTotal&style=flat-square&color=%23a82869&label=Downloads
-[release]: https://img.shields.io/github/v/release/zevnda/steam-game-idler?style=flat-square&color=%232d6acc&label=Version
-[build]: https://img.shields.io/github/actions/workflow/status/zevnda/steam-game-idler/release.yml?style=flat-square&color=%2313a135&label=Build
-[discord]: https://img.shields.io/discord/1445588897076871277?label=Discord&style=flat-square&color=%236577e6
-[windows]: https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white&style=flat-square
-[linux]: https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black&style=flat-square
-[macos]: https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white&style=flat-square
+Estructura:
+
+- **`src/`**: interfaz (Next.js en modo export + HeroUI).
+- **`src-tauri/`**: aplicación nativa en Rust (Tauri 2).
+- **`libs/SteamUtility/`**: agente en C# con [SteamKit2](https://github.com/SteamRE/SteamKit) que
+  habla con Steam.
+
+## Versiones
+
+Seguimos [SemVer](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`. Cada versión se publica como
+Release en GitHub.
+
+## Licencia y créditos
+
+Moonly Idle es una versión modificada de
+**[Steam Game Idler](https://github.com/zevnda/steam-game-idler)** de zevnda y se distribuye bajo
+la **Elastic License 2.0** ([LICENSE](LICENSE)). Los cambios están descritos en
+[NOTICE.md](NOTICE.md). Moonly Idle no incluye ni desbloquea las funciones de pago del proyecto
+original.
+
+## Aviso
+
+Cualquier automatización de una cuenta de Steam es **bajo tu propia responsabilidad**. Moonly Idle
+no está afiliado a Valve, Steam ni zevnda.

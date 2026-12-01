@@ -10,7 +10,7 @@ import { invoke } from '@/shared/utils/invoke'
 
 // Mounted once from DashboardShell. Keeps playingSessionStore current from the daemon's
 // `playing_session` events, plus one `get_agent_playing_sessions` snapshot on mount - a block that
-// started before this listener existed (the user was already mid-game when SGI launched and
+// started before this listener existed (the user was already mid-game when Moonly Idle launched and
 // resumed its saved sessions) would otherwise never show. No log breadcrumb here: the Rust host
 // already logs every transition (steam_agent::process::handle_line), this is display-only.
 export const usePlayingSessionWatcher = () => {

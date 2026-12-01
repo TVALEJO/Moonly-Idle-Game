@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'sgi.inventoryManager.lockedItems'
+const STORAGE_KEY = 'moonly.inventoryManager.lockedItems'
 
 function readLockedItems() {
   try {

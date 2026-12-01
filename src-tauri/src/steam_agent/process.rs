@@ -585,7 +585,7 @@ fn spawn_session_lost(
 /// Reacts to an account's session ending for good, one of two ways: `session_rejected` (Steam
 /// refused the reconnect, e.g. a password change revoked the saved token) or
 /// `status_changed{result: "LoggedInElsewhere"}` (replaced by another client of the same logon
-/// type - `EResult.LogonSessionReplaced`, e.g. a second SGI instance signed into the same account;
+/// type - `EResult.LogonSessionReplaced`, e.g. a second Moonly Idle instance signed into the same account;
 /// the wire name predates that narrowing, see `DaemonHost.cs`). Stops this account's automation via
 /// the same underlying calls `stop_farming`/`stop_achievement_unlocker` make, then drops its idle
 /// claims without announcing (see `IdleClaimsRegistry::clear_account`), rather than leaving

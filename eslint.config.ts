@@ -134,8 +134,7 @@ const config = [
         {
           words: {
             exclude: [
-              'Steam Game Idler', // Brand name
-              'PRO', // Subscription model name
+              'Moonly Idle', // Brand name
               'beta', // Beta feature badge
               '^[\\s:/%$—•◯[\\]-]+$', // Punctuation and symbol-only
             ],

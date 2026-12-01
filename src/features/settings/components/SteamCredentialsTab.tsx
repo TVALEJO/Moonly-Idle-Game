@@ -42,7 +42,7 @@ export const SteamCredentialsDocsLink = () => {
 // Community cookies (sls/sma) once by pasting them, so Card Farming and Inventory Manager don't
 // need them re-entered every time (the same OS credential store backs all three surfaces via
 // `useSavedSteamCookies`). Moonly Idle has no automatic cookie acquisition - that was a paid
-// feature in Steam Game Idler and is not included.
+// feature in Moonly Idle and is not included.
 export const SteamCredentialsTab = ({
   isLoading,
   isSaving,

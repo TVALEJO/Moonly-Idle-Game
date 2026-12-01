@@ -114,7 +114,7 @@ export const Titlebar = ({ minimal = false }: TitlebarProps) => {
                   )}
                   data-tauri-drag-region
                 >
-                  Steam Game Idler
+                  Moonly Idle
                 </p>
               )}
             </div>

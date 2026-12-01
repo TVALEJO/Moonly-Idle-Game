@@ -1,5 +1,5 @@
 //! Pausing automation while another session on the same account is playing a game - the user
-//! launched a game on their real Steam client (often on a different machine than the one SGI runs
+//! launched a game on their real Steam client (often on a different machine than the one Moonly Idle runs
 //! on). Steam only lets one session per account "play" at a time; the daemon learns who holds that
 //! slot from Steam's own `PlayingSessionState` push (see `Daemon/Bot/SteamBot.cs::PlayingBlocked`)
 //! and reports it to [`super::process::PlayingSession`].

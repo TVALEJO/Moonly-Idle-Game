@@ -672,7 +672,7 @@ impl AgentManager {
 
     /// Every live session's playing-session state, keyed by normalized username - one snapshot
     /// the frontend reads on mount, so a block that started before it began listening for
-    /// `playing_session` events (e.g. the user was already mid-game when SGI launched) still shows.
+    /// `playing_session` events (e.g. the user was already mid-game when Moonly Idle launched) still shows.
     pub async fn playing_sessions(&self) -> HashMap<String, PlayingSession> {
         self.sessions
             .lock()

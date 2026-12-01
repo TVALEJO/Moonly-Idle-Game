@@ -46,7 +46,7 @@ static CREDENTIAL_LOCK: Mutex<()> = Mutex::new(());
 
 /// Namespaces this app's entries in the OS credential store so they can't collide with any other
 /// app's saved secrets for the same Windows user.
-const SERVICE_NAME: &str = "com.zevnda.steam-game-idler.agent";
+const SERVICE_NAME: &str = "com.moonly.idle.agent";
 
 /// Runs `f` against the `(service, key)` entry with `CREDENTIAL_LOCK` held for the whole call -
 /// including opening the entry, since the very first `Entry::new` in a process is also what
@@ -98,7 +98,7 @@ pub fn load_refresh_token(key: &str) -> AppResult<Option<String>> {
 /// tokens above - unrelated credential kinds that happen to share the same OS-keyring mechanism
 /// (see `steam_community::credentials`'s doc comment for why `steamLoginSecure` gets the same
 /// treatment as a refresh token rather than living in plain JSON).
-const COMMUNITY_SERVICE_NAME: &str = "com.zevnda.steam-game-idler.steam-community";
+const COMMUNITY_SERVICE_NAME: &str = "com.moonly.idle.steam-community";
 
 /// Saves (or overwrites) the given already-serialized cookie JSON for `steam_id`.
 pub fn save_steam_community_cookies(steam_id: &str, cookies_json: &str) -> AppResult<()> {
@@ -132,7 +132,7 @@ pub fn delete_steam_community_cookies(steam_id: &str) -> AppResult<()> {
 /// refresh token above), so it doesn't belong in a plaintext-adjacent JSON file either. Single
 /// fixed entry (not steam-id- or account-keyed) since the API key override is app-wide, not
 /// per-account.
-const WEB_API_KEY_SERVICE_NAME: &str = "com.zevnda.steam-game-idler.settings";
+const WEB_API_KEY_SERVICE_NAME: &str = "com.moonly.idle.settings";
 const WEB_API_KEY_ENTRY: &str = "steam-web-api-key";
 
 /// Saves (or overwrites) the user's Steam Web API key override.

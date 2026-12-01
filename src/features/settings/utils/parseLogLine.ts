@@ -11,13 +11,13 @@ export interface ParsedLogLine {
 
 // One line of `tracing_subscriber::fmt`'s default (non-ANSI, `with_target(true)`) format, as
 // configured in src-tauri/src/logging.rs:
-//   2026-11-10T04:28:26.588506Z  INFO steam_game_idler_lib::idling::claims: idling: claim updated ...
+//   2026-11-10T04:28:26.588506Z  INFO moonly_idle_lib::idling::claims: idling: claim updated ...
 // The level is right-padded to 5 chars, hence `\s+`. If logging.rs's layer config changes (e.g.
 // a custom timer or `with_target(false)`), this regex must change with it - lines would otherwise
 // fall through to the unparsed fallback rather than break.
 const TRACING_LINE = /^(\S+)\s+(ERROR|WARN|INFO|DEBUG|TRACE)\s+([^\s:]+(?:::[^\s:]+)*):\s?(.*)$/
 
-const CRATE_PREFIX = 'steam_game_idler_lib::'
+const CRATE_PREFIX = 'moonly_idle_lib::'
 
 // `log_frontend_event` (logging.rs) records the calling hook as a `source="..."` field right after
 // the message. Pulled out into the source column so frontend lines read like backend ones

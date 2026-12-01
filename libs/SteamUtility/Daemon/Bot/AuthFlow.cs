@@ -28,7 +28,7 @@ namespace SteamUtility.Daemon.Bot
         // OS won't report a name. Read here, that surfaces as one failed sign-in inside the sign-in
         // methods' own try/catch. A static field would throw while AuthFlow's type initializes,
         // taking down the whole daemon at startup, including resuming a saved session.
-        private static string DeviceFriendlyName => $"{Environment.MachineName} (Steam Game Idler)";
+        private static string DeviceFriendlyName => $"{Environment.MachineName} (Moonly Idle)";
 
         private readonly SteamBot _bot;
 

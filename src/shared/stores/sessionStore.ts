@@ -20,8 +20,8 @@ export function getAccountKey(account: SignedInAccount) {
   return account.mode === 'agent' ? `agent:${account.username}` : `local:${account.steamId}`
 }
 
-const STORAGE_KEY = 'sgi.session.accounts'
-const LEGACY_STORAGE_KEY = 'sgi.session.account'
+const STORAGE_KEY = 'moonly.session.accounts'
+const LEGACY_STORAGE_KEY = 'moonly.session.account'
 
 interface PersistedSession {
   accounts: Record<AccountKey, SignedInAccount>
@@ -43,7 +43,7 @@ function readPersistedSession() {
       return { accounts: parsed.accounts ?? {}, activeKey: parsed.activeKey ?? null }
     }
 
-    // Migrate the pre-multi-account shape (`sgi.session.account`, a bare `SignedInAccount`) - still
+    // Migrate the pre-multi-account shape (`moonly.session.account`, a bare `SignedInAccount`) - still
     // present on any machine that signed in before this step shipped.
     const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY)
     if (legacyRaw) {

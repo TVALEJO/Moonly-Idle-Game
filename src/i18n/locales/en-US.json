@@ -93,10 +93,6 @@
       "title": "Notice",
       "description": "Steam is closed. Please relaunch Steam to continue."
     },
-    "banner": {
-      "pastDue": "Your PRO subscription is past due. Please update your payment method to avoid losing access.",
-      "manageSubscription": "Manage Subscription"
-    },
     "badges": {
       "beta": "Beta"
     },
@@ -105,10 +101,6 @@
       "queue": "Queue",
       "overview": "Overview",
       "details": "Details"
-    },
-    "connect": {
-      "automaticTab": "Automatic",
-      "manualTab": "Manual"
     },
     "sort": {
       "nameAsc": "Name (A-Z)",
@@ -120,11 +112,11 @@
   "versionPolicy": {
     "outdated": {
       "title": "Update recommended",
-      "description": "This version of Steam Game Idler will stop working soon. Update now to keep using it without interruption."
+      "description": "This version of Moonly Idle will stop working soon. Update now to keep using it without interruption."
     },
     "unsupported": {
       "title": "Update required",
-      "description": "This version of Steam Game Idler is no longer supported. Update to the latest version to continue using the app."
+      "description": "This version of Moonly Idle is no longer supported. Update to the latest version to continue using the app."
     },
     "currentVersion": "Your version: {{version}}",
     "installUpdate": "Install update",
@@ -136,21 +128,10 @@
     "failed": "The update couldn't be completed. Check your internet connection and try again.",
     "continueWithoutUpdating": "Continue without updating"
   },
-  "legacyInstall": {
-    "title": "Remove old files?",
-    "description": "Updates no longer need administrator permission. The previous version left some files behind, and Windows will ask for permission one last time to remove them. Nothing that's running will be stopped.",
-    "remove": "Remove",
-    "removed": "Old files removed",
-    "declined": "Old files weren't removed",
-    "failed": "Couldn't remove the old files"
-  },
   "toast": {
     "checkUpdate": {
       "none": "You're already on the latest version",
       "error": "Couldn't check for updates. Please try again."
-    },
-    "paypalCheckout": {
-      "error": "Couldn't start PayPal checkout. Please try again."
     }
   },
   "notifications": {
@@ -176,7 +157,6 @@
     "guide": "Documentation",
     "issue": "Report an issue",
     "feature": "Feature request",
-    "joinDiscord": "Join our Discord",
     "changelog": "Changelog",
     "update": "Check for updates"
   },
@@ -184,8 +164,7 @@
     "star": "Star on GitHub"
   },
   "titlebar": {
-    "closeToTrayNotification": "Steam Game Idler will continue to run in the background",
-    "helpDesk": "Help Desk",
+    "closeToTrayNotification": "Moonly Idle will continue to run in the background",
     "updateReady": "Update ready"
   },
   "tray": {
@@ -194,131 +173,6 @@
     "update": "Check for updates..",
     "quit": "Quit",
     "noUpdates": "No updates available"
-  },
-  "proMode": {
-    "hero": {
-      "headline": "Unlock more features",
-      "subtext": "SGI's core features are <1>free</1>, and <3>always will be</3>. PRO exists purely for users who wish to support the ongoing development of SGI — the extra features are our way of saying <5>thank you</5> for your support.",
-      "viewTiers": "View PRO Tiers",
-      "startingAt": "Starting at ${{price}}/month · Cancel anytime"
-    },
-    "section": {
-      "topFeatures": "Top Features",
-      "seeAllFeatures": "View All Features",
-      "chooseTier": "Choose Your Tier",
-      "comparePlans": "Compare Tiers",
-      "faq": "FAQ"
-    },
-    "cards": {
-      "adFree": {
-        "title": "Ad-Free Experience",
-        "description": "Use SGI without any advertisements for a completely clean, distraction-free interface."
-      },
-      "themes": {
-        "title": "Exclusive Themes",
-        "description": "Customize SGI with exclusive color themes and animated signature themes."
-      },
-      "customBackground": {
-        "title": "Custom Background Image"
-      },
-      "customFont": {
-        "title": "Custom Fonts"
-      },
-      "liveSupport": {
-        "title": "Real-Time Live Support",
-        "description": "Skip the queue — chat directly with the developer via the in-app help desk and get support in real time."
-      },
-      "credentials": {
-        "title": "Automatic Steam Credentials Retrieval"
-      },
-      "multiAccount": {
-        "title": "Multi-Account Support",
-        "description": "Sign in and manage multiple Steam accounts at the same time."
-      },
-      "autoFarmCards": {
-        "title": "Trading Card Monitor",
-        "description": "SGI monitors your library and automatically starts farming any game that still has card drops remaining."
-      },
-      "gamesList": {
-        "title": "Automatic Games List Updates",
-        "description": "Your games list refreshes automatically every 15 minutes as you add and play games."
-      },
-      "multipleUnlockerGames": {
-        "title": "Unlock Achievements For Multiple Games",
-        "description": "Unlock achievements for several games at the same time in Achievement Unlocker instead of one at a time."
-      },
-      "freeGames": {
-        "title": "Free Game Redemption",
-        "description": "Automatically redeem free games on Steam the moment they become available — never miss a freebie."
-      },
-      "sellDupes": {
-        "title": "List Duplicate Items",
-        "description": "Easily list all duplicate inventory items for sale with a single click."
-      },
-      "customPresence": {
-        "title": "Custom Steam Status"
-      }
-    },
-    "tier": {
-      "mostPopular": "Most Popular",
-      "perMonth": "/month",
-      "everythingInCasualPlus": "Everything in casual, plus",
-      "currentPlan": "Current Plan",
-      "continueWithStripe": "Stripe",
-      "continueWithPaypal": "PayPal",
-      "processing": "Processing...",
-      "cancelAnytime": "Cancel Anytime",
-      "casual": {
-        "name": "Casual",
-        "discordRole": "Discord PRO Role",
-        "multiAccount": "3 Concurrent Accounts",
-        "multipleUnlockerGames": "Unlock 3 Games At Once"
-      },
-      "gamer": {
-        "name": "Gamer",
-        "freeGames": "Automatic Free Game Redemption",
-        "sellDupes": "List Duplicate Inventory Items",
-        "importTimings": "Import Achievement Unlock Timings",
-        "multipleUnlockerGames": "Unlock 32 Games At Once",
-        "multiAccount": "10 Concurrent Accounts"
-      }
-    },
-    "faq": {
-      "subscriptionNotActivated": {
-        "q": "I purchased PRO but my subscription is not activated?",
-        "a": "After checking out, you will receive an email containing your license key. Open the app, go to Settings → Subscription, paste your license key into the input field, and click Activate. If you are still experiencing issues, contact us via the help desk at the top-right of the app or at contact@steamgameidler.com."
-      },
-      "transferDevice": {
-        "q": "How do I transfer my license key to a new device?",
-        "a": "Your license key is tied to one device at a time. To transfer it, open the app on your new device, go to Settings → Subscription, enter your license key, and click Activate. A prompt will ask you to confirm the transfer. Once confirmed, your new device is active and the previous device loses access on its next launch. If you reinstalled the app on the same machine, no transfer is needed — your device is recognised by its hardware ID."
-      },
-      "cancel": {
-        "q": "How do I cancel my subscription?",
-        "a": "Go to Settings → Subscription → Manage Subscription, and follow the cancellation prompts. After cancellation, you will retain access to PRO benefits until the end of your current billing period."
-      },
-      "switchTier": {
-        "q": "Can I switch between tiers?",
-        "a": "Yes. Cancel your current subscription then re-subscribe to your desired tier following the standard subscription process."
-      },
-      "invoices": {
-        "q": "Where can I find invoices and receipts?",
-        "a": "You'll receive an email receipt after subscribing. For full billing history, go to Settings → Subscription → Manage Subscription."
-      },
-      "refund": {
-        "q": "What is the refund policy?",
-        "a": "PRO subscriptions are treated as donations and are generally non-refundable. Refunds are considered on a case-by-case basis. Contact us via the help desk at the top-right of the app or at contact@steamgameidler.com."
-      },
-      "chargeback": {
-        "q": "What happens if I file a chargeback?",
-        "a": "Fraudulent chargebacks significantly impact this small independent project. Filing one without prior communication may result in your access to this app being permanently revoked. If there was a billing error, we are always happy to work with you to get it sorted as fast as possible, so please contact us via the help desk at the top-right of the app or at contact@steamgameidler.com."
-      }
-    },
-    "modal": {
-      "footer": "Prices displayed are in USD and exclude taxes and currency conversion fees which may apply depending on your location and payment method."
-    },
-    "comparisonTable": {
-      "learnMoreFeatures": "Learn more about each feature"
-    }
   },
   "auth": {
     "landing": {
@@ -377,19 +231,10 @@
         "launchFailed": "Couldn't start the Steam client.",
         "summaryUnavailable": "Couldn't load account details right now."
       }
-    },
-    "hero": {
-      "idle": "Idle",
-      "farm": "Farm",
-      "unlock": "Unlock",
-      "claim": "Claim"
     }
   },
   "dashboard": {
     "sidebar": {
-      "goPro": {
-        "title": "Unlock PRO Perks"
-      },
       "nav": {
         "games": "Games",
         "idling": "Idling",
@@ -405,9 +250,6 @@
         "confirmDescription": "This will stop the automation currently running for {{name}} and sign that account out.",
         "error": "Sign-out cleanup didn't fully finish, but you've been signed out."
       },
-      "tier": {
-        "free": "Free"
-      },
       "accountSwitcher": {
         "modeAgent": "Signed in with Steam",
         "modeLocal": "Local Steam client",
@@ -415,8 +257,6 @@
         "steamRequired": "Steam needs to be running to switch to this account",
         "addAccount": {
           "trigger": "Add another account",
-          "capReached_one": "The {{tier}} plan allows {{count}} account signed in with Steam at a time. Sign out of one to add another, or upgrade for more.",
-          "capReached_other": "The {{tier}} plan allows {{count}} accounts signed in with Steam at a time. Sign out of one to add another, or upgrade for more.",
           "capReachedMax": "You've reached the maximum number of accounts that can be signed in with Steam at the same time.",
           "added": "Added {{name}}"
         },
@@ -425,7 +265,7 @@
           "modalTitle": "Signed in on another device",
           "modalDescription": "{{account}} was signed in on another device, so its automation has been paused. Sign in again to continue.",
           "reconnect": "Reconnect",
-          "sessionReplacedExplainer": "This usually happens when another copy of Steam Game Idler, or a similar tool, signs in to this account. Reconnecting here signs that one out.",
+          "sessionReplacedExplainer": "This usually happens when another copy of Moonly Idle, or a similar tool, signs in to this account. Reconnecting here signs that one out.",
           "useDifferentMethod": "Use a different sign-in method",
           "sessionEnded": {
             "badge": "Sign-in needed",
@@ -529,10 +369,6 @@
         "title": "Free Games Available!",
         "bodyOne": "{{name}} is free on Steam right now.",
         "bodyMany": "{{count}} new free games are available on Steam."
-      },
-      "autoRedeem": {
-        "success": "Auto-redeemed {{name}}",
-        "failure": "Couldn't auto-redeem {{name}}"
       },
       "correction": {
         "granted": "{{name}} was actually claimed successfully — the earlier failure notice was wrong."
@@ -701,9 +537,6 @@
         "title": "No blacklisted games",
         "description": "Add games from the Games With Drops tab to never farm those games. Leave it empty to farm all games with drops."
       },
-      "connect": {
-        "automaticDescription": "Signs in to Steam Community automatically to check for drops."
-      },
       "progress": {
         "activeTitleReadyFarm": "Farming ({{count}})",
         "activeTitleBulkIdle": "Building playtime ({{count}})",
@@ -742,10 +575,6 @@
           "title": "Skip refundable games",
           "description": "Don't farm a game while it's still inside Steam's refund window (bought within the last 14 days with under 2 hours of playtime)."
         },
-        "autoFarmCards": {
-          "title": "Monitor for card drops",
-          "description": "Periodically check for owned games with card drops remaining and automatically start farming them."
-        },
         "skipNoPlaytime": {
           "title": "Skip unplayed games",
           "description": "Don't farm games that have zero recorded playtime."
@@ -781,10 +610,6 @@
         "hidden": {
           "title": "Skip hidden achievements",
           "description": "Don't unlock achievements Steam has flagged as hidden."
-        },
-        "multipleGames": {
-          "title": "Run multiple games at once",
-          "description": "Work through up to {{count}} queued games concurrently instead of one at a time."
         },
         "interval": {
           "title": "Unlock interval",
@@ -859,14 +684,6 @@
         }
       },
       "importTimings": {
-        "title": "Import timings",
-        "cardTitle": "Copy another player",
-        "cardDescription": "Fetch another player's real achievement unlock times and use them",
-        "description": "Fetch another player's real achievement unlock times and use them to derive realistic per-achievement delays.",
-        "inputPlaceholder": "SteamID64, profile URL, or vanity URL",
-        "importButton": "Import",
-        "success_one": "Imported timing for {{count}} achievement",
-        "success_other": "Imported timings for {{count}} achievements",
         "errors": {
           "profilePrivate": "That profile is private or has no public achievement data.",
           "noTimestamps": "That player has no achievements with unlock timestamps for this game.",
@@ -926,13 +743,9 @@
       "unlockHint": "Click to unlock and list it",
       "badgeLevel": "Badge level {{level}}",
       "noBadge": "No badge crafted",
-      "connect": {
-        "automaticDescription": "Signs in to Steam Community automatically to load your inventory."
-      },
       "actions": {
         "listSelected": "List selected ({{count}})",
         "sellAll": "List all ({{count}})",
-        "sellDupes": "List dupes",
         "removeListings": "Remove listings",
         "lockItem": "Lock this item so it's never listed automatically",
         "listOne": "List",
@@ -946,10 +759,6 @@
         "sellAll": {
           "title": "List all visible items?",
           "description": "This will fetch a market price for and list up to {{count}} items currently shown, using your inventory settings' price preference and price limits. Estimated time: {{time}}. Leave the app running until the process is complete."
-        },
-        "sellDupes": {
-          "title": "List duplicate items?",
-          "description": "This will fetch a market price for and list up to {{count}} duplicate items (keeping one copy of each), using your inventory settings' price preference and price limits. Estimated time: {{time}}. Leave the app running until the process is complete."
         },
         "removeListings": {
           "title": "Remove all active listings?",
@@ -1058,19 +867,15 @@
         },
         "runAtStartup": {
           "label": "Run at startup",
-          "description": "Automatically launch Steam Game Idler when you sign in to your computer."
+          "description": "Automatically launch Moonly Idle when you sign in to your computer."
         },
         "startMinimized": {
           "label": "Start minimized",
-          "description": "Start Steam Game Idler in the background without opening its window."
+          "description": "Start Moonly Idle in the background without opening its window."
         },
         "closeToTray": {
           "label": "Close to tray",
-          "description": "Keep Steam Game Idler running in the background when you close the window."
-        },
-        "autoUpdateGamesList": {
-          "label": "Automatically update games list",
-          "description": "Silently refresh your games list in the background so it stays current without a manual refresh."
+          "description": "Keep Moonly Idle running in the background when you close the window."
         },
         "personaState": {
           "label": "Online status",
@@ -1086,11 +891,6 @@
             "offline": "Offline"
           }
         },
-        "customIdleStatus": {
-          "label": "Custom status while idling",
-          "description": "Replace the \"Playing [game]\" text your friends see while idling with your own custom message.",
-          "placeholder": "e.g. Farming trading cards"
-        },
         "gamesOnly": {
           "label": "Show games only",
           "description": "Only show owned games and family-shared games in your library, hiding DLC, soundtracks, videos, and tools. Changing this refreshes your games list."
@@ -1098,34 +898,7 @@
         "language": {
           "label": "Language",
           "description": "Choose the app's display language.",
-          "helpTranslate": "Help translate SGI"
-        }
-      },
-      "subscription": {
-        "title": "Subscription",
-        "status": {
-          "title": "Subscription status",
-          "description": "Your current plan and billing details.",
-          "inactive": "Inactive",
-          "renewsOn": "Renews on {{date}}",
-          "cancelsOn": "Cancels on {{date}}",
-          "manage": "Manage subscription",
-          "upgrade": "Upgrade"
-        },
-        "licenseKey": {
-          "title": "License key",
-          "description": "Activate a license key to unlock Pro features on this device.",
-          "placeholder": "Enter your license key",
-          "activate": "Activate",
-          "activated": "License key activated",
-          "copied": "License key copied"
-        },
-        "transfer": {
-          "title": "Transfer this license key?",
-          "description": "This license key is already active on another device. Activating it here will deactivate it there."
-        },
-        "errors": {
-          "activationFailed": "Couldn't activate this license key. Check that it's correct and try again."
+          "helpTranslate": "Help translate Moonly Idle"
         }
       },
       "customization": {
@@ -1140,51 +913,6 @@
           "cover": "Cover art",
           "banner": "Banner art"
         },
-        "background": {
-          "label": "Background image",
-          "description": "Use a custom image as the app's background.",
-          "choose": "Choose image",
-          "saved": "Background updated",
-          "cleared": "Background cleared",
-          "signatureThemeActive": "Background images are disabled while a signature theme is active."
-        },
-        "theme": {
-          "label": "Theme",
-          "description": "Choose a color theme for the app.",
-          "saved": "Theme updated",
-          "names": {
-            "default": "Default",
-            "blue": "Blue",
-            "red": "Red",
-            "purple": "Purple",
-            "pink": "Pink",
-            "orange": "Orange",
-            "black": "Black",
-            "white": "White",
-            "synthwave": "Synthwave",
-            "aurora": "Aurora",
-            "nebula": "Nebula",
-            "terminal": "Terminal",
-            "ember": "Ember",
-            "abyss": "Abyss",
-            "sugarDay": "Sugar Day",
-            "sugarNight": "Sugar Night",
-            "sakura": "Sakura",
-            "lofiRain": "Lo-fi Rain",
-            "fireflies": "Fireflies",
-            "holo": "Holo",
-            "blackHole": "Black Hole",
-            "lavaLamp": "Lava Lamp",
-            "circuit": "Circuit",
-            "luxe": "Luxe",
-            "arcade": "Arcade"
-          }
-        },
-        "font": {
-          "label": "Font",
-          "description": "Choose the app's font.",
-          "saved": "Font updated"
-        },
         "errors": {
           "backgroundInvalid": "That image couldn't be used - check the file type and size and try again.",
           "generic": "Something went wrong updating customization settings. Please try again. ({{code}})"
@@ -1193,8 +921,6 @@
       "steamCredentials": {
         "title": "Steam Credentials",
         "description": "Steam credentials are required in order to use the Card Farming and Inventory Manager features.",
-        "agentModeNote": "Not needed. This account signs in via Steam and gets its Steam Community session automatically.",
-        "automaticDescription": "Signs in to Steam Community automatically and saves the cookies here.",
         "errors": {
           "storeIoFailed": "Couldn't read or write your saved Steam credentials.",
           "generic": "Something went wrong updating your Steam credentials. Please try again. ({{code}})"
@@ -1204,14 +930,6 @@
         "notifications": {
           "label": "Free game notifications",
           "description": "Get a notification when a new free game is available on Steam."
-        },
-        "autoRedeem": {
-          "label": "Auto-redeem free games",
-          "description": "Automatically claim newly-discovered free games for this account.",
-          "signIn": "Sign in to Steam",
-          "reauthenticate": "Reauthenticate",
-          "sessionEstablished": "Signed in to the Steam Store",
-          "sessionCleared": "Signed out of the Steam Store"
         },
         "errors": {
           "ioFailed": "Couldn't read or write this account's free-games settings.",
@@ -1323,7 +1041,7 @@
         }
       },
       "footer": {
-        "version": "Steam Game Idler v{{version}}",
+        "version": "Moonly Idle v{{version}}",
         "github": "View source on GitHub"
       },
       "errors": {

@@ -1,7 +1,7 @@
 import type { SearchScopeId } from '@/shared/search/scopes'
 import { create } from 'zustand'
 
-const RECENT_SEARCHES_KEY = 'sgi.search.recentQueries'
+const RECENT_SEARCHES_KEY = 'moonly.search.recentQueries'
 const MAX_RECENT_SEARCHES = 10
 
 // Single source of truth for recent-search persistence - unlike `main`'s `searchStore`/

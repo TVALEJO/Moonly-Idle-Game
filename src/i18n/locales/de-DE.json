@@ -78,20 +78,12 @@
       "title": "Hinweis",
       "description": "Steam ist geschlossen. Bitte starten Sie Steam neu, um fortzufahren."
     },
-    "banner": {
-      "pastDue": "Ihr PRO-Abonnement ist überfällig. Bitte aktualisieren Sie Ihre Zahlungsmethode, um den Zugriff nicht zu verlieren.",
-      "manageSubscription": "Abonnement verwalten"
-    },
     "badges": {
       "beta": "Beta"
     },
     "tabs": {
       "allGames": "Alle Spiele",
       "queue": "Warteschlange"
-    },
-    "connect": {
-      "automaticTab": "Automatisch",
-      "manualTab": "Handbuch"
     },
     "sort": {
       "nameAsc": "Name (A-Z)",
@@ -107,9 +99,6 @@
     "checkUpdate": {
       "none": "Du bist bereits auf der neuesten Version",
       "error": "Es konnte nicht nach Updates gesucht werden. Bitte versuchen Sie es erneut."
-    },
-    "paypalCheckout": {
-      "error": "Der PayPal-Bezahlvorgang konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
     }
   },
   "notifications": {
@@ -120,7 +109,6 @@
     "guide": "Dokumentation",
     "issue": "Problem melden",
     "feature": "Funktion vorschlagen",
-    "joinDiscord": "Tritt unserem Discord bei",
     "changelog": "Änderungsverlauf",
     "update": "Nach Updates suchen"
   },
@@ -128,8 +116,7 @@
     "star": "Star on GitHub"
   },
   "titlebar": {
-    "closeToTrayNotification": "Steam Game Idler wird weiterhin im Hintergrund ausgeführt",
-    "helpDesk": "Hilfe-Center",
+    "closeToTrayNotification": "Moonly Idle wird weiterhin im Hintergrund ausgeführt",
     "updateReady": "Aktualisierung bereit"
   },
   "tray": {
@@ -137,125 +124,6 @@
     "recenter": "Fensterpositionen Zurücksetzen",
     "update": "Auf Updates überprüfen..",
     "quit": "Beenden"
-  },
-  "proMode": {
-    "hero": {
-      "headline": "Schalte mehr Funktionen frei",
-      "subtext": "Die Hauptfunktionen von SGI sind <1>kostenlos</1>, und <3>immer werden</3>. PRO existiert nur für Benutzer, die die laufende Entwicklung von SGI unterstützen wollen – die zusätzlichen Funktionen sind unsere Art, <5>Vielen Dank</5> für Ihre Unterstützung zu sagen.",
-      "viewTiers": "PRO-Stufen ansehen",
-      "startingAt": "Ab ${{price}}/Monat · Jederzeit kündbar"
-    },
-    "section": {
-      "chooseTier": "Wählen Sie Ihre Stufe",
-      "comparePlans": "Stufen vergleichen",
-      "faq": "Häufig gestellte Fragen"
-    },
-    "cards": {
-      "adFree": {
-        "title": "Werbefreies Erlebnis",
-        "description": "Nutzen Sie SGI ohne Werbung für eine völlig übersichtliche und ablenkungsfreie Benutzeroberfläche."
-      },
-      "themes": {
-        "title": "Exklusive Designs"
-      },
-      "customBackground": {
-        "title": "Individuelles Hintergrundbild"
-      },
-      "customFont": {
-        "title": "Benutzerdefinierte Schriftarten"
-      },
-      "liveSupport": {
-        "title": "Live-Support in Echtzeit",
-        "description": "Überspringen Sie die Warteschlange – chatten Sie direkt mit dem Entwickler über den In-App-Helpdesk und erhalten Sie Unterstützung in Echtzeit."
-      },
-      "credentials": {
-        "title": "Automatisierter Abruf von Steam-Anmeldeinformationen"
-      },
-      "multiAccount": {
-        "title": "Unterstützung mehrerer Konten",
-        "description": "Melden Sie sich an und verwalten Sie mehrere Steamkonten gleichzeitig."
-      },
-      "autoFarmCards": {
-        "description": "SGI überwacht Ihre Bibliothek und beginnt automatisch mit dem Farmen in allen Spielen, in denen noch Karten übrig sind."
-      },
-      "gamesList": {
-        "title": "Automatische Aktualisierung der Spiele liste",
-        "description": "Ihre Spiele liste wird alle 15 Minuten automatisch aktualisiert, wenn Sie Spiele hinzufügen und spielen."
-      },
-      "multipleUnlockerGames": {
-        "title": "Schalte Erfolge für mehrere Spiele frei",
-        "description": "Schalte Errungenschaften für mehrere Spiele gleichzeitig im Achievement Unlocker frei statt eines nach dem anderen."
-      },
-      "freeGames": {
-        "title": "Kostenlose Spieleinlösung",
-        "description": "Kostenlose Spiele auf Steam werden automatisch eingelöst, sobald sie verfügbar sind – so verpassen Sie nie wieder ein Gratisspiel."
-      },
-      "sellDupes": {
-        "description": "Alle doppelten Inventarartikel einfach mit einem Klick zum Verkauf auflisten."
-      },
-      "customPresence": {
-        "title": "Benutzerdefinierter Steam Status"
-      }
-    },
-    "tier": {
-      "mostPopular": "Am beliebtesten",
-      "perMonth": "/Monat",
-      "everythingInCasualPlus": "Alles im Casual plan, plus",
-      "currentPlan": "Aktueller Plan",
-      "continueWithStripe": "Stripe",
-      "continueWithPaypal": "PayPal",
-      "processing": "Verarbeite...",
-      "cancelAnytime": "Jederzeit kündbar",
-      "casual": {
-        "name": "Casual",
-        "discordRole": "Discord PRO Rolle",
-        "multiAccount": "3 gleichzeitige Konten",
-        "multipleUnlockerGames": "Schalte 3 Spiele gleichzeitig frei"
-      },
-      "gamer": {
-        "name": "Gamer",
-        "freeGames": "Automatische Einlösung des Gratisspiels",
-        "importTimings": "Erfolgs-Entsperrzeitpunkte importieren",
-        "multipleUnlockerGames": "Schalte 32 Spiele gleichzeitig frei",
-        "multiAccount": "10 gleichzeitige Konten"
-      }
-    },
-    "faq": {
-      "subscriptionNotActivated": {
-        "q": "Ich habe PRO gekauft, aber mein Abonnement ist nicht aktiviert?",
-        "a": "Nach dem Kauf erhalten Sie eine E-Mail mit Ihrem Lizenzschlüssel. Öffnen Sie die App, gehen Sie zu Einstellungen → Abonnement, fügen Sie Ihren Lizenzschlüssel in das Eingabefeld ein und klicken Sie auf Aktivieren. Sollten weiterhin Probleme auftreten, kontaktieren Sie uns bitte über den Hilfebereich oben rechts in der App oder per E-Mail an contact@steamgameidler.com."
-      },
-      "transferDevice": {
-        "q": "Wie übertrage ich meinen Lizenzschlüssel auf ein neues Gerät?",
-        "a": "Ihr Lizenzschlüssel ist jeweils nur an ein Gerät gebunden. Um ihn zu übertragen, öffnen Sie die App auf Ihrem neuen Gerät, gehen Sie zu Einstellungen → Abonnement, geben Sie Ihren Lizenzschlüssel ein und klicken Sie auf Aktivieren. Sie werden aufgefordert, die Übertragung zu bestätigen. Nach der Bestätigung ist Ihr neues Gerät aktiv und das vorherige Gerät verliert beim nächsten Start den Zugriff. Wenn Sie die App auf demselben Gerät neu installiert haben, ist keine Übertragung erforderlich – Ihr Gerät wird anhand seiner Hardware-ID erkannt."
-      },
-      "cancel": {
-        "q": "Wie kündige ich mein Abonnement?",
-        "a": "Gehen Sie zu Einstellungen → Abonnement → Abonnement verwalten und folgen Sie den Anweisungen zur Kündigung. Nach der Kündigung behalten Sie bis zum Ende Ihres aktuellen Abrechnungszeitraums weiterhin Zugriff auf die PRO-Vorteile."
-      },
-      "switchTier": {
-        "q": "Kann ich zwischen verschiedenen Plänen wechseln?",
-        "a": "Ja. Kündigen Sie Ihr aktuelles Abonnement und abonnieren Sie anschließend Ihr gewünschtes Abonnement gemäß dem üblichen Abonnementprozess neu."
-      },
-      "invoices": {
-        "q": "Wo finde ich Rechnungen und Quittungen?",
-        "a": "Nach dem Abonnieren erhalten Sie eine E-Mail-Quittung. Für den vollständigen Zahlungsverlauf gehen Sie auf Einstellungen → Abonnement → Abonnement verwalten."
-      },
-      "refund": {
-        "q": "Wie lauten die Rückerstattungsbedingungen?",
-        "a": "PRO Abonnements werden als Spenden behandelt und sind in der Regel nicht rückerstattbar. Rückerstattungen werden im Einzelfall geprüft. Kontaktieren Sie uns über den Hilfebereich oben rechts in der App oder per E-Mail an contact@steamgameidler.com."
-      },
-      "chargeback": {
-        "q": "Was passiert, wenn ich eine Rückbuchung veranlasse?",
-        "a": "Betrügerische Rückbuchungen schaden diesem kleinen, unabhängigen Projekt erheblich. Wenn Sie ohne vorherige Absprache eine Rückbuchung veranlassen, kann Ihr Zugang zu dieser App dauerhaft gesperrt werden. Sollte ein Abrechnungsfehler vorliegen, helfen wir Ihnen gerne, diesen schnellstmöglich zu beheben. Bitte kontaktieren Sie uns dazu über den Hilfebereich oben rechts in der App oder per E-Mail an contact@steamgameidler.com."
-      }
-    },
-    "modal": {
-      "footer": "Die angezeigten Preise verstehen sich in US-Dollar und beinhalten keine Steuern und Gebühren für die Währungsumrechnung, die je nach Standort und Zahlungsmethode anfallen können."
-    },
-    "comparisonTable": {
-      "learnMoreFeatures": "Erfahren Sie mehr über die einzelnen Funktionen"
-    }
   },
   "auth": {
     "landing": {
@@ -320,9 +188,6 @@
         "confirmTitle": "Abmelden?",
         "confirmDescription": "Dadurch wird die aktuell für {{name}} laufende Automatisierung gestoppt und das Konto abgemeldet.",
         "error": "Die Abmeldebereinigung wurde nicht vollständig abgeschlossen, aber Sie wurden abgemeldet."
-      },
-      "tier": {
-        "free": "Kostenlos"
       },
       "accountSwitcher": {
         "modeAgent": "Über Steam angemeldet",
@@ -422,10 +287,6 @@
         "title": "Kostenlose Spiele verfügbar!",
         "bodyOne": "{{name}} ist jetzt kostenlos auf Steam erhältlich.",
         "bodyMany": "{{count}} neue kostenlose Spiele sind auf Steam verfügbar."
-      },
-      "autoRedeem": {
-        "success": "Automatisch eingelöst {{name}}",
-        "failure": "Automatische Einlösung fehlgeschlagen {{name}}"
       },
       "correction": {
         "granted": "{{name}} wurde tatsächlich erfolgreich beansprucht – die vorherige Fehlermeldung war falsch."
@@ -548,10 +409,6 @@
           "title": "Versteckte Errungenschaften überspringen",
           "description": "Errungenschaften die Steam als ausgeblendet markiert hat nicht freischalten."
         },
-        "multipleGames": {
-          "title": "Mehrere Spiele gleichzeitig ausführen",
-          "description": "Bearbeite bis zu {{count}} in der Warteschlange befindliche Spiele gleichzeitig, anstatt eines nach dem anderen."
-        },
         "interval": {
           "title": "Entsperr Intervall",
           "description": "Zwischen den Entsperrvorgängen eine zufällige Verzögerung zwischen {{min}} und {{max}} Minuten hinzufügen.",
@@ -577,10 +434,6 @@
         }
       },
       "importTimings": {
-        "title": "Zeiten importieren",
-        "description": "Holen Sie die tatsächlichen Freischaltzeiten der Erfolge anderer Spieler und verwenden Sie diese, um realistische Verzögerungen pro Erfolg abzuleiten.",
-        "inputPlaceholder": "SteamID64, Profil-URL oder Vanity-URL",
-        "importButton": "Importieren",
         "errors": {
           "profilePrivate": "Dieses Profil ist Privat oder hat keine öffentlichen Errungenschafts daten.",
           "noTimestamps": "Dieser Spieler hat keine Errungenschaften mit dem Entsperrzeitstempel für dieses Spiel.",

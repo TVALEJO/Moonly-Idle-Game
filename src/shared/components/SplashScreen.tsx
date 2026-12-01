@@ -32,7 +32,7 @@ export const SplashScreen = ({ children, className }: SplashScreenProps) => {
           <SplashGlow />
           <SplashMark />
           <p className={`${unbounded.className} relative text-4xl font-black uppercase text-white`}>
-            Steam Game Idler
+            Moonly Idle
           </p>
         </div>
         {children}
