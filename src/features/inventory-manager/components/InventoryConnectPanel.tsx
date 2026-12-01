@@ -33,8 +33,6 @@ export const InventoryConnectPanel = ({
   return (
     <SteamCookiesConnectPanel<SteamCookies>
       art={<InventoryPreview />}
-      automaticDescription={t('dashboard.inventoryManager.connect.automaticDescription')}
-      automaticTabLabel={t('common.connect.automaticTab')}
       errorSlot={
         errorCode ? (
           <Alert status='danger'>
@@ -48,7 +46,6 @@ export const InventoryConnectPanel = ({
         ) : undefined
       }
       isSubmitting={isConnecting}
-      manualTabLabel={t('common.connect.manualTab')}
       savedCredentialsNote={t('common.manualCookies.savedFromSettingsNote')}
       showClear
       showLearnMoreLink

@@ -318,11 +318,9 @@ export const SettingsModal = () => {
                 <SettingsPanel id='steamCredentials' titleAction={<SteamCredentialsDocsLink />}>
                   <SteamCredentialsTab
                     actionErrorCode={steamCredentials.actionErrorCode}
-                    isAcquiring={steamCredentials.isAcquiring}
                     isLoading={steamCredentials.isLoading}
                     isSaving={steamCredentials.isSaving}
                     loadErrorCode={steamCredentials.loadErrorCode}
-                    onAcquire={steamCredentials.acquire}
                     onRefresh={steamCredentials.refresh}
                     onSave={steamCredentials.save}
                   />

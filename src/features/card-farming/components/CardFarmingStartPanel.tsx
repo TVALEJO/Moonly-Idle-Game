@@ -33,8 +33,6 @@ export const CardFarmingStartPanel = ({
   return (
     <SteamCookiesConnectPanel<SteamCookies>
       art={<GamesWithDropsPreview />}
-      automaticDescription={t('dashboard.cardFarming.connect.automaticDescription')}
-      automaticTabLabel={t('common.connect.automaticTab')}
       errorSlot={
         errorCode ? (
           <Alert status='danger'>
@@ -48,7 +46,6 @@ export const CardFarmingStartPanel = ({
         ) : undefined
       }
       isSubmitting={isConnecting}
-      manualTabLabel={t('common.connect.manualTab')}
       savedCredentialsNote={t('common.manualCookies.savedFromSettingsNote')}
       showClear
       showLearnMoreLink

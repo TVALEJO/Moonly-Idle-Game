@@ -4,26 +4,11 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TbExternalLink, TbSettings } from 'react-icons/tb'
 import { EMPTY_MANUAL_COOKIES_FORM_VALUE, ManualCookiesForm } from './ManualCookiesForm'
-import {
-  Button,
-  Tab,
-  TabIndicator,
-  TabList,
-  TabListContainer,
-  TabPanel,
-  TabsRoot,
-  toast,
-  Typography,
-} from '@heroui/react'
+import { Button, toast, Typography } from '@heroui/react'
 import { PageBanner, PageBannerArea } from '@/shared/components/dashboard/PageBanner'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { useSavedSteamCookies } from '@/shared/hooks/useSavedSteamCookies'
-import { useProModalStore } from '@/shared/stores/proModalStore'
-import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { openExternalLink } from '@/shared/utils/links'
 import { showErrorToast } from '@/shared/utils/showErrorToast'
-import { hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 // Single source of truth for the Steam Credentials docs link - shared by every surface that shows
 // a "Learn more" button pointing at it (SteamCredentialsTab's own embedded title row, and this
@@ -38,8 +23,6 @@ const STEAM_COMMUNITY_URL = 'https://steamcommunity.com/'
 // Shown as the link text instead of the full URL: the link can't wrap, so the full
 // `https://.../` pushed the whole link onto its own line at the default window width.
 const STEAM_COMMUNITY_LABEL = 'steamcommunity.com'
-
-type CookieMethod = 'automatic' | 'manual'
 
 interface SteamCookiesConnectPanelProps<T extends SteamCookiesLike> {
   // Only rendered in the default 'standalone' variant (AuthCard's heading) - 'embedded' skips
@@ -57,9 +40,6 @@ interface SteamCookiesConnectPanelProps<T extends SteamCookiesLike> {
   // for mounting inside an already-chrome'd container (SteamCredentialsTab, inside the Settings
   // modal's tab panel).
   variant?: 'standalone' | 'embedded'
-  automaticTabLabel: string
-  manualTabLabel: string
-  automaticDescription: string
   savedCredentialsNote: string
   isSubmitting: boolean
   errorSlot?: ReactNode
@@ -97,10 +77,8 @@ interface SteamCookiesConnectPanelProps<T extends SteamCookiesLike> {
 // panel, Inventory Manager's connect panel, and the Settings modal's Steam Credentials tab (folded
 // in 2026-07-18, see `variant`'s doc comment for how it adapts to that tab's embedded layout) - so
 // entering/clearing cookies looks and behaves identically everywhere instead of three hand-synced
-// near-duplicates. Always shows both the automatic (gamer-tier) and manual tabs, rather than hiding
-// automatic entirely for a non-gamer account: the automatic tab stays a real, selectable `Tab`
-// (never `isDisabled`), just intercepted in `onSelectionChange` to open the pro modal instead of
-// switching tabs when gated - mirrors `InventoryPageHeader`'s "List Dupes" button gate. Deliberately
+// near-duplicates. Moonly Idle: manual cookies only - Steam Game Idler's automatic cookie
+// acquisition was a paid feature and is not included. Deliberately
 // just a **connect** step - it never starts/fetches anything feature-specific itself, only
 // validates+persists cookies via the caller's `onConnect`.
 //
@@ -110,9 +88,6 @@ interface SteamCookiesConnectPanelProps<T extends SteamCookiesLike> {
 export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
   title,
   variant = 'standalone',
-  automaticTabLabel,
-  manualTabLabel,
-  automaticDescription,
   savedCredentialsNote,
   isSubmitting,
   errorSlot,
@@ -125,12 +100,7 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
   onConnect,
 }: SteamCookiesConnectPanelProps<T>) {
   const { t } = useTranslation()
-  const account = useSessionStore(state => state.account)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  const canUseAutomatic = hasGamerAccess(subscriptionTier)
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
   const { savedCookies, isLoaded, save, clear } = useSavedSteamCookies<T>()
-  const [method, setMethod] = useState<CookieMethod>(canUseAutomatic ? 'automatic' : 'manual')
   const [cookiesForm, setCookiesForm] = useState(EMPTY_MANUAL_COOKIES_FORM_VALUE)
   const [prefilledFromSaved, setPrefilledFromSaved] = useState(false)
   const [isClearing, setIsClearing] = useState(false)
@@ -157,27 +127,12 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
     }
   }, [isLoaded, savedCookies, prefilledFromSaved])
 
-  const canSubmitManual = cookiesForm.sls.trim() !== ''
-  const canSubmit = method === 'automatic' || canSubmitManual
-  const submitLabel = method === 'automatic' ? t('common.actions.signIn') : t('common.actions.save')
+  const canSubmit = cookiesForm.sls.trim() !== ''
+  const submitLabel = t('common.actions.save')
 
   // Manual cookies are only ever persisted (`save`) once `onConnect` has actually proven they
-  // authenticate, so a mistyped or stale paste never sits in the credential store. Automatic-path
-  // cookies are never saved from this component's own `save()` (Settings' "Automatic" tab persists
-  // its own result via `onAcquire`/`onConnect` itself instead - see `skipAutoSave`'s doc comment).
+  // authenticate, so a mistyped or stale paste never sits in the credential store.
   const handleSubmit = async () => {
-    if (method === 'automatic') {
-      // Re-checks `canUseAutomatic` here, not just at tab-selection time - `method` is local UI
-      // state that isn't kept in sync with a live subscription downgrade, so a panel left open with
-      // "automatic" already selected across a downgrade could otherwise still submit that path once.
-      if (!canUseAutomatic) {
-        openProModalWithTier('gamer')
-        return
-      }
-      const ok = await onConnect(undefined)
-      if (ok && showSuccessToast) toast.success(t('common.manualCookies.savedToast'))
-      return
-    }
     const manualCookies = {
       // The backend mints its own `sessionid` for every manually-supplied cookie set (see
       // `session::resolve`'s Rust-side doc comment) - this placeholder is never actually used.
@@ -244,29 +199,22 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
 
   const isStandalone = variant !== 'embedded'
 
-  // A Gamer-tier agent-mode account never needs cookies: its session is minted automatically, so
-  // the tabs and cookie form don't apply to it (SteamCredentialsTab hides them for the same
-  // account). Card Farming/Inventory Manager only show this panel to it when that automatic connect
-  // failed (Family View, Steam being down), so it gets just the error and a retry instead.
-  const isAutomaticOnly = isStandalone && account?.mode === 'agent' && canUseAutomatic
-
   // The intro: what the credentials are for, plus - on the manual tab only, where it's relevant -
   // a second paragraph saying where the cookies come from. Owned here rather than by each host so
   // that second paragraph can follow the selected tab.
-  const cookiesSourceNote =
-    method === 'manual' ? (
-      <>
-        {t('common.manualCookies.getCookiesNote')}{' '}
-        <button
-          type='button'
-          className='inline-flex cursor-pointer items-center gap-1 text-accent hover:text-accent/80 duration-150'
-          onClick={() => openExternalLink(STEAM_COMMUNITY_URL)}
-        >
-          {STEAM_COMMUNITY_LABEL}
-          <TbExternalLink fontSize={12} />
-        </button>
-      </>
-    ) : null
+  const cookiesSourceNote = (
+    <>
+      {t('common.manualCookies.getCookiesNote')}{' '}
+      <button
+        type='button'
+        className='inline-flex cursor-pointer items-center gap-1 text-accent hover:text-accent/80 duration-150'
+        onClick={() => openExternalLink(STEAM_COMMUNITY_URL)}
+      >
+        {STEAM_COMMUNITY_LABEL}
+        <TbExternalLink fontSize={12} />
+      </button>
+    </>
+  )
 
   const buttonSize = isStandalone ? 'md' : 'sm'
   // The banner's white call to action, like every other banner's main button
@@ -277,29 +225,6 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
       {t('common.actions.settings')}
     </Button>
   )
-
-  if (isAutomaticOnly) {
-    return (
-      <PageBannerArea>
-        {/* "Steam Community" is Steam's product name, so it isn't translated. */}
-        <PageBanner art={art} description={automaticDescription} title='Steam Community'>
-          <div className='flex flex-col gap-4'>
-            {errorSlot}
-            <div className='flex flex-wrap items-center gap-2'>
-              <Button
-                className={primaryButtonClassName}
-                isPending={isSubmitting}
-                onPress={() => onConnect(undefined)}
-              >
-                {t('common.actions.tryAgain')}
-              </Button>
-              {settingsButton}
-            </div>
-          </div>
-        </PageBanner>
-      </PageBannerArea>
-    )
-  }
 
   const content = (
     <div className='flex flex-col gap-4'>
@@ -317,40 +242,7 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
         </div>
       )}
 
-      <TabsRoot
-        selectedKey={method}
-        onSelectionChange={key => {
-          if (key === 'automatic' && !canUseAutomatic) {
-            openProModalWithTier('gamer')
-            return
-          }
-          setMethod(key as CookieMethod)
-        }}
-      >
-        <TabListContainer>
-          <TabList>
-            <Tab className={!canUseAutomatic ? 'opacity-60' : undefined} id='automatic'>
-              <span className='inline-flex items-center gap-1.5'>
-                {automaticTabLabel}
-                {!canUseAutomatic && <TierBadge tier='gamer' />}
-              </span>
-              <TabIndicator />
-            </Tab>
-            <Tab id='manual'>
-              {manualTabLabel}
-              <TabIndicator />
-            </Tab>
-          </TabList>
-        </TabListContainer>
-        <TabPanel className='pt-4' id='automatic'>
-          <Typography color='muted' type='body-sm'>
-            {automaticDescription}
-          </Typography>
-        </TabPanel>
-        <TabPanel className='flex flex-col gap-3 pt-4' id='manual'>
-          {manualForm}
-        </TabPanel>
-      </TabsRoot>
+      <div className='flex flex-col gap-3'>{manualForm}</div>
 
       {/* Between the inputs and the buttons, where the user is already looking after pressing
           Save/Sign in, rather than above the tabs where it was easy to miss. */}

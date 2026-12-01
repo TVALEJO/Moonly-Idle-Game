@@ -27,7 +27,6 @@ export const useSteamCredentialsSettings = () => {
   const account = useSessionStore(state => state.account)
   const [isLoading, setIsLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [isAcquiring, setIsAcquiring] = useState(false)
   const [loadErrorCode, setLoadErrorCode] = useState<string | null>(null)
   const [actionErrorCode, setActionErrorCode] = useState<string | null>(null)
 
@@ -95,37 +94,12 @@ export const useSteamCredentialsSettings = () => {
     [account],
   )
 
-  // Gamer-tier-only automatic sign-in (mirrors CardFarmingStartPanel/InventoryConnectPanel's own
-  // automatic option, gated the same way by the caller) - runs the acquisition flow and persists
-  // the result via `acquire_and_save_steam_credentials` in one round trip, rather than acquiring
-  // then calling `save` separately.
-  const acquire = useCallback(async () => {
-    if (!account) return false
-    setIsAcquiring(true)
-    setActionErrorCode(null)
-    try {
-      const acquired = await invoke<SteamCookies>('acquire_and_save_steam_credentials', { account })
-      useSteamCookiesStore
-        .getState()
-        .updateEntry(getAccountKey(account), { isChecked: true, savedCookies: acquired })
-      return true
-    } catch (error) {
-      console.error('Error in (acquire_and_save_steam_credentials):', error)
-      setActionErrorCode(String(error))
-      return false
-    } finally {
-      setIsAcquiring(false)
-    }
-  }, [account])
-
   return {
     isLoading,
     isSaving,
-    isAcquiring,
     loadErrorCode,
     actionErrorCode,
     refresh: load,
     save,
-    acquire,
   }
 }

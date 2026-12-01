@@ -12,11 +12,9 @@ import { errorMessageKey } from '../utils/errorMessageKey'
 import { toast } from '@heroui/react'
 import { useSavedSteamCookies } from '@/shared/hooks/useSavedSteamCookies'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { invoke } from '@/shared/utils/invoke'
 import { showErrorToast } from '@/shared/utils/showErrorToast'
 import { clearSavedSteamCookies } from '@/shared/utils/steamCommunitySessionExpired'
-import { canResolveCookiesAutomatically, hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 // Data/actions for the inventory-manager page - fetch/cache/connect, market actions (price lookup,
 // listing, removing listings), and this account's selling-preferences settings. Page-scoped, not
@@ -32,7 +30,6 @@ import { canResolveCookiesAutomatically, hasGamerAccess } from '@/shared/utils/s
 export const useInventory = () => {
   const { t } = useTranslation()
   const account = useSessionStore(state => state.account)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
   const { savedCookies } = useSavedSteamCookies<SteamCookies>()
   const [resolvedSteamId, setResolvedSteamId] = useState<string | null>(null)
   const [items, setItems] = useState<InventoryItem[]>([])
@@ -81,17 +78,12 @@ export const useInventory = () => {
     [t, account],
   )
 
-  // Refuses to let `manualCookies: undefined` reach the backend for a non-gamer account -
-  // `session::resolve` has no Rust-side tier check at all, so without this, any action that reuses
-  // `manualCookiesRef.current` (which is `undefined` both right after a session-expiry reset and
-  // whenever `hasLoaded` came from `get_inventory_cache` alone, without a real connect ever having
-  // run - see this hook's init effect) would silently succeed via automatic derivation for free.
-  // Treated like a dead credential: clear the ref/saved cookies and drop back to the connect panel
-  // (`hasLoaded: false`, discarding whatever cache was showing) rather than proceeding.
+  // Refuses to call the backend without manual cookies (Moonly Idle has no automatic cookie
+  // acquisition): clears the ref/saved cookies and drops back to the connect panel instead.
   const enforceCookieGate = useCallback(
     (manualCookies: SteamCookies | undefined) => {
       if (!account) return false
-      if (canResolveCookiesAutomatically(manualCookies !== undefined, subscriptionTier)) return true
+      if (manualCookies !== undefined) return true
       manualCookiesRef.current = undefined
       clearSavedSteamCookies(account)
       setHasLoaded(false)
@@ -99,7 +91,7 @@ export const useInventory = () => {
       setHasVerifiedConnection(false)
       return false
     },
-    [account, subscriptionTier],
+    [account],
   )
 
   // The actual "safe to show inventory content" gate `InventoryManagerPage` renders on - `hasLoaded`
@@ -110,21 +102,7 @@ export const useInventory = () => {
   // combination to trigger a real re-check. True if either this session already proved a real
   // connection, or `useAutoConnectSteamCookies` is actually about to run a background re-check for
   // this account right now.
-  //
-  // Deliberately mirrors `useAutoConnectSteamCookies`'s own two trigger branches exactly, NOT
-  // `canResolveCookiesAutomatically(!!savedCookies, subscriptionTier)` - that function answers "is
-  // an automatic connect *tier-permitted* right now" (correct for `enforceCookieGate`'s use below,
-  // which gates an already-in-flight action), not "*will* an automatic connect actually happen in
-  // the background" (what this gate needs). Those two questions diverge for a gamer-tier **local**
-  // (CLI) account with no saved cookies: `canResolveCookiesAutomatically` says yes (gamer tier can
-  // always resolve automatically once attempted), but `useAutoConnectSteamCookies`'s agent-mode
-  // daemon-derive branch never fires for local mode - local mode's own "automatic" path only ever
-  // runs from an explicit user click on the connect panel's Automatic tab, never silently on mount.
-  // Using the wrong predicate here left exactly that account shape (gamer-tier, CLI/local mode, no
-  // saved cookies) stuck showing yesterday's cached inventory forever, even across an app restart,
-  // since nothing ever ran the real re-check this gate assumed was coming.
-  const willAutoVerifyInBackground =
-    (account?.mode === 'agent' && hasGamerAccess(subscriptionTier)) || !!savedCookies
+  const willAutoVerifyInBackground = !!savedCookies
   const canAccessInventory = hasLoaded && (hasVerifiedConnection || willAutoVerifyInBackground)
 
   // Re-reads just the settings half of init() - exposed as `refreshSettings` so this page's own

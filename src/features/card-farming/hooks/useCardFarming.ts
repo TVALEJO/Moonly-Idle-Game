@@ -3,11 +3,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useGamesWithDrops } from './useGamesWithDrops'
 import { useCardFarmingStore } from '@/shared/stores/cardFarmingStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
 import { clearSavedSteamCookies } from '@/shared/utils/steamCommunitySessionExpired'
-import { canResolveCookiesAutomatically } from '@/shared/utils/subscriptionAccess'
 
 // Start/stop/connect actions for the card-farming page. Reads the shared `cardFarmingStore` (kept
 // current by `useCardFarmingSync`, mounted permanently in `DashboardShell`) rather than tracking its
@@ -33,7 +31,6 @@ import { canResolveCookiesAutomatically } from '@/shared/utils/subscriptionAcces
 // instead of double-sourcing state.
 export const useCardFarming = () => {
   const account = useSessionStore(state => state.account)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
   const state = useCardFarmingStore(state => state.state)
   const [isStarting, setIsStarting] = useState(false)
   const [isStopping, setIsStopping] = useState(false)
@@ -78,22 +75,18 @@ export const useCardFarming = () => {
     }
   }, [state.sessionExpired, account])
 
-  // Refuses to let `manualCookies: undefined` reach the backend for a non-gamer account -
-  // `session::resolve` has no Rust-side tier check at all, so without this, any call site that
-  // reuses `manualCookiesRef.current` (which is `undefined` both right after a session-expiry
-  // reset and before the very first successful connect) would silently succeed via automatic
-  // derivation for free. Treated exactly like a dead credential: clear the ref/saved cookies and
-  // drop back to the connect panel, rather than proceeding.
+  // Refuses to call the backend without manual cookies (Moonly Idle has no automatic cookie
+  // acquisition): clears the ref/saved cookies and drops back to the connect panel instead.
   const enforceCookieGate = useCallback(
     (manualCookies: SteamCookies | undefined) => {
       if (!account) return false
-      if (canResolveCookiesAutomatically(manualCookies !== undefined, subscriptionTier)) return true
+      if (manualCookies !== undefined) return true
       manualCookiesRef.current = undefined
       clearSavedSteamCookies(account)
       setConnected(false)
       return false
     },
-    [account, subscriptionTier],
+    [account],
   )
 
   const connect = useCallback(
