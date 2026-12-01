@@ -1,0 +1,103 @@
+# Lint, typecheck, formatting and tests for Moonly Idle (frontend + Rust backend + SteamUtility).
+# The husky pre-commit hook only checks staged files; this is the gate that can't be skipped.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      # Each check runs even if an earlier one failed, so one run reports every problem at once.
+      - name: Prettier
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec prettier --check .
+
+      - name: ESLint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint
+
+      - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck
+
+      - name: i18n keys
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm i18n:check
+
+      - name: Next.js build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+  rust:
+    # Windows, the platform Moonly Idle ships for, so the Windows-only code paths compile too.
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: rustfmt
+        run: cargo fmt --check
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # Stand-ins for the two git-ignored build outputs tauri-build looks for: `libs/*` (the
+      # SteamUtility .NET build) and `../out` (the Next.js export).
+      - name: Stub build outputs
+        shell: bash
+        run: |
+          mkdir -p libs ../out
+          touch libs/ci-placeholder
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --lib --locked
+
+  steam-utility:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build SteamUtility
+        run: dotnet build ./libs/SteamUtility/SteamUtility.csproj -c Release

@@ -56,11 +56,11 @@
       }
     },
     "licenseFile": "LICENSE",
-    "createUpdaterArtifacts": false
+    "createUpdaterArtifacts": true
   },
   "plugins": {
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJCMjg1MEU4NzE3M0VGOUIKUldTYjczTng2RkFvdTFFbTNJVnE1bWk2bFp6bW84NUJ5VHFKWCtYcmVKTXZrZUNIUm1IRzBxQ3IK",
       "endpoints": [
         "https://github.com/TVALEJO/Moonly-Idle-Game/releases/latest/download/latest.json"
       ],
