@@ -5,23 +5,12 @@
   "author": "zevnda",
   "license": "Elastic-2.0",
   "private": true,
-  "workspaces": [
-    "docs"
-  ],
   "scripts": {
     "dev": "next dev",
-    "dev:docs": "pnpm --filter steam-game-idler-docs dev",
-    "dev:all": "pnpm td & pnpm --filter steam-game-idler-docs dev",
-    "pub:docs": "pnpm --filter steam-game-idler-docs pub",
     "build": "next build",
-    "build:docs": "pnpm --filter steam-game-idler-docs build",
-    "build:all": "pnpm build && pnpm build:docs",
     "build:libs": "node scripts/build-libs.mjs",
     "start": "next start",
-    "start:docs": "pnpm --filter steam-game-idler-docs start",
     "lint": "eslint .",
-    "lint:docs": "pnpm --filter steam-game-idler-docs lint",
-    "lint:all": "pnpm lint && pnpm lint:docs",
     "i18n:check": "node scripts/check-i18n.mjs",
     "tauri": "tauri",
     "prepare": "husky",
@@ -30,9 +19,7 @@
     "pretd": "node scripts/ensure-libs-built.mjs",
     "td": "tauri dev",
     "pretb": "node scripts/ensure-libs-built.mjs",
-    "tb": "tauri build",
-    "dd": "pnpm --filter steam-game-idler-docs dev",
-    "main": "git checkout main && git pull && git fetch -p"
+    "tb": "tauri build"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -152,40 +152,6 @@ export const useSettingsModal = () => {
     }
   }, [])
 
-  // Mirrors `saveAntiAway` exactly - a toggle switch, not a form field. `useTheme` (mounted at the
-  // app root, not here) picks up the resulting `settings.theme` value independently via its own
-  // `get_settings` call - this action only persists the choice; `CustomizationSettingsTab`'s own
-  // handler calls `applyTheme` directly for an instant preview rather than waiting on that.
-  const saveTheme = useCallback(async (theme: string) => {
-    setActionErrorCode(null)
-    try {
-      setSettings(await invoke<Settings>('set_theme', { theme }))
-      logFrontendInfo('useSettingsModal', 'theme setting saved', { theme })
-      return true
-    } catch (error) {
-      console.error('Error in (set_theme):', error)
-      setActionErrorCode(String(error))
-      return false
-    }
-  }, [])
-
-  // Mirrors `saveTheme` exactly. `useFont` (mounted at the app root, not here) picks up the
-  // resulting `settings.font` value independently via its own `get_settings` call -
-  // `CustomizationSettingsTab`'s own handler calls `applyFont` directly for an instant preview
-  // rather than waiting on that.
-  const saveFont = useCallback(async (font: string) => {
-    setActionErrorCode(null)
-    try {
-      setSettings(await invoke<Settings>('set_font', { font }))
-      logFrontendInfo('useSettingsModal', 'font setting saved', { font })
-      return true
-    } catch (error) {
-      console.error('Error in (set_font):', error)
-      setActionErrorCode(String(error))
-      return false
-    }
-  }, [])
-
   // Mirrors `saveAntiAway` exactly. `AppTooltip.Root` (used throughout the app) reads
   // `disableTooltipsStore` directly - `CustomizationSettingsTab`'s handler writes that store after
   // a successful save, same split every other live-synced toggle here uses.
@@ -197,37 +163,6 @@ export const useSettingsModal = () => {
       return true
     } catch (error) {
       console.error('Error in (set_disable_tooltips):', error)
-      setActionErrorCode(String(error))
-      return false
-    }
-  }, [])
-
-  // Unlike the toggles above, this persists a file (see `customization::set_background`) - `path`
-  // comes from `@tauri-apps/plugin-dialog`'s file picker, resolved by
-  // `CustomizationSettingsTab`'s own handler, which also refreshes `customBackgroundStore` with the
-  // new `data:` URI after a successful save (this action alone doesn't know that URI, only the
-  // resulting `Settings`).
-  const saveCustomBackground = useCallback(async (path: string) => {
-    setActionErrorCode(null)
-    try {
-      setSettings(await invoke<Settings>('set_custom_background', { path }))
-      logFrontendInfo('useSettingsModal', 'custom background saved')
-      return true
-    } catch (error) {
-      console.error('Error in (set_custom_background):', error)
-      setActionErrorCode(String(error))
-      return false
-    }
-  }, [])
-
-  const clearCustomBackground = useCallback(async () => {
-    setActionErrorCode(null)
-    try {
-      setSettings(await invoke<Settings>('clear_custom_background'))
-      logFrontendInfo('useSettingsModal', 'custom background cleared')
-      return true
-    } catch (error) {
-      console.error('Error in (clear_custom_background):', error)
       setActionErrorCode(String(error))
       return false
     }
@@ -246,10 +181,6 @@ export const useSettingsModal = () => {
     saveCloseToTray,
     saveAutoUpdateGamesList,
     saveFreeGameNotifications,
-    saveTheme,
-    saveFont,
     saveDisableTooltips,
-    saveCustomBackground,
-    clearCustomBackground,
   }
 }

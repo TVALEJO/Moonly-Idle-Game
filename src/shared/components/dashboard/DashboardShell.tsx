@@ -3,12 +3,10 @@ import { Sidebar } from './Sidebar'
 import { AddAccountModal } from '@/features/account-switcher/components/AddAccountModal'
 import { PlayingElsewhereModal } from '@/features/account-switcher/components/PlayingElsewhereModal'
 import { ReauthModal } from '@/features/account-switcher/components/ReauthModal'
-import { useAgentAccountCapEnforcement } from '@/features/account-switcher/hooks/useAgentAccountCapEnforcement'
 import { AchievementManagerOverlay } from '@/features/achievement-manager/components/AchievementManagerOverlay'
 import { AchievementOrderOverlay } from '@/features/achievement-unlocker/components/AchievementOrderOverlay'
 import { useAchievementUnlockerSync } from '@/features/achievement-unlocker/hooks/useAchievementUnlockerSync'
 import { useAutoIdleStartup } from '@/features/auto-idle/hooks/useAutoIdleStartup'
-import { useAutoFarmCards } from '@/features/card-farming/hooks/useAutoFarmCards'
 import { useCardFarmingSync } from '@/features/card-farming/hooks/useCardFarmingSync'
 import { useFreeGameClaimCorrections } from '@/features/free-games/hooks/useFreeGameClaimCorrections'
 import { useFreeGamesWatcher } from '@/features/free-games/hooks/useFreeGamesWatcher'
@@ -16,25 +14,18 @@ import { useAchievementProgressSync } from '@/features/games-list/hooks/useAchie
 import { useGamesListSync } from '@/features/games-list/hooks/useGamesListSync'
 import { useIdlingSync } from '@/features/idling/hooks/useIdlingSync'
 import { SettingsModal } from '@/features/settings/components/SettingsModal'
-import { Banner } from '@/shared/components/Banner'
-import { CustomBackground } from '@/shared/components/CustomBackground'
 import { GlobalSearchModal } from '@/shared/components/search/GlobalSearchModal'
 import { SteamWarning } from '@/shared/components/SteamWarning'
 import { useAccountSummaries } from '@/shared/hooks/useAccountSummaries'
-import { useAchievementUnlockerConcurrencyGuard } from '@/shared/hooks/useAchievementUnlockerConcurrencyGuard'
 import { useAgentReauthWatcher } from '@/shared/hooks/useAgentReauthWatcher'
 import { useAntiAwayStatus } from '@/shared/hooks/useAntiAwayStatus'
-import { useAutoUpdateGamesListStatus } from '@/shared/hooks/useAutoUpdateGamesListStatus'
-import { useCheckSubscription } from '@/shared/hooks/useCheckSubscription'
 import { useDashboardShortcuts } from '@/shared/hooks/useDashboardShortcuts'
 import { useDisableTooltipsSync } from '@/shared/hooks/useDisableTooltipsSync'
 import { useGlobalSearchShortcut } from '@/shared/hooks/useGlobalSearchShortcut'
 import { usePlayingSessionWatcher } from '@/shared/hooks/usePlayingSessionWatcher'
-import { usePresenceProGuard } from '@/shared/hooks/usePresenceProGuard'
 import { useSortPreferencesSync } from '@/shared/hooks/useSortPreferencesSync'
 import { useSteamCookiesSync } from '@/shared/hooks/useSteamCookiesSync'
 import { useSteamMonitor } from '@/shared/hooks/useSteamMonitor'
-import { useSubscriptionCacheSync } from '@/shared/hooks/useSubscriptionCacheSync'
 
 interface DashboardShellProps {
   children: ReactNode
@@ -52,21 +43,14 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
   useGamesListSync()
   useAchievementProgressSync()
   useCardFarmingSync()
-  useAutoFarmCards()
   useAchievementUnlockerSync()
   useAutoIdleStartup()
-  useSubscriptionCacheSync()
-  useCheckSubscription()
-  useAgentAccountCapEnforcement()
   useAgentReauthWatcher()
   usePlayingSessionWatcher()
-  usePresenceProGuard()
-  useAchievementUnlockerConcurrencyGuard()
   useGlobalSearchShortcut()
   useDashboardShortcuts()
   useAccountSummaries()
   useAntiAwayStatus()
-  useAutoUpdateGamesListStatus()
   useFreeGamesWatcher()
   useFreeGameClaimCorrections()
   useDisableTooltipsSync()
@@ -76,7 +60,6 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
 
   return (
     <div className='flex h-screen w-screen'>
-      <CustomBackground />
       <Sidebar />
       {/* pt-14 matches the global Titlebar's height exactly, so page content starts right beneath
           it and the frosted PageToolbar sits flush against it. No `bg-background` here (unlike Sidebar, which stays
@@ -94,7 +77,6 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
       <AchievementOrderOverlay />
       <GlobalSearchModal />
       <SteamWarning />
-      <Banner />
 
       {/*
         No achievement-unlocker running-state overlay here - card farming already proved the

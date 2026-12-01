@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { Toast } from '@heroui/react'
 import { useRouter } from 'next/router'
-import Script from 'next/script'
 import { ChangelogModal } from '@/shared/components/ChangelogModal'
 import { ContextMenu } from '@/shared/components/ContextMenu'
 import { DashboardShell } from '@/shared/components/dashboard/DashboardShell'
@@ -12,7 +11,6 @@ import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { FullscreenLoader } from '@/shared/components/FullscreenLoader'
 import { LegacyInstallPrompt } from '@/shared/components/LegacyInstallPrompt'
 import { LinuxResizeHandles } from '@/shared/components/LinuxResizeHandles'
-import { GoProModal } from '@/shared/components/pro/GoProModal'
 import { SplashScreen } from '@/shared/components/SplashScreen'
 import { Titlebar } from '@/shared/components/titlebar/Titlebar'
 import { UpdateLoader } from '@/shared/components/UpdateLoader'
@@ -170,23 +168,6 @@ const AppContent = ({ Component, pageProps, onBootstrapPhaseChange }: AppContent
 
   return (
     <>
-      {/* Chatway live-chat widget (see HelpDesk.tsx, the only trigger UI for it) - injected
-          unconditionally, same as `main`'s `Layout.tsx`, since the widget's own container/script
-          load state has to exist before any Casual-tier gate is even checked. The second script
-          hides Chatway's own default floating icon on load, matching `main` exactly - `$chatwayOnLoad`
-          is a global callback name Chatway's own script looks for, not one either codebase defines
-          the calling convention for. */}
-      <Script id='chatway' src='https://cdn.chatway.app/widget.js?id=1F2cY0TT2RKh' />
-      <Script id='chatway-hide-icon' strategy='afterInteractive'>
-        {`
-          window.$chatwayOnLoad = function() {
-            if (window.$chatway && typeof window.$chatway.hideChatwayIcon === 'function') {
-              window.$chatway.hideChatwayIcon();
-            }
-          };
-        `}
-      </Script>
-
       {/* Mounted at the root, not inside DashboardShell - pre-dashboard flows (sign-in errors,
           the sign-out redirect) can fire toasts too, not just /dashboard/* routes. HeroUI's
           `toast.*` singleton (imported directly wherever a toast is fired) works from anywhere
@@ -201,7 +182,6 @@ const AppContent = ({ Component, pageProps, onBootstrapPhaseChange }: AppContent
           over FullscreenLoader. `showChangelog` stays set in updateStore, so the modal opens as
           soon as it mounts. */}
       {bootstrapPhase !== 'checking' && <ChangelogModal />}
-      <GoProModal />
       {showOutdatedPrompt && <VersionPolicyDialog variant='outdated' />}
       {/* Waits its turn behind every dialog above, and for this launch's update check - see its
           own doc comment. Not mounted at all while updating (the early return above). */}

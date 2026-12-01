@@ -1,6 +1,5 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { Button, cn, Typography } from '@heroui/react'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { isAgentOnlyOs, usePlatformStore } from '@/shared/stores/platformStore'
 import { openExternalLink } from '@/shared/utils/links'
 
@@ -71,7 +70,6 @@ const SignInLanding = ({
         onPress={agentUpsell ? onAgentUpsell : onSelectAgent}
       >
         {t('auth.landing.agentButton')}
-        {agentUpsell && <TierBadge tier='gamer' />}
       </Button>
       {(agentDisabled || agentUpsell) && agentDisabledReason && (
         <Typography align='center' color='muted' type='body-xs'>

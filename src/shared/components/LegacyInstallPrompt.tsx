@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { AlertDialog, Button, Checkbox, toast } from '@heroui/react'
 import { useRouter } from 'next/router'
 import { useAddAccountModalStore } from '@/shared/stores/addAccountModalStore'
-import { useProModalStore } from '@/shared/stores/proModalStore'
 import { useReauthModalStore } from '@/shared/stores/reauthModalStore'
 import { useSettingsModalStore } from '@/shared/stores/settingsModalStore'
 import { useSteamWarningStore } from '@/shared/stores/steamWarningStore'
@@ -91,7 +90,6 @@ export const LegacyInstallPrompt = () => {
   const outdatedPromptOpen = useVersionPolicyStore(
     state => state.status === 'outdated' && !state.outdatedDismissed,
   )
-  const proModalOpen = useProModalStore(state => state.isOpen)
   const settingsOpen = useSettingsModalStore(state => state.isOpen)
   const addAccountOpen = useAddAccountModalStore(state => state.isOpen)
   const reauthOpen = useReauthModalStore(state => state.accountKey !== null)
@@ -118,7 +116,6 @@ export const LegacyInstallPrompt = () => {
       otherDialogOpen:
         showChangelog ||
         outdatedPromptOpen ||
-        proModalOpen ||
         settingsOpen ||
         addAccountOpen ||
         reauthOpen ||

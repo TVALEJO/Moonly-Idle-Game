@@ -7,9 +7,8 @@ import {
   loadPersistedAccounts,
   useSessionStore,
 } from '@/shared/stores/sessionStore'
-import { peekCachedSubscriptionTier } from '@/shared/stores/subscriptionStore'
+import { computeAllowedAccountKeys } from '@/shared/utils/accountLimits'
 import { invoke } from '@/shared/utils/invoke'
-import { computeAllowedAccountKeys } from '@/shared/utils/subscriptionAccess'
 
 export type BootstrapPhase = 'checking' | 'idle'
 
@@ -133,17 +132,9 @@ export const useSessionBootstrap = () => {
         return
       }
 
-      // Never reconnect an agent-mode account's live daemon session beyond the current tier's
-      // concurrent-account cap - resuming unconditionally here would keep a downgraded user's
-      // over-cap automation (idling/farming/unlocking) running in the background indefinitely,
-      // reconnected fresh on every restart, even though the switcher already refuses to switch to
-      // it. The tier has to be read straight from the cache (not the store) since
-      // subscriptionStore doesn't hydrate until DashboardShell mounts, which this hook's own
-      // `phase` gates. Over-cap accounts are still merged into the store below (see `resumed`) so
-      // they keep appearing dimmed/upsell-only in the switcher exactly like a live-session
-      // downgrade already does (see useAgentAccountCapEnforcement) - they just never get their
-      // backend session re-established.
-      const allowedKeys = computeAllowedAccountKeys(persisted, peekCachedSubscriptionTier())
+      // Never reconnect more agent-mode accounts than Moonly Idle allows (see accountLimits.ts).
+      // Extra accounts stay listed in the switcher but their backend session isn't re-established.
+      const allowedKeys = computeAllowedAccountKeys(persisted)
       const overCapAccounts: Record<AccountKey, SignedInAccount> = {}
       const toResume = entries.filter(([key, account]) => {
         if (allowedKeys.has(key)) return true

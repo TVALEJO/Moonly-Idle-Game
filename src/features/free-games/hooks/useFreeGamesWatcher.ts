@@ -1,18 +1,12 @@
 ﻿import type { Settings } from '@/features/settings/types'
-import type { TFunction } from 'i18next'
-import type { FreeGameClaimOutcome, FreeGameEntry, FreeGamesSettings } from '../types'
+import type { FreeGameEntry } from '../types'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '@heroui/react'
-import { fetchGamesList } from '@/features/games-list/hooks/useGamesListSync'
 import { useFreeGameNotificationsStore } from '@/shared/stores/freeGameNotificationsStore'
 import { useFreeGamesStore } from '@/shared/stores/freeGamesStore'
 import { useGamesListStore } from '@/shared/stores/gamesListStore'
-import { getAccountKey, useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { invoke } from '@/shared/utils/invoke'
 import { sendNativeNotification } from '@/shared/utils/nativeNotification'
-import { hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 // Manual-refresh action for `FreeGamesPage`'s own refresh button - reuses the exact same
 // `get_free_games` call the watcher's poll below makes, writing into the same `freeGamesStore` so
@@ -54,75 +48,6 @@ function writeSeenAppIds(appIds: Iterable<number>) {
     localStorage.setItem(SEEN_APP_IDS_STORAGE_KEY, JSON.stringify(Array.from(appIds)))
   } catch (error) {
     console.error('Error persisting seen free-game app ids:', error)
-  }
-}
-
-// Attempts every currently-discovered free game for every signed-in account with gamer access (a
-// global, device-wide check, not per-account) and its own `autoRedeem` setting on. Deliberately
-// NOT limited to newly-discovered games (see the poll loop's own doc comment on why) - this must
-// keep retrying on every poll for as long as a game stays live on the discovery list and a given
-// account doesn't yet own it, regardless of whether the user was already notified about it.
-//
-// Pre-filters against each account's own cached owned-games list (`gamesListStore`'s per-account
-// `entries`) when one is available, skipping a game that account already owns. Not required for
-// correctness - `claim_free_game`'s own outcome already reports `alreadyOwned` for agent mode - but
-// it avoids re-running CLI mode's hidden-webview store-page claim, and its documented, ambiguous
-// `failed` outcome for an already-owned game (see `FreeGameClaimOutcome`'s doc comment), on every
-// single hourly poll forever. Falls back to attempting the claim directly when this account has no
-// cached entry yet (e.g. a background agent-mode account never made active this session) - agent
-// mode's own `alreadyOwned` outcome handles that case safely with no ambiguity, and CLI mode is
-// single-account-only so its sole possible account always has a cached entry the moment it's
-// signed in (see `useGamesListSync`).
-async function autoRedeemForSignedInAccounts(games: FreeGameEntry[], t: TFunction) {
-  if (games.length === 0) return
-  if (!hasGamerAccess(useSubscriptionStore.getState().subscriptionTier)) return
-
-  const { entries } = useGamesListStore.getState()
-  const accounts = Object.values(useSessionStore.getState().accounts)
-  for (const account of accounts) {
-    let settings: FreeGamesSettings
-    try {
-      settings = await invoke<FreeGamesSettings>('get_free_games_settings', { account })
-    } catch (error) {
-      console.error('Error in (get_free_games_settings) during auto-redeem:', error)
-      continue
-    }
-    if (!settings.autoRedeem) continue
-
-    const ownedGames = entries[getAccountKey(account)]?.games
-    const claimableGames = ownedGames
-      ? games.filter(game => !ownedGames.some(owned => owned.appId === game.appId))
-      : games
-
-    let grantedAny = false
-    for (const game of claimableGames) {
-      try {
-        const outcome = await invoke<FreeGameClaimOutcome>('claim_free_game', {
-          account,
-          appId: game.appId,
-        })
-        if (outcome.outcome === 'granted') {
-          toast.success(t('dashboard.freeGames.autoRedeem.success', { name: game.name }))
-          // Deliberately not removed from `freeGamesStore` - that list is shared by every
-          // signed-in account, so removing it would hide the game from accounts that haven't
-          // claimed it yet. The owned-games refresh below is what hides it for this account.
-          grantedAny = true
-        } else if (outcome.outcome === 'failed') {
-          toast.danger(t('dashboard.freeGames.autoRedeem.failure', { name: game.name }))
-        }
-        // 'alreadyOwned' - nothing actionable happened, no toast needed.
-      } catch (error) {
-        console.error('Error in (claim_free_game) during auto-redeem:', error)
-      }
-    }
-
-    // One refresh per account, after every game this poll granted it - not one per claim, since
-    // `get_owned_games` is a full re-fetch (playtime enrichment over the account's whole library,
-    // potentially thousands of games) that claiming 3 games back-to-back has no reason to trigger
-    // 3 times.
-    if (grantedAny) {
-      fetchGamesList(account)
-    }
   }
 }
 
@@ -205,10 +130,6 @@ export const useFreeGamesWatcher = () => {
           sendNativeNotification(t('dashboard.freeGames.notifications.title'), body)
         }
       }
-
-      // Always run against the full discovery list, not just `newGames` - see this function's own
-      // doc comment for why auto-redeem must not be gated by the notification-dedup `seen` list.
-      await autoRedeemForSignedInAccounts(games, t)
     }
 
     const startPolling = () => {

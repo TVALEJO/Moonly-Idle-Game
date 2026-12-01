@@ -12,11 +12,9 @@ import SignInLanding from '@/features/sign-in-landing/components/SignInLanding'
 import BackButton from '@/shared/components/BackButton'
 import { ModalDragRegion } from '@/shared/components/ModalDragRegion'
 import { useAddAccountModalStore } from '@/shared/stores/addAccountModalStore'
-import { useProModalStore } from '@/shared/stores/proModalStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
+import { MAX_AGENT_ACCOUNTS } from '@/shared/utils/accountLimits'
 import { resolveAccountSummary } from '@/shared/utils/resolveAccountSummary'
-import { hasGamerAccess, maxConcurrentAgentAccounts } from '@/shared/utils/subscriptionAccess'
 
 type AddAccountPhase = 'landing' | 'agent' | 'local'
 
@@ -59,19 +57,8 @@ const AddAccountModalBody = ({ onClose }: AddAccountModalBodyProps) => {
   const agentAccountCount = useSessionStore(
     state => Object.values(state.accounts).filter(account => account.mode === 'agent').length,
   )
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  const agentAccountLimit = maxConcurrentAgentAccounts(subscriptionTier)
-  const agentCapReached = agentAccountCount >= agentAccountLimit
-  const isGamerTier = hasGamerAccess(subscriptionTier)
-  // Split by whether a tier upgrade would actually help - a Gamer account hitting its own
-  // sanity-capped ceiling (10) has nothing left to upsell, so that case stays a real
-  // native-disabled button. A free/casual account hitting its lower cap is a pro-gated block:
-  // per SignInLanding's doc comment (and every other gamer-gated control in this codebase), the
-  // button stays real/pressable with a Gamer badge and opens the upgrade modal on press instead
-  // of a native-disabled control that would swallow the click entirely.
-  const agentHardDisabled = agentCapReached && isGamerTier
-  const agentUpsell = agentCapReached && !isGamerTier
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
+  // Moonly Idle allows MAX_AGENT_ACCOUNTS agent-mode accounts (see accountLimits.ts).
+  const agentCapReached = agentAccountCount >= MAX_AGENT_ACCOUNTS
   const agent = useAgentSignIn()
   const qr = useAgentQrSignIn()
   const local = useLocalSignIn()
@@ -202,25 +189,15 @@ const AddAccountModalBody = ({ onClose }: AddAccountModalBodyProps) => {
   }
 
   const agentDisabledReason = agentCapReached
-    ? isGamerTier
-      ? t('dashboard.sidebar.accountSwitcher.addAccount.capReachedMax')
-      : t('dashboard.sidebar.accountSwitcher.addAccount.capReached', {
-          count: agentAccountLimit,
-          tier:
-            subscriptionTier === 'casual'
-              ? t('proMode.tier.casual.name')
-              : t('dashboard.sidebar.tier.free'),
-        })
+    ? t('dashboard.sidebar.accountSwitcher.addAccount.capReachedMax')
     : undefined
 
   return (
     <SignInLanding
       embedded
-      agentDisabled={agentHardDisabled}
+      agentDisabled={agentCapReached}
       agentDisabledReason={agentDisabledReason}
-      agentUpsell={agentUpsell}
       localDisabled={hasLocalAccount}
-      onAgentUpsell={() => openProModalWithTier('gamer')}
       onSelectAgent={() => setPhase('agent')}
       onSelectLocal={() => setPhase('local')}
     />

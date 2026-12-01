@@ -12,7 +12,6 @@ import {
 import { AlertDialog, Avatar, Button, cn, Popover, Spinner, toast } from '@heroui/react'
 import { useRouter } from 'next/router'
 import { AppTooltip } from '@/shared/components/AppTooltip'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { signOutAccount } from '@/shared/hooks/signOutAccount'
 import { useAccountSummaryStore } from '@/shared/stores/accountSummaryStore'
 import { useAchievementUnlockerStore } from '@/shared/stores/achievementUnlockerStore'
@@ -21,17 +20,15 @@ import { useAgentReauthStore } from '@/shared/stores/agentReauthStore'
 import { useCardFarmingStore } from '@/shared/stores/cardFarmingStore'
 import { useIdlingStore } from '@/shared/stores/idlingStore'
 import { usePlayingSessionStore } from '@/shared/stores/playingSessionStore'
-import { useProModalStore } from '@/shared/stores/proModalStore'
 import { useReauthModalStore } from '@/shared/stores/reauthModalStore'
 import { useSearchStore } from '@/shared/stores/searchStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
 import { useSteamWarningStore } from '@/shared/stores/steamWarningStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
+import { computeAllowedAccountKeys } from '@/shared/utils/accountLimits'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
 import { navigateWithPageTransition } from '@/shared/utils/pageTransition'
 import { revealTitleIfTruncated } from '@/shared/utils/revealTitleIfTruncated'
-import { computeAllowedAccountKeys } from '@/shared/utils/subscriptionAccess'
 
 const identifierFor = (account: SignedInAccount) =>
   account.mode === 'agent' ? account.username : account.steamId
@@ -151,7 +148,6 @@ const AccountRow = ({
               ? t('dashboard.sidebar.accountSwitcher.modeAgent')
               : t('dashboard.sidebar.accountSwitcher.modeLocal')}
           </span>
-          {isOverCap ? <TierBadge className='shrink-0' tier='gamer' /> : null}
           {needsReauth ? (
             <span className='flex shrink-0 items-center gap-1 rounded-full bg-danger/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest leading-3.5 text-danger'>
               <TbAlertTriangle fontSize={10} />
@@ -224,13 +220,11 @@ export const AccountSwitcher = ({ compact = false }: AccountSwitcherProps) => {
   const openAddAccount = useAddAccountModalStore(state => state.open)
   const openReauth = useReauthModalStore(state => state.open)
   const reauthEntries = useAgentReauthStore(state => state.entries)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
   const summaries = useAccountSummaryStore(state => state.summaries)
   const activeSummary = useAccountSummaryStore(state =>
     activeAccountKey ? state.summaries[activeAccountKey] : undefined,
   )
-  const allowedAccountKeys = computeAllowedAccountKeys(accounts, subscriptionTier)
+  const allowedAccountKeys = computeAllowedAccountKeys(accounts)
 
   if (!activeAccount) return null
 
@@ -382,10 +376,7 @@ export const AccountSwitcher = ({ compact = false }: AccountSwitcherProps) => {
                     setIsOpen(false)
                   })()
                 }}
-                onUpsell={() => {
-                  setIsOpen(false)
-                  openProModalWithTier('gamer')
-                }}
+                onUpsell={() => setIsOpen(false)}
               />
             ))}
             <div className='my-1 border-t border-border' />

@@ -8,7 +8,6 @@ import { useIdlingStore } from '@/shared/stores/idlingStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
-import { resetSubscription } from '@/shared/utils/subscriptionApi'
 
 // Signs out one account by key, agnostic of whether it's the active one or a backgrounded one -
 // the only sign-out entry point in the app (see the account switcher and AccountSwitcher.tsx,
@@ -80,11 +79,6 @@ export async function signOutAccount(key: AccountKey) {
     accountsRemaining,
   })
   if (accountsRemaining === 0) {
-    // Subscriptions are app-wide (see resetSubscription's doc comment), so this only resets to
-    // "unknown" once nothing is left signed in - switching to a remaining account keeps whatever
-    // tier was last confirmed, which is still correct since it's the same device-wide license.
-    resetSubscription()
-
     try {
       await invoke('kill_all_steam_utility_processes')
     } catch (error) {
