@@ -210,7 +210,6 @@ pub enum AppError {
     #[error("failed to set webview zoom factor: {0}")]
     ZoomFactorFailed(String),
 
-
     #[error("failed to read/write the custom background image: {0}")]
     CustomBackgroundIo(String),
 }

@@ -130,6 +130,27 @@ fn write_unlocked(
 
 pub async fn get(app_handle: &AppHandle, steam_id: &str) -> AppResult<PresenceSettings> {
     let _guard = WRITE_LOCK.lock().await;
-    read_unlocked(app_handle, steam_id)
+    // Moonly Idle: the custom idle status was a paid feature in Steam Game Idler, so any value
+    // left over from an older settings file is ignored.
+    read_unlocked(app_handle, steam_id).map(|settings| PresenceSettings {
+        custom_idle_status: None,
+        ..settings
+    })
 }
 
+/// Whole-struct replace, not a dot-path merge - same convention as every other typed settings
+/// module (see `achievement_unlocker::settings::set`'s doc comment). Only the persona state is
+/// kept; `custom_idle_status` is always cleared (see `get`).
+pub async fn set(
+    app_handle: &AppHandle,
+    steam_id: &str,
+    settings: PresenceSettings,
+) -> AppResult<PresenceSettings> {
+    let settings = PresenceSettings {
+        custom_idle_status: None,
+        ..settings
+    };
+    let _guard = WRITE_LOCK.lock().await;
+    write_unlocked(app_handle, steam_id, &settings)?;
+    Ok(settings)
+}

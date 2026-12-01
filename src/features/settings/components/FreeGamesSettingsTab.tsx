@@ -1,15 +1,10 @@
 import type { FreeGamesSettings } from '@/features/free-games/types'
 import { useTranslation } from 'react-i18next'
 import { freeGamesErrorMessageKey } from '../utils/errorMessageKey'
-import { Alert, Button, Skeleton, toast } from '@heroui/react'
+import { Alert, Button, toast } from '@heroui/react'
 import { SettingsRow } from '@/shared/components/SettingsRow'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
 import { useFreeGameNotificationsStore } from '@/shared/stores/freeGameNotificationsStore'
-import { useProModalStore } from '@/shared/stores/proModalStore'
-import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
-import { hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 interface FreeGamesSettingsTabProps {
   onSaveFreeGameNotifications: (enabled: boolean) => Promise<boolean>
@@ -49,10 +44,6 @@ export const FreeGamesSettingsTab = ({
   onClearSession,
 }: FreeGamesSettingsTabProps) => {
   const { t } = useTranslation()
-  const account = useSessionStore(state => state.account)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  const canAutoRedeem = hasGamerAccess(subscriptionTier)
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
   // Live value, not `settings.freeGameNotifications` - `useFreeGamesWatcher` (mounted in
   // DashboardShell) already hydrates this store on app start regardless of whether this modal is
   // ever opened, same split GeneralSettingsTab's antiAway toggle uses.
@@ -69,31 +60,6 @@ export const FreeGamesSettingsTab = ({
           code: notificationsActionErrorCode,
         }),
       )
-    }
-  }
-
-  const handleToggleAutoRedeem = async (next: boolean) => {
-    const ok = await onToggleAutoRedeem(next)
-    if (!ok && actionErrorCode) {
-      toast.danger(t(freeGamesErrorMessageKey(actionErrorCode), { code: actionErrorCode }))
-    }
-  }
-
-  const handleEstablishSession = async () => {
-    const ok = await onEstablishSession()
-    if (ok) {
-      toast.success(t('dashboard.settings.freeGames.autoRedeem.sessionEstablished'))
-    } else if (actionErrorCode) {
-      toast.danger(t(freeGamesErrorMessageKey(actionErrorCode), { code: actionErrorCode }))
-    }
-  }
-
-  const handleClearSession = async () => {
-    const ok = await onClearSession()
-    if (ok) {
-      toast.success(t('dashboard.settings.freeGames.autoRedeem.sessionCleared'))
-    } else if (actionErrorCode) {
-      toast.danger(t(freeGamesErrorMessageKey(actionErrorCode), { code: actionErrorCode }))
     }
   }
 
@@ -123,47 +89,6 @@ export const FreeGamesSettingsTab = ({
         title={t('dashboard.settings.freeGames.notifications.label')}
       >
         <ToggleSwitch isSelected={notificationsEnabled} onChange={handleToggleNotifications} />
-      </SettingsRow>
-
-      <SettingsRow
-        description={t('dashboard.settings.freeGames.autoRedeem.description')}
-        showDivider={false}
-        title={
-          <span className='flex items-center gap-2'>
-            {t('dashboard.settings.freeGames.autoRedeem.label')}
-            {!canAutoRedeem && <TierBadge tier='gamer' />}
-          </span>
-        }
-      >
-        {isLoading ? (
-          <Skeleton className='h-8 w-24 rounded-lg' />
-        ) : !canAutoRedeem ? (
-          // Not `isDisabled` - see GeneralSettingsTab's identical gate for why this stays a real,
-          // normal-looking Switch whose `onChange` opens the upsell instead of saving.
-          <ToggleSwitch isSelected={false} onChange={() => openProModalWithTier('gamer')} />
-        ) : account?.mode === 'agent' ? (
-          <ToggleSwitch
-            isSelected={settings?.autoRedeem ?? false}
-            onChange={handleToggleAutoRedeem}
-          />
-        ) : (
-          <div className='flex flex-col items-end gap-2'>
-            <Button isPending={isEstablishingSession} size='sm' onPress={handleEstablishSession}>
-              {settings?.autoRedeem
-                ? t('dashboard.settings.freeGames.autoRedeem.reauthenticate')
-                : t('dashboard.settings.freeGames.autoRedeem.signIn')}
-            </Button>
-            <Button
-              isDisabled={!settings?.autoRedeem}
-              isPending={isClearingSession}
-              size='sm'
-              variant='secondary'
-              onPress={handleClearSession}
-            >
-              {t('common.actions.signOut')}
-            </Button>
-          </div>
-        )}
       </SettingsRow>
     </div>
   )

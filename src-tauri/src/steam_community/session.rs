@@ -20,11 +20,6 @@ use crate::steam_agent::AgentManager;
 
 use super::{cookie_header, credentials, steam_client, SteamCookies};
 
-
-
-
-
-
 /// Builds a `sessionid` cookie value - an opaque, client-generated token Steam Community never
 /// actually issues (confirmed against other SteamKit2-based bots, which mint
 /// their own the same way rather than obtaining one from Steam), 24 lowercase hex chars matching
@@ -37,7 +32,6 @@ pub(crate) fn generate_session_id() -> String {
     rand::thread_rng().fill_bytes(&mut bytes);
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
-
 
 /// Resolves the cookies a Steam Community call should use: no tier check here regardless of
 /// mode - the caller supplying `manual` at all is the casual/free-tier fallback. Branches on

@@ -1,8 +1,8 @@
 ﻿import type { AchievementData, AchievementDto } from '@/features/achievement-manager/types'
-import type { AchievementOrder, AchievementTiming, AchievementUnlockerSettings } from '../types'
+import type { AchievementOrder, AchievementUnlockerSettings } from '../types'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { errorMessageKey, importTimingsErrorMessageKey } from '../utils/errorMessageKey'
+import { errorMessageKey } from '../utils/errorMessageKey'
 import { toast } from '@heroui/react'
 import {
   dlcGroupIdsOf,
@@ -233,64 +233,6 @@ export const useAchievementOrder = (openGame: OpenGame | null) => {
     }
   }, [account, openGame, achievements, delayBeforeFirstUnlock, t])
 
-  // Imports a target player's real unlock timestamps and reorders/derives per-achievement delays
-  // from them - same delay math as `main`'s ImportTimingsModal.tsx, keyed by `id` (order.rs's own
-  // stable key) instead of the display name it used. Achievements this rewrite's list has that
-  // aren't present in the imported result get marked `skip: true` and moved to the end, same as
-  // `main` - there's no timing data to place them sensibly, so they default to excluded rather than
-  // guessed.
-  const importTimings = useCallback(
-    async (steamInput: string) => {
-      if (!openGame) return false
-      try {
-        const timings = await invoke<AchievementTiming[]>('import_achievement_timings', {
-          appId: openGame.appId,
-          steamInput,
-        })
-
-        const sorted = [...timings].sort((a, b) => a.unlockTime - b.unlockTime)
-        const delayMap = new Map<string, number>()
-        for (let i = 0; i < sorted.length - 1; i++) {
-          const minutes = (sorted[i + 1].unlockTime - sorted[i].unlockTime) / 60
-          delayMap.set(sorted[i].id, Math.round(minutes * 10) / 10)
-        }
-        const orderIndex = new Map(sorted.map((entry, index) => [entry.id, index]))
-
-        setAchievements(prev => {
-          const matched = prev.filter(achievement => orderIndex.has(achievement.id))
-          const unmatched = prev.filter(achievement => !orderIndex.has(achievement.id))
-          matched.sort((a, b) => orderIndex.get(a.id)! - orderIndex.get(b.id)!)
-          return [
-            ...matched.map(achievement => ({
-              ...achievement,
-              delayNextUnlock: delayMap.get(achievement.id),
-            })),
-            ...unmatched.map(achievement => ({
-              ...achievement,
-              skip: true,
-              delayNextUnlock: undefined,
-            })),
-          ]
-        })
-
-        logFrontendInfo('useAchievementOrder', 'imported achievement timings', {
-          appId: openGame.appId,
-          matchedCount: sorted.length,
-        })
-        toast.success(
-          t('dashboard.achievementUnlocker.importTimings.success', { count: sorted.length }),
-        )
-        return true
-      } catch (error) {
-        console.error('Error in (import_achievement_timings):', error)
-        const code = String(error)
-        toast.danger(t(importTimingsErrorMessageKey(code), { code }))
-        return false
-      }
-    },
-    [openGame, t],
-  )
-
   return {
     achievements,
     delayBeforeFirstUnlock,
@@ -310,6 +252,5 @@ export const useAchievementOrder = (openGame: OpenGame | null) => {
     setDelay,
     resetOrder,
     save,
-    importTimings,
   }
 }

@@ -186,7 +186,6 @@ export const SettingsModal = () => {
     saveAntiAway,
     saveStartMinimized,
     saveCloseToTray,
-    saveAutoUpdateGamesList,
     saveFreeGameNotifications,
     saveDisableTooltips,
   } = useSettingsModal()
@@ -293,7 +292,6 @@ export const SettingsModal = () => {
                     onRefresh={refresh}
                     onSave={saveSteamWebApiKey}
                     onSaveAntiAway={saveAntiAway}
-                    onSaveAutoUpdateGamesList={saveAutoUpdateGamesList}
                     onSaveCloseToTray={saveCloseToTray}
                     onSaveOwnership={ownership.save}
                     onSaveStartMinimized={saveStartMinimized}

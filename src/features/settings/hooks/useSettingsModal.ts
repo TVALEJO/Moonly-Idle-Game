@@ -120,22 +120,6 @@ export const useSettingsModal = () => {
     }
   }, [])
 
-  // Mirrors `saveAntiAway` exactly - a toggle switch, not a form field. `useAutoUpdateGamesListStatus`
-  // (mounted in DashboardShell, not here) picks up the resulting `settings.autoUpdateGamesList`
-  // value independently and drives the actual polling interval.
-  const saveAutoUpdateGamesList = useCallback(async (enabled: boolean) => {
-    setActionErrorCode(null)
-    try {
-      setSettings(await invoke<Settings>('set_auto_update_games_list', { enabled }))
-      logFrontendInfo('useSettingsModal', 'auto update games list setting saved', { enabled })
-      return true
-    } catch (error) {
-      console.error('Error in (set_auto_update_games_list):', error)
-      setActionErrorCode(String(error))
-      return false
-    }
-  }, [])
-
   // Mirrors `saveAntiAway` exactly - a toggle switch, not a form field. `useFreeGamesWatcher`
   // (mounted in DashboardShell, not here) picks up the resulting `settings.freeGameNotifications`
   // value independently and reads it live on every poll tick.
@@ -179,7 +163,6 @@ export const useSettingsModal = () => {
     saveAntiAway,
     saveStartMinimized,
     saveCloseToTray,
-    saveAutoUpdateGamesList,
     saveFreeGameNotifications,
     saveDisableTooltips,
   }

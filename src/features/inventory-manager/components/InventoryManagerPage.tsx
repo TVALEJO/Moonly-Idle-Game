@@ -88,7 +88,6 @@ export const InventoryManagerPage = () => {
   const [priceDrafts, setPriceDrafts] = useState<Record<string, number>>({})
   const [priceModalAssetId, setPriceModalAssetId] = useState<string | null>(null)
   const [isSellingAll, setIsSellingAll] = useState(false)
-  const [isSellingDupes, setIsSellingDupes] = useState(false)
   // Client-side rate-limit guard for the manual "fetch price" button - a plain ref (not state; a
   // cooldown tick shouldn't cause a re-render), read/written only inside handleOpenPriceModal.
   const priceFetchCooldownUntilRef = useRef(0)
@@ -175,25 +174,6 @@ export const InventoryManagerPage = () => {
         return list
     }
   }, [filteredItems, sortStyle])
-
-  // Duplicate detection ignores active filters/search (a distinct, global "clean up my inventory"
-  // action, not scoped to whatever's currently being browsed) and locked items (locking an item is
-  // this feature's one "never sell this automatically" affordance) - mirrors `main`'s
-  // `handleSellAllDupes`, which also groups the full list rather than the filtered view.
-  const dupeCandidates = useMemo(() => {
-    const groups = new Map<string, InventoryItem[]>()
-    for (const item of items) {
-      if (isLocked(item.assetid)) continue
-      const group = groups.get(item.marketHashName) ?? []
-      group.push(item)
-      groups.set(item.marketHashName, group)
-    }
-    const dupes: InventoryItem[] = []
-    for (const group of groups.values()) {
-      if (group.length > 1) dupes.push(...group.slice(1))
-    }
-    return dupes
-  }, [items, isLocked])
 
   const selectedCount = useMemo(
     () => Array.from(selectedIds).filter(id => (priceDrafts[id] ?? 0) > 0).length,
@@ -425,20 +405,11 @@ export const InventoryManagerPage = () => {
     }
   }, [filteredItems, sellCandidates])
 
-  const handleSellDupes = useCallback(async () => {
-    setIsSellingDupes(true)
-    try {
-      await sellCandidates(dupeCandidates)
-    } finally {
-      setIsSellingDupes(false)
-    }
-  }, [dupeCandidates, sellCandidates])
-
   // Single source of truth for "some bulk market action is in flight" - passed to both the header
   // (which also needs the individual flags below for each button's own spinner) and the item grid
   // (whose per-card "list single" button has no per-action flag of its own to check). See
   // InventoryPageHeader.tsx's doc comment on why this must gate every action, not just its own.
-  const isBusy = isListing || isSellingAll || isSellingDupes || isRemovingListings
+  const isBusy = isListing || isSellingAll || isRemovingListings
 
   const isShowingConnectPanel =
     !(isInitializing || isChecking || isAutoConnecting || isManualRefreshing) && !canAccessInventory
@@ -455,7 +426,6 @@ export const InventoryManagerPage = () => {
             prompt shows, which has its own settings button, since nothing in it can be used yet. */}
         {!isShowingConnectPanel && (
           <InventoryPageHeader
-            dupesCount={dupeCandidates.length}
             hasItems={items.length > 0}
             hasLoaded={canAccessInventory}
             isBusy={isBusy}
@@ -463,7 +433,6 @@ export const InventoryManagerPage = () => {
             isListing={isListing}
             isRemovingListings={isRemovingListings}
             isSellingAll={isSellingAll}
-            isSellingDupes={isSellingDupes}
             itemCount={filteredItems.length}
             selectedCount={selectedCount}
             sellDelaySeconds={settings?.sellDelay ?? 10}
@@ -472,7 +441,6 @@ export const InventoryManagerPage = () => {
             onRefresh={refresh}
             onRemoveListings={removeListings}
             onSellAll={handleSellAll}
-            onSellDupes={handleSellDupes}
           />
         )}
 

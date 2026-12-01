@@ -4,17 +4,13 @@
 //! itself is copied into its own directory under the app data dir, and `settings.json` only ever
 //! stores the filename (`Settings::custom_background`) via `settings::set_custom_background`.
 
-
 use std::path::PathBuf;
-
 
 use crate::error::{AppError, AppResult};
 use crate::settings::{self, Settings};
 
 const CUSTOMIZATION_DIR_NAME: &str = "customization";
 const BACKGROUND_FILE_STEM: &str = "background";
-
-
 
 /// Routed through `platform::cache_dir` (portable-aware) rather than `app_data_dir()` directly -
 /// the latter would leave background images behind in `%APPDATA%` for a portable install.
@@ -47,7 +43,6 @@ fn remove_existing_background(dir: &std::path::Path) -> AppResult<()> {
     Ok(())
 }
 
-
 /// Removes the stored background file (if any) and clears `Settings::custom_background`.
 pub fn clear_background(app_handle: &tauri::AppHandle) -> AppResult<Settings> {
     let dir = customization_dir(app_handle)?;
@@ -58,5 +53,3 @@ pub fn clear_background(app_handle: &tauri::AppHandle) -> AppResult<Settings> {
     }
     result
 }
-
-

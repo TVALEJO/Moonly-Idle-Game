@@ -60,8 +60,6 @@ pub async fn claim_free_game(
     outcome
 }
 
-
-
 /// Establishes (or refreshes) this account's persisted Steam store session - a no-op for agent
 /// mode, which derives fresh claim cookies on demand from its live daemon session instead
 /// (`AgentManager::claim_free_game`, see `mod.rs`'s doc comment). For a CLI-mode account, this is

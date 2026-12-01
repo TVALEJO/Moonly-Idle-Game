@@ -109,7 +109,6 @@ pub fn set_close_to_tray(app_handle: AppHandle, enabled: bool) -> AppResult<Sett
         .map(build_response)
 }
 
-
 #[tauri::command]
 pub fn set_free_game_notifications(
     app_handle: AppHandle,
@@ -119,8 +118,6 @@ pub fn set_free_game_notifications(
         .map_err(AppError::SettingsIo)
         .map(build_response)
 }
-
-
 
 #[tauri::command]
 pub fn set_disable_tooltips(app_handle: AppHandle, enabled: bool) -> AppResult<SettingsResponse> {

@@ -4,9 +4,8 @@ import { useEffect, useRef } from 'react'
 import { syncClaims } from '@/features/idling/hooks/useIdlingSync'
 import { useIdlingStore } from '@/shared/stores/idlingStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
+import { computeAllowedAccountKeys } from '@/shared/utils/accountLimits'
 import { invoke } from '@/shared/utils/invoke'
-import { computeAllowedAccountKeys } from '@/shared/utils/subscriptionAccess'
 
 const STEAM_POLL_INTERVAL_MS = 10_000
 const STEAM_POLL_TIMEOUT_MS = 5 * 60_000
@@ -31,23 +30,16 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 // wait for.
 export const useAutoIdleStartup = () => {
   const accounts = useSessionStore(state => state.accounts)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  const isSubscribed = useSubscriptionStore(state => state.isSubscribed)
   const setAppIds = useIdlingStore(state => state.setAppIds)
   const setClaimsByOwner = useIdlingStore(state => state.setClaimsByOwner)
   const startedKeysRef = useRef(new Set<AccountKey>())
 
   useEffect(() => {
-    // Mirrors `useAgentAccountCapEnforcement`'s own gate: `subscriptionTier` starts `null` on cold
-    // boot until the real check resolves, and computing the allowed set against that transient
-    // null would wrongly cap this to one (free-tier) account and skip starting the rest.
-    if (isSubscribed === null) return
-
-    // Never re-establishes a backend session and never starts idling for an account beyond the
-    // current tier's concurrent-account cap - mirrors `useSessionBootstrap`'s `overCapAccounts`
+    // Never re-establishes a backend session and never starts idling for an account beyond
+    // Moonly Idle's account limit (accountLimits.ts) - mirrors `useSessionBootstrap`'s `overCapAccounts`
     // handling. Those accounts are still present in `accounts` (dimmed/upsell-only in the
     // switcher), but have no live `AgentManager` session for `start_auto_idle_games` to resolve.
-    const allowedKeys = computeAllowedAccountKeys(accounts, subscriptionTier)
+    const allowedKeys = computeAllowedAccountKeys(accounts)
 
     const start = async (key: AccountKey, account: SignedInAccount) => {
       try {
@@ -83,5 +75,5 @@ export const useAutoIdleStartup = () => {
       startedKeysRef.current.add(key)
       start(key, account)
     }
-  }, [accounts, subscriptionTier, isSubscribed, setAppIds, setClaimsByOwner])
+  }, [accounts, setAppIds, setClaimsByOwner])
 }

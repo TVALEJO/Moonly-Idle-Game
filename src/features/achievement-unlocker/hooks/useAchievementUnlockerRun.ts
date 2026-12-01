@@ -1,9 +1,6 @@
-﻿import type { AchievementUnlockerSettings } from '../types'
-import { useCallback, useState } from 'react'
-import { resolveMaxConcurrentGames } from '../utils/resolveMaxConcurrentGames'
+﻿import { useCallback, useState } from 'react'
 import { useAchievementUnlockerStore } from '@/shared/stores/achievementUnlockerStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { invoke } from '@/shared/utils/invoke'
 
 // Start/stop actions for the achievement-unlocker page. Reads the shared `achievementUnlockerStore`
@@ -11,10 +8,8 @@ import { invoke } from '@/shared/utils/invoke'
 // than tracking its own copy of session state - same reasoning `useCardFarming`/`useIdling` already
 // established.
 //
-// `maxConcurrentGames` is resolved here, not on the backend: a fresh settings read combined with
-// `resolveMaxConcurrentGames`'s tier ladder decides how much multi-game concurrency applies. This
-// keeps the Pro-tier gate entirely frontend-side, matching every other gate in this rewrite (the
-// backend just clamps whatever number it's given).
+// Moonly Idle unlocks one game at a time (multi-game concurrency was a paid feature in Steam Game
+// Idler); the backend ignores the value and always uses 1.
 //
 // `start` deliberately does NOT apply `start_achievement_unlocker`'s own return value to the store
 // (an earlier version of this hook did) - that return value is only a snapshot taken the instant the
@@ -32,7 +27,6 @@ import { invoke } from '@/shared/utils/invoke'
 export const useAchievementUnlockerRun = () => {
   const account = useSessionStore(state => state.account)
   const state = useAchievementUnlockerStore(state => state.state)
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
   const [isStarting, setIsStarting] = useState(false)
   const [isStopping, setIsStopping] = useState(false)
   const [errorCode, setErrorCode] = useState<string | null>(null)
@@ -42,11 +36,7 @@ export const useAchievementUnlockerRun = () => {
     setIsStarting(true)
     setErrorCode(null)
     try {
-      const settings = await invoke<AchievementUnlockerSettings>(
-        'get_achievement_unlocker_settings',
-        { account },
-      )
-      const maxConcurrentGames = resolveMaxConcurrentGames(subscriptionTier, settings.multipleGames)
+      const maxConcurrentGames = 1
       await invoke('start_achievement_unlocker', { account, maxConcurrentGames })
     } catch (error) {
       console.error('Error in (start_achievement_unlocker):', error)
@@ -54,7 +44,7 @@ export const useAchievementUnlockerRun = () => {
     } finally {
       setIsStarting(false)
     }
-  }, [account, subscriptionTier])
+  }, [account])
 
   const stop = useCallback(async () => {
     if (!account) return

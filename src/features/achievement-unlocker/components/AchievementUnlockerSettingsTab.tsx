@@ -3,16 +3,11 @@ import { Time } from '@internationalized/date'
 import { useEffect, useState } from 'react'
 import { I18nProvider } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
-import { CASUAL_MAX_CONCURRENT_GAMES, MAX_CONCURRENT_GAMES } from '../types'
 import { errorMessageKey } from '../utils/errorMessageKey'
 import { Alert, Button, Separator, Skeleton, TimeField, toast, Typography } from '@heroui/react'
 import { InputField } from '@/shared/components/InputField'
 import { SettingsRow } from '@/shared/components/SettingsRow'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
-import { useProModalStore } from '@/shared/stores/proModalStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
-import { hasCasualAccess, hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 interface AchievementUnlockerSettingsTabProps {
   settings: AchievementUnlockerSettings | null
@@ -46,14 +41,6 @@ export const AchievementUnlockerSettingsTab = ({
   onSave,
 }: AchievementUnlockerSettingsTabProps) => {
   const { t } = useTranslation()
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
-  // Casual tier (2026-07-15) - a modest 3-game concurrency step, not gamer's full 32. See
-  // resolveMaxConcurrentGames.ts and PRO_TIER.md.
-  const canUseMultipleGames = hasCasualAccess(subscriptionTier)
-  const multipleGamesCap = hasGamerAccess(subscriptionTier)
-    ? MAX_CONCURRENT_GAMES
-    : CASUAL_MAX_CONCURRENT_GAMES
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
   const [draft, setDraft] = useState<AchievementUnlockerSettings | null>(null)
 
   // Syncs the draft from the loaded setting once per load, not on every `settings` identity change,
@@ -129,30 +116,6 @@ export const AchievementUnlockerSettingsTab = ({
         />
       </SettingsRow>
       <Separator className='border-t border-border my-2' />
-
-      <SettingsRow
-        description={t('dashboard.achievementUnlocker.settings.multipleGames.description', {
-          count: multipleGamesCap,
-        })}
-        showDivider={true}
-        title={
-          <span className='flex items-center gap-2'>
-            {t('dashboard.achievementUnlocker.settings.multipleGames.title')}
-            {!canUseMultipleGames && <TierBadge tier='casual' />}
-          </span>
-        }
-      >
-        {canUseMultipleGames ? (
-          <ToggleSwitch
-            isSelected={draft.multipleGames}
-            onChange={value => commit({ ...draft, multipleGames: value })}
-          />
-        ) : (
-          // Not `isDisabled` - see GeneralSettingsTab's identical gate for why this stays a real,
-          // normal-looking Switch whose `onChange` opens the upsell instead of saving.
-          <ToggleSwitch isSelected={false} onChange={() => openProModalWithTier('casual')} />
-        )}
-      </SettingsRow>
 
       <SettingsRow
         description={t('dashboard.achievementUnlocker.settings.hidden.description')}

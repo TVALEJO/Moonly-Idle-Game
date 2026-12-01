@@ -21,17 +21,13 @@ import {
 } from '@heroui/react'
 import { LanguageSwitch } from '@/shared/components/LanguageSwitch'
 import { SettingsRow } from '@/shared/components/SettingsRow'
-import { TierBadge } from '@/shared/components/TierBadge'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
 import { useAccountSummaryStore } from '@/shared/stores/accountSummaryStore'
 import { useAntiAwayStore } from '@/shared/stores/antiAwayStore'
 import { useAutoUpdateGamesListStore } from '@/shared/stores/autoUpdateGamesListStore'
-import { useProModalStore } from '@/shared/stores/proModalStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { useSubscriptionStore } from '@/shared/stores/subscriptionStore'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
 import { openExternalLink } from '@/shared/utils/links'
-import { hasCasualAccess, hasGamerAccess } from '@/shared/utils/subscriptionAccess'
 
 // Where the language description's "Help translate SGI" link goes - the project's Crowdin page,
 // so users interested in contributing a translation land somewhere they can actually start.
@@ -69,7 +65,6 @@ interface GeneralSettingsTabProps {
   onSaveAntiAway: (enabled: boolean) => Promise<boolean>
   onSaveStartMinimized: (enabled: boolean) => Promise<boolean>
   onSaveCloseToTray: (enabled: boolean) => Promise<boolean>
-  onSaveAutoUpdateGamesList: (enabled: boolean) => Promise<boolean>
   // Lifted to `SettingsModal` (unlike `presence`, which stays self-contained below) so
   // `useDebugSettings`'s "Reset Settings" can refresh this tab's displayed value the same way it
   // already does for achievement-unlocker/inventory-manager/card-farming/free-games - see
@@ -94,7 +89,6 @@ export const GeneralSettingsTab = ({
   onSaveAntiAway,
   onSaveStartMinimized,
   onSaveCloseToTray,
-  onSaveAutoUpdateGamesList,
   ownershipSettings,
   ownershipIsLoading,
   ownershipIsSaving,
@@ -113,28 +107,12 @@ export const GeneralSettingsTab = ({
   const accountSummary = useAccountSummaryStore(state =>
     activeAccountKey ? state.summaries[activeAccountKey] : undefined,
   )
-  const subscriptionTier = useSubscriptionStore(state => state.subscriptionTier)
   // Casual tier (2026-07-15) - a background-refresh convenience, not a heavier automation, so it
   // moved down from gamer-only to give Casual its first real functional (non-cosmetic) perk. See
   // PRO_TIER.md.
-  const canAutoUpdateGamesList = hasCasualAccess(subscriptionTier)
-  const canUsePresenceSettings = hasGamerAccess(subscriptionTier)
-  const openProModalWithTier = useProModalStore(state => state.openWithTier)
   // Agent-mode only - the hook itself no-ops (empty settings, no load/save) for a CLI-mode
   // account, so it's always safe to call.
   const presence = usePresenceSettings()
-  const [customIdleStatusValue, setCustomIdleStatusValue] = useState('')
-
-  // Same "sync from load, don't stomp active typing" split as `keyValue`/`steamWebApiKey` above.
-  useEffect(() => {
-    if (!presence.isLoading) {
-      setCustomIdleStatusValue(presence.settings?.customIdleStatus ?? '')
-    }
-  }, [presence.isLoading, presence.settings?.customIdleStatus])
-  // Same split as antiAway above - `useAutoUpdateGamesListStatus` (mounted in DashboardShell)
-  // needs the live value regardless of whether this modal is open.
-  const autoUpdateGamesListEnabled = useAutoUpdateGamesListStore(state => state.enabled)
-  const setAutoUpdateGamesListEnabled = useAutoUpdateGamesListStore(state => state.setEnabled)
   const setHasCustomApiKey = useAutoUpdateGamesListStore(state => state.setHasCustomApiKey)
   // Reads/writes the live cross-component value directly (see antiAwayStore.ts's doc comment) -
   // not `settings.antiAway` from useSettingsModal, which is only a modal-local snapshot loaded
@@ -230,15 +208,6 @@ export const GeneralSettingsTab = ({
     }
   }
 
-  const handleToggleAutoUpdateGamesList = async (next: boolean) => {
-    const ok = await onSaveAutoUpdateGamesList(next)
-    if (ok) {
-      setAutoUpdateGamesListEnabled(next)
-    } else if (actionErrorCode) {
-      toast.danger(t(errorMessageKey(actionErrorCode), { code: actionErrorCode }))
-    }
-  }
-
   // A Select, not a form field - saves immediately on selection, matching every other instant-apply
   // control in this tab (the toggle switches above). `presence.settings` is guaranteed non-null
   // here since the Select is only interactive once loaded (see the render below).
@@ -246,32 +215,6 @@ export const GeneralSettingsTab = ({
     if (!presence.settings) return
     const ok = await presence.save({ ...presence.settings, personaState })
     if (!ok && presence.actionErrorCode) {
-      toast.danger(t(errorMessageKey(presence.actionErrorCode), { code: presence.actionErrorCode }))
-    }
-  }
-
-  // A text field with an explicit Save button, matching the Steam Web API key field above - not
-  // instant-apply, since every keystroke shouldn't trigger a save.
-  const handleSaveCustomIdleStatus = async () => {
-    if (!presence.settings) return
-    const ok = await presence.save({
-      ...presence.settings,
-      customIdleStatus: customIdleStatusValue.trim() || null,
-    })
-    if (ok) {
-      toast.success(t('common.status.saved'))
-    } else if (presence.actionErrorCode) {
-      toast.danger(t(errorMessageKey(presence.actionErrorCode), { code: presence.actionErrorCode }))
-    }
-  }
-
-  const handleClearCustomIdleStatus = async () => {
-    if (!presence.settings) return
-    const ok = await presence.save({ ...presence.settings, customIdleStatus: null })
-    if (ok) {
-      setCustomIdleStatusValue('')
-      toast.success(t('common.status.cleared'))
-    } else if (presence.actionErrorCode) {
       toast.danger(t(errorMessageKey(presence.actionErrorCode), { code: presence.actionErrorCode }))
     }
   }
@@ -450,60 +393,6 @@ export const GeneralSettingsTab = ({
           </SettingsRow>
 
           <SettingsRow
-            description={t('dashboard.settings.general.customIdleStatus.description')}
-            title={
-              <span className='flex items-center gap-2'>
-                {t('dashboard.settings.general.customIdleStatus.label')}
-                {!canUsePresenceSettings && <TierBadge tier='gamer' />}
-              </span>
-            }
-          >
-            <div className='flex flex-col items-end gap-3'>
-              <TextField
-                aria-label={t('dashboard.settings.general.customIdleStatus.label')}
-                className='w-62.5'
-                isDisabled={presence.isLoading || presence.isSaving}
-                // Typable regardless of tier - only Save/Clear below are gated, so a non-Pro user
-                // can draft a message before hitting the upsell rather than being blocked upfront.
-                value={customIdleStatusValue}
-                onChange={setCustomIdleStatusValue}
-              >
-                <Input placeholder={t('dashboard.settings.general.customIdleStatus.placeholder')} />
-                <FieldError />
-              </TextField>
-
-              <div className='flex items-center gap-3'>
-                <Button
-                  size='sm'
-                  isDisabled={
-                    presence.isLoading || presence.isSaving || !presence.settings?.customIdleStatus
-                  }
-                  variant='secondary'
-                  onPress={
-                    canUsePresenceSettings
-                      ? handleClearCustomIdleStatus
-                      : () => openProModalWithTier('gamer')
-                  }
-                >
-                  {t('common.actions.clear')}
-                </Button>
-                <Button
-                  size='sm'
-                  isDisabled={presence.isLoading}
-                  isPending={canUsePresenceSettings && presence.isSaving}
-                  onPress={
-                    canUsePresenceSettings
-                      ? handleSaveCustomIdleStatus
-                      : () => openProModalWithTier('gamer')
-                  }
-                >
-                  {t('common.actions.save')}
-                </Button>
-              </div>
-            </div>
-          </SettingsRow>
-
-          <SettingsRow
             description={t('dashboard.settings.general.gamesOnly.description')}
             title={t('dashboard.settings.general.gamesOnly.label')}
           >
@@ -543,29 +432,6 @@ export const GeneralSettingsTab = ({
         title={t('dashboard.settings.general.closeToTray.label')}
       >
         <ToggleSwitch isSelected={closeToTray} onChange={handleToggleCloseToTray} />
-      </SettingsRow>
-
-      <SettingsRow
-        description={t('dashboard.settings.general.autoUpdateGamesList.description')}
-        title={
-          <span className='flex items-center gap-2'>
-            {t('dashboard.settings.general.autoUpdateGamesList.label')}
-            {!canAutoUpdateGamesList && <TierBadge tier='casual' />}
-          </span>
-        }
-      >
-        {canAutoUpdateGamesList ? (
-          <ToggleSwitch
-            isSelected={autoUpdateGamesListEnabled}
-            onChange={handleToggleAutoUpdateGamesList}
-          />
-        ) : (
-          // Not `isDisabled` - a real, enabled-looking Switch whose `onChange` opens the upsell
-          // instead of saving, so the control doesn't visually read as unclickable (the
-          // `TierBadge` above already signals the gate, this switch itself should look like
-          // every other switch in the tab).
-          <ToggleSwitch isSelected={false} onChange={() => openProModalWithTier('casual')} />
-        )}
       </SettingsRow>
 
       <SettingsRow

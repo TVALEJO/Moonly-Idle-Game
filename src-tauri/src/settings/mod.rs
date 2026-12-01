@@ -259,7 +259,6 @@ pub fn set_close_to_tray(app_handle: &tauri::AppHandle, enabled: bool) -> Result
     mutate(app_handle, |settings| settings.close_to_tray = enabled)
 }
 
-
 /// Sets the free-game-notifications toggle. See [`Settings::free_game_notifications`] for why
 /// this is app-wide rather than per-account.
 pub fn set_free_game_notifications(
@@ -270,8 +269,6 @@ pub fn set_free_game_notifications(
         settings.free_game_notifications = enabled
     })
 }
-
-
 
 /// Sets or clears the custom-background filename. `pub(crate)`, not `pub` - only
 /// `customization::set_background`/`clear_background` should call this, always immediately after

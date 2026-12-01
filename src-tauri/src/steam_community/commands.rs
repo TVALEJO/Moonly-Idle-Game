@@ -98,4 +98,3 @@ pub async fn clear_steam_credentials(
     }
     result
 }
-

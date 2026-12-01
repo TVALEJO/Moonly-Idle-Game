@@ -217,7 +217,6 @@ impl AchievementUnlockerManager {
         Ok(snapshot)
     }
 
-
     /// Stops `steam_id`'s session if one is running - idempotent. Sets a flag and awaits the task's
     /// own cleanup rather than aborting it outright, same reasoning as `CardFarmingManager::stop`:
     /// aborting mid-`set_idle_games` call could leave a game idling with nothing left to stop it.

@@ -43,7 +43,6 @@ fn settings_file_path(app_handle: &AppHandle, steam_id: &str) -> AppResult<PathB
         .join(SETTINGS_FILE_NAME))
 }
 
-
 fn write_unlocked(
     app_handle: &AppHandle,
     steam_id: &str,
@@ -55,7 +54,6 @@ fn write_unlocked(
     }
     atomic_write_json(&path, settings).map_err(|e| AppError::FreeGamesSettingsIo(e.to_string()))
 }
-
 
 /// Whole-struct replace, not a dot-path merge - same reasoning as
 /// `achievement_unlocker::settings::set`.

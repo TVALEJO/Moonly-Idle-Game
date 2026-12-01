@@ -1,16 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { TbUsers, TbX } from 'react-icons/tb'
-import { Alert, Button, cn, Typography } from '@heroui/react'
-import { TierBadge } from '@/shared/components/TierBadge'
+import { TbX } from 'react-icons/tb'
+import { Alert, Button, Typography } from '@heroui/react'
 
 interface AchievementOrderHeaderProps {
   name: string
   isDisabled: boolean
-  canImportTimings: boolean
   hasProtectedAchievements: boolean
   onClose: () => void
-  onImportTimings: () => void
-  onUpsell: () => void
 }
 
 // Static/fixed header for the achievement-order overlay - mirrors AchievementManagerHeader.tsx's
@@ -25,11 +21,8 @@ interface AchievementOrderHeaderProps {
 export const AchievementOrderHeader = ({
   name,
   isDisabled,
-  canImportTimings,
   hasProtectedAchievements,
   onClose,
-  onImportTimings,
-  onUpsell,
 }: AchievementOrderHeaderProps) => {
   const { t } = useTranslation()
 
@@ -55,49 +48,6 @@ export const AchievementOrderHeader = ({
             </Typography>
           </div>
         </div>
-
-        {/* The whole card is the button. Sits in the title row's right side (where Reset used to
-            be, before it moved next to Save) - capped in width so a long locale's description
-            wraps inside the card instead of squeezing the game name. Plain spans inside rather
-            than Typography, which can render block elements a <button> can't contain.
-            Gated: stays a real, enabled button (never native `disabled` - a real click on a
-            native-disabled control fires no event at all, so the upsell would never open), with
-            the press rerouted to the upsell regardless of `isDisabled` (loading/error/empty),
-            since opening the upsell modal isn't an edit. Native `disabled` is only used for that
-            genuine nothing-loaded-yet state on an account that does have access. */}
-        <button
-          className={cn(
-            'flex min-w-0 max-w-160 items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2 text-left outline-none duration-150',
-            'focus-visible:ring-2 focus-visible:ring-focus',
-            'enabled:cursor-pointer enabled:hover:border-accent/50 enabled:hover:bg-surface-hover',
-            'disabled:opacity-50',
-          )}
-          disabled={canImportTimings && isDisabled}
-          type='button'
-          onClick={canImportTimings ? onImportTimings : onUpsell}
-        >
-          <span
-            className={cn(
-              'flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent',
-              !canImportTimings && 'opacity-60',
-            )}
-          >
-            <TbUsers fontSize={18} />
-          </span>
-          <span className='flex min-w-0 flex-1 flex-col'>
-            <span className='flex flex-wrap items-center gap-2'>
-              <span className='text-sm font-semibold text-foreground'>
-                {t('dashboard.achievementUnlocker.importTimings.cardTitle')}
-              </span>
-              {!canImportTimings && <TierBadge tier='gamer' />}
-            </span>
-            <span className='text-xs text-muted'>
-              {/* A shorter line than the modal's own `importTimings.description` - the card only
-                  needs to say what it does; the modal it opens explains the rest. */}
-              {t('dashboard.achievementUnlocker.importTimings.cardDescription')}
-            </span>
-          </span>
-        </button>
       </div>
 
       {hasProtectedAchievements && (
