@@ -1,30 +1,98 @@
-# Pushing a tag like v2.0.0 builds the signed Windows installer and publishes the GitHub Release,
-# including the `latest.json` the in-app updater reads
-# (https://github.com/TVALEJO/Moonly-Idle-Game/releases/latest/download/latest.json).
+# Releases Moonly Idle automatically. Every push to main (a merged PR) decides the next version from
+# its Conventional Commits (scripts/release-version.mjs), commits the bump, tags it and publishes a
+# signed GitHub Release with the installer and the `latest.json` the in-app updater reads
+# (https://github.com/TVALEJO/Moonly-Idle-Game/releases/latest/download/latest.json). Installed apps
+# pick it up within minutes and update themselves.
+#
+# Pushing a `vX.Y.Z` tag by hand still works and releases that exact version.
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*.*.*']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+# One release at a time, never cancelled halfway through.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  release:
-    runs-on: windows-latest
-    timeout-minutes: 60
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      version: ${{ steps.decide.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Decide version
+        id: decide
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/release-version.mjs --write
+          fi
+
+      # The push and tag use GITHUB_TOKEN, so they don't start this workflow again.
+      - name: Commit version bump and tag
+        if: steps.decide.outputs.release == 'true' && !startsWith(github.ref, 'refs/tags/')
+        env:
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          git config user.name "TVALEJO"
+          git config user.email "228426623+TVALEJO@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "chore(release): v$VERSION"
+            git push origin HEAD:main
+          fi
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+
+  build:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      TAG: v${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.version.outputs.version }}
 
       - name: Check tag matches app version
         shell: pwsh
         run: |
-          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          $tag = $env:TAG.TrimStart('v')
           $app = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
           $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
           if ($tag -ne $app -or $tag -ne $pkg) {
             throw "Tag v$tag does not match tauri.conf.json ($app) / package.json ($pkg)"
+          }
+
+      # Created first, with notes generated from the merged PRs, so tauri-action uploads into it.
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --title "Moonly Idle $env:TAG" --generate-notes --verify-tag
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
           }
 
       - uses: actions/setup-dotnet@v4
@@ -56,7 +124,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build, sign and publish
+      - name: Build, sign and upload
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -67,10 +135,9 @@ jobs:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           NEXT_TELEMETRY_DISABLED: '1'
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: Moonly Idle ${{ github.ref_name }}
-          releaseBody: See the notes below for what changed in ${{ github.ref_name }}.
+          tagName: ${{ env.TAG }}
+          releaseName: Moonly Idle ${{ env.TAG }}
           releaseDraft: false
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: false
           includeUpdaterJson: true
           args: --bundles nsis

@@ -56,8 +56,14 @@ Estructura:
 
 ## Versiones
 
-Seguimos [SemVer](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`. Cada versión se publica como
-Release en GitHub.
+Seguimos [SemVer](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`, calculado de los
+[Conventional Commits](https://www.conventionalcommits.org/es/): `fix` sube el parche, `feat` la
+menor y un cambio incompatible (`!` o `BREAKING CHANGE`) la mayor.
+
+Cada merge a `main` publica la Release sola (`.github/workflows/release.yml`). La app instalada
+revisa GitHub cada 5 minutos y **se actualiza sola en segundo plano**: al abrirse, o en cuanto no
+esté idleando a mano, farmeando cromos ni desbloqueando logros. Cada actualización va firmada y la
+app rechaza cualquier archivo que no lleve la firma de Moonly Idle.
 
 ## Licencia y créditos
 
