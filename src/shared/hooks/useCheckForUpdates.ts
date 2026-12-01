@@ -1,5 +1,9 @@
+// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
 import { listen } from '@tauri-apps/api/event'
 import { useEffect, useRef } from 'react'
+import { useAchievementUnlockerStore } from '@/shared/stores/achievementUnlockerStore'
+import { useCardFarmingStore } from '@/shared/stores/cardFarmingStore'
+import { useIdlingStore } from '@/shared/stores/idlingStore'
 import { useUpdateStore } from '@/shared/stores/updateStore'
 import { logFrontendWarn } from '@/shared/utils/frontendLogging'
 import {
@@ -16,16 +20,34 @@ const CHECK_INTERVAL_MS = 5 * 60 * 1000
 const TRAY_UPDATE_STARTED_EVENT = 'tray-update-started'
 const TRAY_UPDATE_FAILED_EVENT = 'tray-update-failed'
 
-/**
- * Periodically checks for updates and installs them per `latest.json`'s `major` flag:
- * - `major: true` installs silently on whichever check first sees it, no user interaction.
- * - Otherwise, the very first check since app start still installs silently (matches `main`'s
- *   behavior - existing users shouldn't linger on a stale version just because the update
- *   happened to be minor/patch); every check after that only flips `updateAvailable`, leaving the
- *   actual install to an opt-in action (e.g. `UpdateButton`).
- * Builds that can't self-update (a portable Windows zip, or a Linux deb/rpm install - see
- * platform::can_auto_update's doc comment) skip checking entirely.
- */
+// Idle claims that come back on their own after the update's relaunch: the auto-idle list restarts
+// at launch (useAutoIdleStartup). Everything else would be lost by a restart.
+const SELF_RESUMING_OWNERS = new Set(['auto_idle'])
+
+// Moonly Idle: whether a restart right now would interrupt work the user started - manual idling,
+// card farming or the achievement unlocker, on any signed-in account.
+function isAppBusy() {
+  const idling = Object.values(useIdlingStore.getState().entries).some(entry =>
+    Object.entries(entry.claimsByOwner).some(
+      ([owner, appIds]) => !SELF_RESUMING_OWNERS.has(owner) && appIds.length > 0,
+    ),
+  )
+  const farming = Object.values(useCardFarmingStore.getState().entries).some(
+    state => state.isFarming,
+  )
+  const unlocking = Object.values(useAchievementUnlockerStore.getState().entries).some(
+    state => state.isRunning,
+  )
+  return idling || farming || unlocking
+}
+
+// Checks GitHub Releases every 5 minutes and installs updates on its own, in the background (the
+// app relaunches into the new version and shows its changelog):
+// - the check at app start always installs, since nothing the user started is running yet;
+// - later checks install as soon as the app isn't busy (isAppBusy). While it is, the titlebar's
+//   update button appears instead and the next check after the work ends installs it.
+// Builds that can't self-update (a portable Windows zip, or a Linux deb/rpm install - see
+// platform::can_auto_update's doc comment) skip checking entirely.
 export function useCheckForUpdates() {
   const setUpdateAvailable = useUpdateStore(state => state.setUpdateAvailable)
   const setIsUpdating = useUpdateStore(state => state.setIsUpdating)
@@ -74,7 +96,7 @@ export function useCheckForUpdates() {
 
         const latest = await fetchLatest()
 
-        if (latest?.major || isInitialCheck.current) {
+        if (isInitialCheck.current || !isAppBusy()) {
           // Never throws - a failure leaves UpdateLoader up in its error state
           await performUpdate(update, { major: !!latest?.major })
         } else {
