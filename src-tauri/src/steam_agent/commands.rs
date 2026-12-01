@@ -6,7 +6,6 @@ use crate::error::AppResult;
 
 use super::manager::{AgentManager, LoginOutcome, QrChallenge};
 use super::ownership_settings::{self, OwnershipSettings};
-use super::presence_settings::{self, PresenceSettings};
 use super::PlayingSession;
 
 /// Starts (or restarts) an agent-mode sign-in for `username`/`password`. Resolves as soon as
@@ -88,54 +87,7 @@ pub async fn agent_logout(manager: State<'_, AgentManager>, username: String) ->
     manager.logout(&username).await
 }
 
-/// Reads this account's saved presence settings (persona state + custom idle status) - agent-mode
-/// only, no CLI-mode equivalent.
-#[tauri::command]
-pub async fn agent_get_presence_settings(
-    app_handle: AppHandle,
-    manager: State<'_, AgentManager>,
-    username: String,
-) -> AppResult<PresenceSettings> {
-    let steam_id = manager.steam_id(&username).await?;
-    presence_settings::get(&app_handle, &steam_id).await
-}
 
-/// Saves this account's presence settings, then applies them live wherever a connected session
-/// can see the effect right away: pushes the persona state via `set_persona_state`, and - if the
-/// account is currently idling anything - re-announces with the new custom status text so an edit
-/// made while idling takes effect immediately rather than waiting for the next `idle_set` call.
-/// Both live-apply steps are best-effort - a disconnected session (e.g. the user set this before
-/// signing in, or mid-reconnect) still gets the setting saved, just not live-pushed until the next
-/// natural `idle_set`/reconnect.
-#[tauri::command]
-pub async fn agent_set_presence_settings(
-    app_handle: AppHandle,
-    manager: State<'_, AgentManager>,
-    username: String,
-    settings: PresenceSettings,
-) -> AppResult<PresenceSettings> {
-    let steam_id = manager.steam_id(&username).await?;
-    let saved = presence_settings::set(&app_handle, &steam_id, settings).await?;
-
-    if let Err(e) = manager
-        .set_persona_state(&username, saved.persona_state)
-        .await
-    {
-        tracing::warn!(username, error = %e, "failed to live-apply persona state after presence settings save");
-    }
-
-    let idling = manager.idle_state(&username).await.unwrap_or_default();
-    if !idling.is_empty() {
-        if let Err(e) = manager
-            .set_idle_games(&username, idling, saved.custom_idle_status.clone())
-            .await
-        {
-            tracing::warn!(username, error = %e, "failed to live-reannounce custom idle status after presence settings save");
-        }
-    }
-
-    Ok(saved)
-}
 
 /// Reads this account's saved owned-games scope setting (all content vs. games-only) - agent-mode
 /// only, no CLI-mode equivalent (CLI mode always uses the games-only whitelist).

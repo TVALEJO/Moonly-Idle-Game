@@ -1,4 +1,4 @@
-use tauri::{AppHandle, State};
+use tauri::State;
 
 use crate::error::{AppError, AppResult};
 use crate::games::commands::{resolve_steam_id, GamesAccount};

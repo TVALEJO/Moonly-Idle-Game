@@ -8,104 +8,21 @@
 //! connection, which can mint web-session cookies directly (see [`derive_from_agent_session`])
 //! with no webview and no login prompt at all.
 
-use std::path::PathBuf;
 use std::time::Duration;
 
 use rand::RngCore;
 use regex::Regex;
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow};
+use tauri::AppHandle;
 
 use crate::error::{AppError, AppResult};
 use crate::games::commands::GamesAccount;
-use crate::platform;
 use crate::steam_agent::AgentManager;
 
 use super::{cookie_header, credentials, steam_client, SteamCookies};
 
-const SESSION_POLL_TIMEOUT: Duration = Duration::from_secs(300);
-const SESSION_POLL_INTERVAL: Duration = Duration::from_millis(500);
-const LOGIN_URL: &str = "https://steamcommunity.com/login/home/?goto=";
 
-fn session_data_dir(app_handle: &AppHandle, steam_id: &str) -> AppResult<PathBuf> {
-    Ok(platform::cache_dir(app_handle)?
-        .join(steam_id)
-        .join("card-farming-webview-data"))
-}
 
-/// Reads whatever `sessionid`/`steamLoginSecure`/`steamMachineAuth{steamId}` cookies currently sit
-/// in this window's cookie jar - `None` unless both the required cookies (`sid`/`sls`) are present;
-/// `sma` is genuinely optional (see `mod.rs`'s doc comment on [`SteamCookies`]).
-fn extract_cookies(
-    window: &WebviewWindow,
-    label: &str,
-    steam_id: &str,
-) -> AppResult<Option<SteamCookies>> {
-    let Some(webview) = window.get_webview(label) else {
-        return Ok(None);
-    };
-    let cookies = webview
-        .cookies_for_url(
-            tauri::Url::parse("https://steamcommunity.com/").expect("static URL is always valid"),
-        )
-        .map_err(|e| AppError::SteamCommunitySessionFailed(e.to_string()))?;
 
-    let sma_cookie_name = format!("steamMachineAuth{steam_id}");
-    let mut sid = None;
-    let mut sls = None;
-    let mut sma = None;
-
-    for cookie in cookies {
-        match cookie.name() {
-            "sessionid" => sid = Some(cookie.value().to_string()),
-            "steamLoginSecure" => sls = Some(cookie.value().to_string()),
-            name if name == sma_cookie_name => sma = Some(cookie.value().to_string()),
-            _ => {}
-        }
-    }
-
-    Ok(match (sid, sls) {
-        (Some(sid), Some(sls)) => Some(SteamCookies { sid, sls, sma }),
-        _ => None,
-    })
-}
-
-/// Deletes this profile's `sessionid`/`steamLoginSecure`/`steamMachineAuth{steam_id}` cookies
-/// before a forced silent-revalidate retry (see [`acquire`]'s `force_relogin` doc), so the
-/// follow-up [`extract_cookies`] call can't just re-find the same values [`validate`] already
-/// confirmed are dead - `extract_cookies` only ever checks presence, never server-side validity.
-/// Reuses the exact `Cookie` objects WebView2 itself just reported holding (via `cookies_for_url`)
-/// rather than reconstructing new ones with a guessed domain/path: `Webview::delete_cookie` matches
-/// by the cookie's own attributes, and `ICoreWebView2CookieManager` needs those to agree with what
-/// it actually stored (Steam's leading-dot `.steamcommunity.com` domain, in practice) to delete the
-/// right entry instead of silently no-op'ing on a freshly-constructed one that doesn't match - see
-/// wry's `webview2::cookie_into_win32`. Best-effort per cookie (`let _ =`) - a delete failing for
-/// one stale cookie shouldn't abort the whole retry attempt; worst case that one specific value
-/// survives and the retry ends up back at the same "still logged out" outcome it would've reached
-/// anyway without this function existing at all.
-fn clear_stale_session_cookies(
-    window: &WebviewWindow,
-    label: &str,
-    steam_id: &str,
-) -> AppResult<()> {
-    let Some(webview) = window.get_webview(label) else {
-        return Ok(());
-    };
-    let cookies = webview
-        .cookies_for_url(
-            tauri::Url::parse("https://steamcommunity.com/").expect("static URL is always valid"),
-        )
-        .map_err(|e| AppError::SteamCommunitySessionFailed(e.to_string()))?;
-
-    let sma_cookie_name = format!("steamMachineAuth{steam_id}");
-    for cookie in cookies {
-        let is_stale_session_cookie = matches!(cookie.name(), "sessionid" | "steamLoginSecure")
-            || cookie.name() == sma_cookie_name;
-        if is_stale_session_cookie {
-            let _ = webview.delete_cookie(cookie);
-        }
-    }
-    Ok(())
-}
 
 
 /// Builds a `sessionid` cookie value - an opaque, client-generated token Steam Community never
@@ -137,7 +54,7 @@ pub(crate) fn generate_session_id() -> String {
 /// freshly-derived agent-mode session skips this (see [`derive_from_agent_session`]'s own doc
 /// comment on why it's always fresh).
 pub async fn resolve(
-    app_handle: &AppHandle,
+    _app_handle: &AppHandle,
     agent_manager: &AgentManager,
     account: &GamesAccount,
     steam_id: &str,

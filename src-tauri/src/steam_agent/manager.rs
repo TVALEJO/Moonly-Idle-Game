@@ -627,23 +627,6 @@ impl AgentManager {
         Ok(app_ids)
     }
 
-    /// Sets this account's persona state (Online/Away/Busy/...) via the daemon's
-    /// `set_persona_state` command - see `Daemon/Bot/PresenceManager.cs`. A no-op from the daemon's
-    /// perspective if the account isn't logged on yet; `PresenceManager` re-applies the
-    /// last-commanded state on every subsequent (re)login within this process's lifetime, so a
-    /// call made while mid-login still takes effect once login completes.
-    pub async fn set_persona_state(
-        &self,
-        username: &str,
-        persona_state: crate::steam_agent::presence_settings::PersonaState,
-    ) -> AppResult<()> {
-        let key = Self::key_for(username);
-        let process = self.existing(&key).await?;
-        let response = process
-            .send_request(move |id| IpcRequest::set_persona_state(id, persona_state.as_wire_str()))
-            .await?;
-        ok_or_agent_error(response)
-    }
 
     /// This account's last-known idling set, as reported by the daemon's most recent `idle_state`
     /// event (see `AgentProcess::idle_app_ids`) - empty if `set_idle_games` has never been called

@@ -112,17 +112,6 @@ pub enum AppError {
     #[error("a library-wide achievement lock/unlock is already running for this account")]
     LibraryAchievementRunInProgress,
 
-    #[error("the requested Steam profile is private or has no public achievement data")]
-    PlayerProfilePrivate,
-
-    #[error(
-        "the requested Steam profile has no achievements with unlock timestamps for this game"
-    )]
-    PlayerNoTimestamps,
-
-    #[error("could not resolve \"{0}\" to a Steam profile")]
-    PlayerProfileNotFound(String),
-
     #[error("failed to fetch/parse the free games list: {0}")]
     FreeGamesScrapeFailed(String),
 
@@ -140,9 +129,6 @@ pub enum AppError {
 
     #[error("failed to read/write settings.json: {0}")]
     SettingsIo(String),
-
-    #[error("failed to read a stable device identifier: {0}")]
-    DeviceFingerprint(String),
 
     /// Renamed from `CardFarmingSessionFailed` when the Steam Community session/cookie-acquisition
     /// logic it backs moved out of `card_farming` into the shared `steam_community` module (see
@@ -224,8 +210,6 @@ pub enum AppError {
     #[error("failed to set webview zoom factor: {0}")]
     ZoomFactorFailed(String),
 
-    #[error("invalid custom background image: {0}")]
-    CustomBackgroundInvalid(String),
 
     #[error("failed to read/write the custom background image: {0}")]
     CustomBackgroundIo(String),
@@ -281,16 +265,12 @@ impl AppError {
             AppError::LibraryAchievementRunInProgress => {
                 "library_achievement_run_in_progress".to_string()
             }
-            AppError::PlayerProfilePrivate => "player_profile_private".to_string(),
-            AppError::PlayerNoTimestamps => "player_no_timestamps".to_string(),
-            AppError::PlayerProfileNotFound(_) => "player_profile_not_found".to_string(),
             AppError::FreeGamesScrapeFailed(_) => "free_games_scrape_failed".to_string(),
             AppError::StoreLoginFailed(_) => "store_login_failed".to_string(),
             AppError::StoreClaimFailed(_) => "store_claim_failed".to_string(),
             AppError::StoreLogoutFailed(_) => "store_logout_failed".to_string(),
             AppError::FreeGamesSettingsIo(_) => "free_games_settings_io_failed".to_string(),
             AppError::SettingsIo(_) => "settings_io_failed".to_string(),
-            AppError::DeviceFingerprint(_) => "device_fingerprint_failed".to_string(),
             AppError::SteamCommunitySessionFailed(_) => {
                 "steam_community_session_failed".to_string()
             }
@@ -315,7 +295,6 @@ impl AppError {
             AppError::CacheClearIo(_) => "cache_clear_failed".to_string(),
             AppError::SteamCredentialsStoreIo(_) => "steam_credentials_store_io_failed".to_string(),
             AppError::ZoomFactorFailed(_) => "zoom_factor_failed".to_string(),
-            AppError::CustomBackgroundInvalid(_) => "custom_background_invalid".to_string(),
             AppError::CustomBackgroundIo(_) => "custom_background_io_failed".to_string(),
         }
     }

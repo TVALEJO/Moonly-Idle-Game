@@ -132,9 +132,6 @@ struct UnlockerSession {
     handle: JoinHandle<()>,
     stopped: Arc<AtomicBool>,
     state: Arc<Mutex<AchievementUnlockerState>>,
-    /// Live-updatable worker count - see this module's doc comment on why a session-start-only
-    /// value isn't enough. Re-read (and re-clamped) at the top of every pass in [`run_loop`].
-    max_concurrent_games: Arc<AtomicU32>,
     /// Shared with the spawned `run_loop` task so [`AchievementUnlockerManager::
     /// remove_active_game`] can immediately drop a game's idling claim and, via
     /// `excluded_app_ids`, permanently block it from being re-idled for the rest of this session -
@@ -213,7 +210,6 @@ impl AchievementUnlockerManager {
                 handle,
                 stopped,
                 state,
-                max_concurrent_games,
                 idling_apps,
                 excluded_app_ids,
             },

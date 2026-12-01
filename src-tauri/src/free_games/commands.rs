@@ -1,11 +1,10 @@
 use tauri::{AppHandle, State};
 
 use crate::error::AppResult;
-use crate::games::commands::{resolve_steam_id, GamesAccount};
+use crate::games::commands::GamesAccount;
 use crate::local_steam;
 use crate::steam_agent::AgentManager;
 
-use super::settings::FreeGamesSettings;
 use super::{discovery, FreeGameClaimOutcome, FreeGameEntry};
 
 /// No account param - this is public, anonymous data with no per-account meaning (see
@@ -61,27 +60,7 @@ pub async fn claim_free_game(
     outcome
 }
 
-#[tauri::command]
-pub async fn get_free_games_settings(
-    app_handle: AppHandle,
-    agent_manager: State<'_, AgentManager>,
-    account: GamesAccount,
-) -> AppResult<FreeGamesSettings> {
-    let steam_id = resolve_steam_id(&account, &agent_manager).await?;
-    super::settings::get(&app_handle, &steam_id).await
-}
 
-/// Whole-struct replace - see `settings::set`'s doc comment for why this isn't a dot-path merge.
-#[tauri::command]
-pub async fn set_free_games_settings(
-    app_handle: AppHandle,
-    agent_manager: State<'_, AgentManager>,
-    account: GamesAccount,
-    settings: FreeGamesSettings,
-) -> AppResult<FreeGamesSettings> {
-    let steam_id = resolve_steam_id(&account, &agent_manager).await?;
-    super::settings::set(&app_handle, &steam_id, settings).await
-}
 
 /// Establishes (or refreshes) this account's persisted Steam store session - a no-op for agent
 /// mode, which derives fresh claim cookies on demand from its live daemon session instead

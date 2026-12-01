@@ -133,14 +133,3 @@ pub async fn get(app_handle: &AppHandle, steam_id: &str) -> AppResult<PresenceSe
     read_unlocked(app_handle, steam_id)
 }
 
-/// Whole-struct replace, not a dot-path merge - same convention as every other typed settings
-/// module (see `achievement_unlocker::settings::set`'s doc comment).
-pub async fn set(
-    app_handle: &AppHandle,
-    steam_id: &str,
-    settings: PresenceSettings,
-) -> AppResult<PresenceSettings> {
-    let _guard = WRITE_LOCK.lock().await;
-    write_unlocked(app_handle, steam_id, &settings)?;
-    Ok(settings)
-}

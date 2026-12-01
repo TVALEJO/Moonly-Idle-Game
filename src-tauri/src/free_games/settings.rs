@@ -43,34 +43,6 @@ fn settings_file_path(app_handle: &AppHandle, steam_id: &str) -> AppResult<PathB
         .join(SETTINGS_FILE_NAME))
 }
 
-fn read_unlocked(app_handle: &AppHandle, steam_id: &str) -> AppResult<FreeGamesSettings> {
-    let path = settings_file_path(app_handle, steam_id)?;
-    if !path.exists() {
-        return Ok(FreeGamesSettings::default());
-    }
-
-    let contents =
-        fs::read_to_string(&path).map_err(|e| AppError::FreeGamesSettingsIo(e.to_string()))?;
-    if contents.trim().is_empty() {
-        return Ok(FreeGamesSettings::default());
-    }
-
-    match serde_json::from_str(&contents) {
-        Ok(settings) => Ok(settings),
-        Err(e) => {
-            // Self-heal to defaults rather than hard-failing every read for this account - see
-            // `card_farming::settings::read_unlocked`'s matching comment for why.
-            tracing::warn!(
-                steam_id,
-                error = %e,
-                "free games: free_games_settings.json failed to parse, resetting to defaults"
-            );
-            let defaults = FreeGamesSettings::default();
-            write_unlocked(app_handle, steam_id, &defaults)?;
-            Ok(defaults)
-        }
-    }
-}
 
 fn write_unlocked(
     app_handle: &AppHandle,
@@ -84,10 +56,6 @@ fn write_unlocked(
     atomic_write_json(&path, settings).map_err(|e| AppError::FreeGamesSettingsIo(e.to_string()))
 }
 
-pub async fn get(app_handle: &AppHandle, steam_id: &str) -> AppResult<FreeGamesSettings> {
-    let _guard = WRITE_LOCK.lock().await;
-    read_unlocked(app_handle, steam_id)
-}
 
 /// Whole-struct replace, not a dot-path merge - same reasoning as
 /// `achievement_unlocker::settings::set`.

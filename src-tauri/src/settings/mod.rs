@@ -259,16 +259,6 @@ pub fn set_close_to_tray(app_handle: &tauri::AppHandle, enabled: bool) -> Result
     mutate(app_handle, |settings| settings.close_to_tray = enabled)
 }
 
-/// Sets the auto-update-games-list toggle. See [`Settings::auto_update_games_list`] - tier
-/// enforcement is the frontend's responsibility, not this command's.
-pub fn set_auto_update_games_list(
-    app_handle: &tauri::AppHandle,
-    enabled: bool,
-) -> Result<Settings, String> {
-    mutate(app_handle, |settings| {
-        settings.auto_update_games_list = enabled
-    })
-}
 
 /// Sets the free-game-notifications toggle. See [`Settings::free_game_notifications`] for why
 /// this is app-wide rather than per-account.
@@ -281,17 +271,7 @@ pub fn set_free_game_notifications(
     })
 }
 
-/// Sets the active theme preset key. See [`Settings::theme`] - tier enforcement is the frontend's
-/// responsibility, not this command's (same as every other Pro-gated field).
-pub fn set_theme(app_handle: &tauri::AppHandle, theme: String) -> Result<Settings, String> {
-    mutate(app_handle, |settings| settings.theme = theme)
-}
 
-/// Sets the active font key. See [`Settings::font`] - tier enforcement is the frontend's
-/// responsibility, not this command's (same as every other Pro-gated field).
-pub fn set_font(app_handle: &tauri::AppHandle, font: String) -> Result<Settings, String> {
-    mutate(app_handle, |settings| settings.font = font)
-}
 
 /// Sets or clears the custom-background filename. `pub(crate)`, not `pub` - only
 /// `customization::set_background`/`clear_background` should call this, always immediately after

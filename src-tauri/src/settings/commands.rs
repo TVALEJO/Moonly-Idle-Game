@@ -109,15 +109,6 @@ pub fn set_close_to_tray(app_handle: AppHandle, enabled: bool) -> AppResult<Sett
         .map(build_response)
 }
 
-#[tauri::command]
-pub fn set_auto_update_games_list(
-    app_handle: AppHandle,
-    enabled: bool,
-) -> AppResult<SettingsResponse> {
-    super::set_auto_update_games_list(&app_handle, enabled)
-        .map_err(AppError::SettingsIo)
-        .map(build_response)
-}
 
 #[tauri::command]
 pub fn set_free_game_notifications(
@@ -129,19 +120,7 @@ pub fn set_free_game_notifications(
         .map(build_response)
 }
 
-#[tauri::command]
-pub fn set_theme(app_handle: AppHandle, theme: String) -> AppResult<SettingsResponse> {
-    super::set_theme(&app_handle, theme)
-        .map_err(AppError::SettingsIo)
-        .map(build_response)
-}
 
-#[tauri::command]
-pub fn set_font(app_handle: AppHandle, font: String) -> AppResult<SettingsResponse> {
-    super::set_font(&app_handle, font)
-        .map_err(AppError::SettingsIo)
-        .map(build_response)
-}
 
 #[tauri::command]
 pub fn set_disable_tooltips(app_handle: AppHandle, enabled: bool) -> AppResult<SettingsResponse> {
