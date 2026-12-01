@@ -1,57 +1,35 @@
-import type { TranslationKey } from '@/i18n'
 import { useEffect, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { cn } from '@heroui/react'
 import { Unbounded } from 'next/font/google'
 import Image from 'next/image'
-import { CDN_BASE_URL } from '@/shared/constants'
 import { usePlatformStore } from '@/shared/stores/platformStore'
 import { imageLoads } from '@/shared/utils/heroArt'
 
-const ART_BASE = `${CDN_BASE_URL}/cover-art`
+// Moonly Idle: wide, logo-free Steam library art loaded straight from Steam's public CDN (each app
+// ID here has a 3840px `library_hero_2x` image). In the order they play, so neighbours differ in colour.
+const steamHero = (appId: number) =>
+  `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/library_hero_2x.jpg`
 
-// Hand-picked for bright colour and a subject that survives the crop, in the order they play (so
-// neighbouring slides differ in colour). Each is a 3:2 crop: wider than this panel at the default
-// window size so it still covers a maximised window, with the subject in the middle. `focusX` is the
-// CSS object-position, off-centre only where the subject sits against the edge of the source art.
-//
-// Served with an immutable one-year cache. To replace an image, upload it under a new filename and
-// change it here: overwriting a file wouldn't reach anyone who already has it cached.
 const HERO_ART = [
-  { src: `${ART_BASE}/gta-vi.webp`, focusX: 50 },
-  { src: `${ART_BASE}/blood-of-dawnwalker.webp`, focusX: 50 },
-  { src: `${ART_BASE}/nba-2k27.webp`, focusX: 50 },
-  { src: `${ART_BASE}/ac-shadows.webp`, focusX: 50 },
-  { src: `${ART_BASE}/no-mans-sky.webp`, focusX: 50 },
-  { src: `${ART_BASE}/cyberpunk-2077.webp`, focusX: 50 },
-  { src: `${ART_BASE}/marvel-rivals.webp`, focusX: 50 },
-  { src: `${ART_BASE}/red-dead-redemption-2.webp`, focusX: 50 },
-  { src: `${ART_BASE}/aion-2.webp`, focusX: 100 },
-  { src: `${ART_BASE}/dying-light-the-beast.webp`, focusX: 50 },
-  { src: `${ART_BASE}/lost-ark.webp`, focusX: 50 },
-  { src: `${ART_BASE}/borderlands-4.webp`, focusX: 50 },
-  { src: `${ART_BASE}/ac-black-flag-resynced.webp`, focusX: 50 },
-  { src: `${ART_BASE}/dragons-dogma-2.webp`, focusX: 50 },
-  { src: `${ART_BASE}/baldurs-gate-3.webp`, focusX: 25 },
-  { src: `${ART_BASE}/gta-v.webp`, focusX: 50 },
-  { src: `${ART_BASE}/battlefield-6.webp`, focusX: 50 },
-  { src: `${ART_BASE}/elden-ring.webp`, focusX: 50 },
-  { src: `${ART_BASE}/arc-raiders.webp`, focusX: 50 },
-  { src: `${ART_BASE}/sonic-racing-crossworlds.webp`, focusX: 50 },
-]
+  1245620, // ELDEN RING
+  1091500, // Cyberpunk 2077
+  2358720, // Black Myth: Wukong
+  1086940, // Baldur's Gate 3
+  2215430, // Ghost of Tsushima
+  1174180, // Red Dead Redemption 2
+  1593500, // God of War
+  2246340, // Monster Hunter Wilds
+  1716740, // Starfield
+].map(appId => ({ src: steamHero(appId), focusX: 60 }))
 const SLIDE_MS = 6000
 
-const WORD_KEYS = [
-  'auth.hero.idle',
-  'auth.hero.farm',
-  'auth.hero.unlock',
-  'auth.hero.claim',
-] as const satisfies readonly TranslationKey[]
+// Moonly Idle: brand + feature words, the same in every language.
+const HERO_WORDS = ['MOONLY', 'IDLE', 'UNLOCK', 'CLAIM'] as const
 const MAX_WORD_PX = 84
 // Unbounded is a very wide face: its capitals average about 0.9em, this leaves a little spare.
 const WORD_EM_PER_CHAR = 0.95
 
-// Includes latin-ext and cyrillic, unlike the Titlebar's wordmark, because this text is translated
+// Includes latin-ext and cyrillic, unlike the Titlebar's wordmark
 const unbounded = Unbounded({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   variable: '--font-unbounded',
@@ -61,7 +39,6 @@ const unbounded = Unbounded({
 // Each image is only shown once it has fully loaded, and one that fails is left out, so with no
 // network the words simply sit on the plain background. Loaded one at a time to keep HERO_ART's order.
 export const SignInHero = () => {
-  const { t } = useTranslation()
   const forceReducedMotion = usePlatformStore(state => state.forceReducedMotion) === true
   const [heroes, setHeroes] = useState<typeof HERO_ART>([])
   const [activeHero, setActiveHero] = useState(0)
@@ -92,13 +69,13 @@ export const SignInHero = () => {
   useEffect(() => {
     if (forceReducedMotion) return
     const interval = setInterval(() => {
-      setLitWord(previous => (previous + 1) % WORD_KEYS.length)
+      setLitWord(previous => (previous + 1) % HERO_WORDS.length)
       setActiveHero(previous => (previous + 1) % Math.max(loadedCount.current, 1))
     }, SLIDE_MS)
     return () => clearInterval(interval)
   }, [forceReducedMotion])
 
-  const words = WORD_KEYS.map(key => t(key))
+  const words: readonly string[] = HERO_WORDS
   // Sized from the longest word so every locale fits on one line per word: some of these run twice
   // as long as English. `cqw` is the width of the `@container` wrapper below.
   const longestWord = Math.max(...words.map(word => word.length))
@@ -136,7 +113,7 @@ export const SignInHero = () => {
         >
           {words.map((word, index) => (
             <span
-              key={WORD_KEYS[index]}
+              key={HERO_WORDS[index]}
               className={cn(
                 'signin-word',
                 index === litWord && 'signin-word--lit',

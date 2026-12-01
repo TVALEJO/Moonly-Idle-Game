@@ -1,6 +1,8 @@
-const DOCS_URL = 'https://steamgameidler.com/docs'
-// The docs' much longer troubleshooting guide, linked from the page rather than repeated in it
-export const TROUBLESHOOTING_URL = `${DOCS_URL}/troubleshooting`
+// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
+import { DOCS_URL } from '@/shared/utils/links'
+
+// Moonly Idle's docs (the repo README), linked from the page rather than repeated in it
+export const TROUBLESHOOTING_URL = DOCS_URL
 const STEAM_PRIVACY_SETTINGS_URL = 'https://steamcommunity.com/my/edit/settings'
 const STEAM_TRADING_CARDS_FAQ_URL = 'https://steamcommunity.com/tradingcards/faq'
 const STEAM_BADGES_URL = 'https://steamcommunity.com/my/badges/'
@@ -24,9 +26,8 @@ export interface HelpSection {
 //
 // The section names, questions and answers are English-only, a deliberate exception to the project's
 // "every string goes through t()" rule: putting a full FAQ through Crowdin was judged not worth the
-// word count. So don't add these to en-US.json or flag them as hardcoded strings. The subscription
-// answers are copies of the Go Pro modal's FAQ, and the error questions copies of the app's real error
-// messages, so keep those in step if they change.
+// word count. So don't add these to en-US.json or flag them as hardcoded strings. The error questions
+// are copies of the app's real error messages, so keep those in step if they change.
 export const HELP_SECTIONS: HelpSection[] = [
   {
     id: 'general',
@@ -40,13 +41,12 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         id: 'free',
-        question: 'Is Steam Game Idler free?',
-        answer:
-          'Yes. The app and every core feature are free. An optional Pro subscription adds a few extras for people who want to support development.',
+        question: 'Is Moonly Idle free?',
+        answer: 'Yes. Moonly Idle is free, with no subscriptions or paid tiers.',
       },
       {
         id: 'safe',
-        question: 'Can I get banned for using Steam Game Idler?',
+        question: 'Can I get banned for using Moonly Idle?',
         answer:
           "Tools like this have been around for more than 10 years and, historically, Steam hasn't banned accounts just for using them. The full source code is public on GitHub. As with any third-party tool, use it at your own discretion.",
       },
@@ -55,7 +55,6 @@ export const HELP_SECTIONS: HelpSection[] = [
         question: "What's the difference between Steam Sign-in and Local Sign-in?",
         answer:
           "Steam Sign-in is the recommended method. You sign in with your Steam username and password or a QR code, and no Steam client is needed. Local Sign-in is the Windows-only fallback for anyone who'd rather not enter their credentials. It requires the Steam client to be installed, running and signed in.",
-        href: `${DOCS_URL}/get-started/how-to-sign-in`,
       },
       {
         id: 'password',
@@ -135,7 +134,7 @@ export const HELP_SECTIONS: HelpSection[] = [
         id: 'signedOutWhileIdling',
         question: 'Why did Steam sign me out while idling?',
         answer:
-          'Steam only lets one session on your account count as playing at a time. If an app such as Wallpaper Engine starts without using Play in your Steam library while SGI is idling, Steam may sign out the Steam client on that PC. Stop idling first, or start the app with Play and continue when Steam warns you.',
+          'Steam only lets one session on your account count as playing at a time. If an app such as Wallpaper Engine starts without using Play in your Steam library while Moonly Idle is idling, Steam may sign out the Steam client on that PC. Stop idling first, or start the app with Play and continue when Steam warns you.',
         href: `${TROUBLESHOOTING_URL}#steam-signed-out-while-idling`,
       },
       {
@@ -192,14 +191,12 @@ export const HELP_SECTIONS: HelpSection[] = [
         question: 'How long do cards take to drop?',
         answer:
           'It varies by game, usually from 10 minutes to 2 hours between drops. Farming multiple games at once can make cards drop significantly slower.',
-        href: `${DOCS_URL}/features/card-farming/card-drop-times`,
       },
       {
         id: 'cookiesNeeded',
         question: 'Why does Card Farming need Steam Credentials?',
         answer:
           "They're used to check your card drops and access the Steam marketplace, for both Card Farming and the Inventory Manager. Gamer tier accounts using Steam Sign-in get them automatically. Otherwise, add them in Settings → Steam Credentials.",
-        href: `${DOCS_URL}/steam-credentials`,
       },
     ],
   },
@@ -242,61 +239,12 @@ export const HELP_SECTIONS: HelpSection[] = [
         question: 'Can I unlock achievements in a specific order?',
         answer:
           'Yes. The Achievement Unlocker goes from most to least common by default, and you can set a custom order and delays for each game.',
-        href: `${DOCS_URL}/features/achievement-unlocker/custom-order-and-unlock-delay`,
       },
       {
         id: 'lockEarned',
         question: "Can I lock achievements I've already earned?",
         answer:
           'Yes. Locking one removes it from your profile, which is useful if you want to earn it again.',
-      },
-    ],
-  },
-  {
-    id: 'subscription',
-    title: 'Subscription',
-    items: [
-      {
-        id: 'subscriptionNotActivated',
-        question: 'I purchased PRO but my subscription is not activated?',
-        answer:
-          'After checking out, you will receive an email containing your license key. Open the app, go to Settings → Subscription, paste your license key into the input field, and click Activate. If you are still experiencing issues, contact us via the help desk at the top-right of the app or at contact@steamgameidler.com.',
-      },
-      {
-        id: 'transferDevice',
-        question: 'How do I transfer my license key to a new device?',
-        answer:
-          'Your license key is tied to one device at a time. To transfer it, open the app on your new device, go to Settings → Subscription, enter your license key, and click Activate. A prompt will ask you to confirm the transfer. Once confirmed, your new device is active and the previous device loses access on its next launch. If you reinstalled the app on the same machine, no transfer is needed — your device is recognised by its hardware ID.',
-      },
-      {
-        id: 'cancel',
-        question: 'How do I cancel my subscription?',
-        answer:
-          'Go to Settings → Subscription → Manage Subscription, and follow the cancellation prompts. After cancellation, you will retain access to PRO benefits until the end of your current billing period.',
-      },
-      {
-        id: 'switchTier',
-        question: 'Can I switch between tiers?',
-        answer:
-          'Yes. Cancel your current subscription then re-subscribe to your desired tier following the standard subscription process.',
-      },
-      {
-        id: 'invoices',
-        question: 'Where can I find invoices and receipts?',
-        answer:
-          "You'll receive an email receipt after subscribing. For full billing history, go to Settings → Subscription → Manage Subscription.",
-      },
-      {
-        id: 'refund',
-        question: 'What is the refund policy?',
-        answer:
-          'PRO subscriptions are treated as donations and are generally non-refundable. Refunds are considered on a case-by-case basis. Contact us via the help desk at the top-right of the app or at contact@steamgameidler.com.',
-      },
-      {
-        id: 'chargeback',
-        question: 'What happens if I file a chargeback?',
-        answer:
-          'Fraudulent chargebacks significantly impact this small independent project. Filing one without prior communication may result in your access to this app being permanently revoked. If there was a billing error, we are always happy to work with you to get it sorted as fast as possible, so please contact us via the help desk at the top-right of the app or at contact@steamgameidler.com.',
       },
     ],
   },
@@ -348,14 +296,12 @@ export const HELP_SECTIONS: HelpSection[] = [
         question: "Couldn't sign in to Steam Community. Check your cookies and try again.",
         answer:
           'Your saved cookies are wrong or incomplete. Add them again in Settings → Steam Credentials. Some accounts also need steamMachineAuth.',
-        href: `${DOCS_URL}/steam-credentials`,
       },
       {
         id: 'sessionExpired',
         question: 'Your Steam Community session has expired. Please reconnect to continue.',
         answer:
           'Steam Community cookies expire from time to time. Add new ones in Settings → Steam Credentials.',
-        href: `${DOCS_URL}/steam-credentials`,
       },
       {
         id: 'familyView',
@@ -363,7 +309,6 @@ export const HELP_SECTIONS: HelpSection[] = [
           'Family View is enabled on your Steam account. Disable Family View and try again.',
         answer:
           'Card Farming and Inventory Manager need Family View turned off, whichever way you sign in. Disable it on Steam (you need your Family View PIN), then try again.',
-        href: `${DOCS_URL}/steam-credentials`,
       },
       {
         id: 'priceCooldown',
@@ -376,7 +321,6 @@ export const HELP_SECTIONS: HelpSection[] = [
         question: 'Steam is rate-limiting price lookups right now. Please try again in a moment.',
         answer:
           "Steam's limit was reached. Wait anywhere from a few minutes to an hour, then try again. Increasing the listing delay in Settings → Inventory Manager makes this less likely.",
-        href: `${DOCS_URL}/settings/inventory-manager`,
       },
     ],
   },

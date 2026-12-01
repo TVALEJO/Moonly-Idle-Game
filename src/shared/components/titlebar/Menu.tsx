@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FaDiscord } from 'react-icons/fa6'
 import {
   TbBookFilled,
   TbBugFilled,
@@ -13,7 +12,7 @@ import { Dropdown, toast } from '@heroui/react'
 import { AppTooltip } from '@/shared/components/AppTooltip'
 import { useUpdateStore } from '@/shared/stores/updateStore'
 import { logFrontendWarn } from '@/shared/utils/frontendLogging'
-import { DISCORD_URL, openExternalLink } from '@/shared/utils/links'
+import { DOCS_URL, NEW_ISSUE_URL, openExternalLink } from '@/shared/utils/links'
 import {
   canAutoUpdateCheck,
   checkForUpdate,
@@ -21,12 +20,9 @@ import {
   performUpdate,
 } from '@/shared/utils/update'
 
-const GITHUB_ISSUE_URL =
-  'https://github.com/zevnda/steam-game-idler/issues/new?assignees=zevnda&labels='
+type MenuAction = 'guide' | 'report' | 'feature' | 'changelog' | 'checkUpdate'
 
-type MenuAction = 'guide' | 'report' | 'feature' | 'discord' | 'changelog' | 'checkUpdate'
-
-// Titlebar overflow menu - guide/report/feature/support/discord links, a changelog toggle, and an
+// Titlebar overflow menu - guide/report/feature links (Moonly Idle repo), a changelog toggle, and an
 // opt-in "check for updates" entry (hidden on builds that can't self-update - a portable Windows
 // zip, or a Linux deb/rpm install; see platform::can_auto_update's doc comment). Uses HeroUI v3's
 // Dropdown (react-aria Menu underneath) rather than main's older Dropdown/DropdownItem API.
@@ -63,20 +59,13 @@ export const Menu = () => {
   const handleAction = (key: MenuAction) => {
     switch (key) {
       case 'guide':
-        openExternalLink('https://steamgameidler.com/docs/')
+        openExternalLink(DOCS_URL)
         break
       case 'report':
-        openExternalLink(
-          `${GITHUB_ISSUE_URL}bug%2Cinvestigating&projects=&template=issue_report.yml`,
-        )
+        openExternalLink(`${NEW_ISSUE_URL}?labels=bug`)
         break
       case 'feature':
-        openExternalLink(
-          `${GITHUB_ISSUE_URL}feature+request&projects=&template=feature_request.yml`,
-        )
-        break
-      case 'discord':
-        openExternalLink(DISCORD_URL)
+        openExternalLink(`${NEW_ISSUE_URL}?labels=enhancement`)
         break
       case 'changelog':
         setShowChangelog(true)
@@ -118,10 +107,6 @@ export const Menu = () => {
           <Dropdown.Item id='feature' textValue={t('menu.feature')}>
             <TbBulbFilled fontSize={16} />
             {t('menu.feature')}
-          </Dropdown.Item>
-          <Dropdown.Item id='discord' textValue={t('menu.joinDiscord')}>
-            <FaDiscord fontSize={16} />
-            {t('menu.joinDiscord')}
           </Dropdown.Item>
           <Dropdown.Item id='changelog' textValue={t('menu.changelog')}>
             <TbListCheck fontSize={16} />

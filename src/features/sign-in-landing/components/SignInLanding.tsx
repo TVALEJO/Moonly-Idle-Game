@@ -1,7 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { Button, cn, Typography } from '@heroui/react'
 import { isAgentOnlyOs, usePlatformStore } from '@/shared/stores/platformStore'
-import { openExternalLink } from '@/shared/utils/links'
+import { openExternalLink, PRIVACY_URL, TERMS_URL } from '@/shared/utils/links'
 
 interface SignInLandingProps {
   onSelectAgent: () => void
@@ -120,7 +120,7 @@ const SignInLanding = ({
                 key='tos'
                 className='font-semibold text-accent hover:opacity-90 cursor-pointer'
                 type='button'
-                onClick={() => openExternalLink('https://steamgameidler.com/tos')}
+                onClick={() => openExternalLink(TERMS_URL)}
               >
                 Terms of Service
               </button>,
@@ -128,7 +128,7 @@ const SignInLanding = ({
                 key='privacy'
                 className='font-semibold text-accent hover:opacity-90 cursor-pointer'
                 type='button'
-                onClick={() => openExternalLink('https://steamgameidler.com/privacy')}
+                onClick={() => openExternalLink(PRIVACY_URL)}
               >
                 Privacy Policy
               </button>,

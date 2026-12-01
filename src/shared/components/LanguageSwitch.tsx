@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn, ListBox, Select } from '@heroui/react'
-import { openExternalLink } from '@/shared/utils/links'
+import { ISSUES_URL, openExternalLink } from '@/shared/utils/links'
 
 // Locale code -> native display name, ported from `main`'s `LanguageSwitch.tsx`. Must stay in sync
 // with `.github/crowdin.yml`'s locale set and `src/i18n/index.ts`'s `resources` map - Crowdin only
@@ -39,7 +39,7 @@ const ENABLED_LANGUAGES: ReadonlySet<string> = new Set([
 // Where a click on a not-yet-translated language goes instead of switching - the community
 // translation discussion, so interested users can see how to help rather than landing on a
 // half-English UI.
-const TRANSLATION_HELP_URL = 'https://github.com/zevnda/steam-game-idler/discussions/148'
+const TRANSLATION_HELP_URL = ISSUES_URL
 
 export const LanguageSwitch = ({ className = 'w-62.5' }: { className?: string }) => {
   const { t, i18n } = useTranslation()

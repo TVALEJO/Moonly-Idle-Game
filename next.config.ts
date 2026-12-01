@@ -20,10 +20,6 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'steamcommunity-a.akamaihd.net',
       },
-      {
-        protocol: 'https',
-        hostname: 'cdn-steamgameidler.com',
-      },
     ],
   },
 }

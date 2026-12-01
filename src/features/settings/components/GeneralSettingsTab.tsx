@@ -27,11 +27,10 @@ import { useAntiAwayStore } from '@/shared/stores/antiAwayStore'
 import { useAutoUpdateGamesListStore } from '@/shared/stores/autoUpdateGamesListStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
-import { openExternalLink } from '@/shared/utils/links'
+import { ISSUES_URL, openExternalLink } from '@/shared/utils/links'
 
-// Where the language description's "Help translate SGI" link goes - the project's Crowdin page,
-// so users interested in contributing a translation land somewhere they can actually start.
-const CROWDIN_PROJECT_URL = 'https://crowdin.com/project/steam-game-idler'
+// Where the language description's "Help translate" link goes - Moonly Idle's issue tracker, where
+// translation fixes and new languages are proposed.
 
 // Agent-mode only (no CLI-mode equivalent). Wire values match
 // `steam_agent::presence_settings::PersonaState`'s variant names exactly.
@@ -329,7 +328,7 @@ export const GeneralSettingsTab = ({
             <button
               type='button'
               className='mt-1 flex cursor-pointer items-center gap-1 text-accent hover:text-accent/80 duration-150'
-              onClick={() => openExternalLink(CROWDIN_PROJECT_URL)}
+              onClick={() => openExternalLink(ISSUES_URL)}
             >
               {t('dashboard.settings.general.language.helpTranslate')}
               <TbExternalLink fontSize={12} />

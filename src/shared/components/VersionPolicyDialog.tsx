@@ -4,7 +4,7 @@ import { AlertDialog, Button } from '@heroui/react'
 import { useVersionPolicyStore } from '@/shared/stores/versionPolicyStore'
 import { logFrontendInfo, logFrontendWarn } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
-import { openExternalLink } from '@/shared/utils/links'
+import { LATEST_RELEASE_URL, openExternalLink } from '@/shared/utils/links'
 import {
   canAutoUpdateCheck,
   checkForUpdate,
@@ -14,7 +14,7 @@ import {
 
 // GitHub's always-current redirect to the newest release's assets, so a portable/deb/rpm user can
 // grab the matching file directly
-const DOWNLOAD_URL = 'https://github.com/zevnda/steam-game-idler/releases/latest'
+const DOWNLOAD_URL = LATEST_RELEASE_URL
 
 interface VersionPolicyDialogProps {
   // `unsupported` is the hard block: rendered alone by the `_app.tsx` gate, not dismissible, and

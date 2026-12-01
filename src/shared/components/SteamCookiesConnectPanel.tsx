@@ -7,14 +7,14 @@ import { EMPTY_MANUAL_COOKIES_FORM_VALUE, ManualCookiesForm } from './ManualCook
 import { Button, toast, Typography } from '@heroui/react'
 import { PageBanner, PageBannerArea } from '@/shared/components/dashboard/PageBanner'
 import { useSavedSteamCookies } from '@/shared/hooks/useSavedSteamCookies'
-import { openExternalLink } from '@/shared/utils/links'
+import { DOCS_URL, openExternalLink } from '@/shared/utils/links'
 import { showErrorToast } from '@/shared/utils/showErrorToast'
 
 // Single source of truth for the Steam Credentials docs link - shared by every surface that shows
 // a "Learn more" button pointing at it (SteamCredentialsTab's own embedded title row, and this
 // component's standalone-variant title row via `showLearnMoreLink`) so the URL only lives in one
 // place.
-export const STEAM_CREDENTIALS_DOCS_URL = 'https://steamgameidler.com/docs/steam-credentials'
+export const STEAM_CREDENTIALS_DOCS_URL = DOCS_URL
 
 // Where the manual-entry tab's "get your cookies from" note links to - the cookies themselves are
 // only readable from a Steam Community page's own cookie jar, so this just points at the site

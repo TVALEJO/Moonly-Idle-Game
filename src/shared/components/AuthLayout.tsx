@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitch } from './LanguageSwitch'
 import { SignInHero } from './SignInHero'
-import { openExternalLink } from '@/shared/utils/links'
+import { HELP_URL, openExternalLink } from '@/shared/utils/links'
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -34,9 +34,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
           <button
             className='cursor-pointer text-sm text-muted duration-150 hover:text-foreground'
             type='button'
-            onClick={() =>
-              openExternalLink('https://steamgameidler.com/docs/get-started/how-to-sign-in')
-            }
+            onClick={() => openExternalLink(HELP_URL)}
           >
             {t('common.needHelp')}
           </button>

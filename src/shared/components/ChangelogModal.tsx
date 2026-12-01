@@ -5,26 +5,37 @@ import { FaStar } from 'react-icons/fa6'
 import { Button, Modal, Spinner } from '@heroui/react'
 import { ModalDragRegion } from '@/shared/components/ModalDragRegion'
 import { useUpdateStore } from '@/shared/stores/updateStore'
-import { openExternalLink } from '@/shared/utils/links'
+import { openExternalLink, RELEASES_URL, REPO_URL } from '@/shared/utils/links'
 
-// Mounted once at root (`_app.tsx`), toggled from anywhere via `updateStore.showChangelog` (the
-// Menu's "Changelog" item, and future update-flow entry points) - mirrors `main`'s equivalent
-// exactly: the changelog content itself lives on steamgameidler.com, not maintained locally, so
-// this is just a version-aware iframe wrapper rather than a content-authoring surface.
+// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
 //
-// The embedded page paints no background of its own, so the dialog's themed `--overlay` shows
-// through it and the changelog matches whichever theme preset is active. Its text colors are
-// dark-scheme by default; `?scheme=light` flips them for the light presets (the only ones that set
-// `data-theme='light'` on <html> - see `presets.ts`'s `LIGHT_THEME_PRESETS`).
+// Mounted once at root (`_app.tsx`), toggled from anywhere via `updateStore.showChangelog`. Moonly
+// Idle's changelog is the GitHub Release notes for the running version, fetched from GitHub's public
+// API and shown as plain text; if that fails (offline, rate-limited, no release for a dev build) the
+// footer button still opens the releases page.
+const RELEASE_API_URL = 'https://api.github.com/repos/TVALEJO/Moonly-Idle-Game/releases/tags/v'
+
+async function fetchReleaseNotes(version: string) {
+  try {
+    const res = await fetch(`${RELEASE_API_URL}${version}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+    if (!res.ok) return ''
+    const release = (await res.json()) as { body?: string | null }
+    return release.body?.trim() ?? ''
+  } catch (error) {
+    console.error('Error in (fetchReleaseNotes):', error)
+    return ''
+  }
+}
+
 export const ChangelogModal = () => {
   const { t } = useTranslation()
   const showChangelog = useUpdateStore(state => state.showChangelog)
   const setShowChangelog = useUpdateStore(state => state.setShowChangelog)
   const [appVersion, setAppVersion] = useState<string | null>(null)
-  // Read at render, not cached: the modal only mounts its iframe while open, so this always
-  // reflects the theme in effect when the user opens it.
-  const isLightScheme =
-    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+  // null while loading, '' when there are no notes to show
+  const [notes, setNotes] = useState<string | null>(null)
 
   useEffect(() => {
     if (showChangelog && appVersion === null) {
@@ -33,6 +44,17 @@ export const ChangelogModal = () => {
         .catch(() => setAppVersion('latest'))
     }
   }, [showChangelog, appVersion])
+
+  useEffect(() => {
+    if (!showChangelog || appVersion === null || notes !== null) return
+    let isCancelled = false
+    fetchReleaseNotes(appVersion).then(result => {
+      if (!isCancelled) setNotes(result)
+    })
+    return () => {
+      isCancelled = true
+    }
+  }, [showChangelog, appVersion, notes])
 
   return (
     <Modal isOpen={showChangelog} onOpenChange={open => setShowChangelog(open)}>
@@ -45,21 +67,20 @@ export const ChangelogModal = () => {
               <Modal.CloseTrigger />
             </Modal.Header>
             <Modal.Heading className='sr-only'>{t('menu.changelog')}</Modal.Heading>
-            {/* The embedded page (`docs/app/(embed)/changelog/[slug]`) is an `h-screen` column
-                with a fixed title/tags header over its own scrolling notes list, so the body must
-                never scroll itself.
-                `block` matters too: an inline iframe sits on the text baseline, and the descender
-                gap under it overflowed the body by a few px, giving a second scrollbar. */}
-            <Modal.Body className='overflow-hidden p-0'>
-              {appVersion ? (
-                <iframe
-                  className='block min-h-125 w-full'
-                  src={`https://steamgameidler.com/changelog/${appVersion}${isLightScheme ? '?scheme=light' : ''}`}
-                  title={t('menu.changelog')}
-                />
-              ) : (
-                <div className='flex min-h-125 items-center justify-center'>
+            <Modal.Body className='max-h-125 min-h-50 overflow-y-auto px-4 pb-4'>
+              {notes === null ? (
+                <div className='flex min-h-50 items-center justify-center'>
                   <Spinner size='lg' />
+                </div>
+              ) : notes ? (
+                <p className='whitespace-pre-wrap text-sm leading-relaxed text-foreground/90'>
+                  {notes}
+                </p>
+              ) : (
+                <div className='flex min-h-50 items-center justify-center'>
+                  <Button variant='secondary' onPress={() => openExternalLink(RELEASES_URL)}>
+                    {t('menu.changelog')}
+                  </Button>
                 </div>
               )}
             </Modal.Body>
@@ -67,7 +88,7 @@ export const ChangelogModal = () => {
               <Button
                 size='sm'
                 className='bg-amber-500 hover:bg-amber-500'
-                onPress={() => openExternalLink('https://github.com/zevnda/steam-game-idler')}
+                onPress={() => openExternalLink(REPO_URL)}
               >
                 <FaStar fontSize={16} />
                 {t('changelog.star')}
@@ -76,7 +97,7 @@ export const ChangelogModal = () => {
                 size='sm'
                 variant='secondary'
                 onPress={() =>
-                  openExternalLink(`https://steamgameidler.com/changelog#${appVersion ?? ''}`)
+                  openExternalLink(appVersion ? `${RELEASES_URL}/tag/v${appVersion}` : RELEASES_URL)
                 }
               >
                 {t('menu.changelog')}

@@ -9,12 +9,11 @@ import { ModalDragRegion } from '@/shared/components/ModalDragRegion'
 import { SettingsRow } from '@/shared/components/SettingsRow'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
 import { useSessionStore } from '@/shared/stores/sessionStore'
-import { openExternalLink } from '@/shared/utils/links'
+import { DOCS_URL, openExternalLink } from '@/shared/utils/links'
 
 // Where the "Hours until farmable" description's "Learn more" link goes - the docs page explaining
 // card drop timing, so users curious about the setting land somewhere with a real explanation.
-const CARD_DROP_TIMES_DOCS_URL =
-  'https://steamgameidler.com/docs/features/card-farming/how-it-works'
+const CARD_DROP_TIMES_DOCS_URL = DOCS_URL
 
 interface CardFarmingSettingsTabProps {
   settings: CardFarmingSettings | null

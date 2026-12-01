@@ -1,52 +1,31 @@
-﻿import type { DownloadEvent, Update } from '@tauri-apps/plugin-updater'
+// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
+import type { DownloadEvent, Update } from '@tauri-apps/plugin-updater'
 import { relaunch } from '@tauri-apps/plugin-process'
 import { check } from '@tauri-apps/plugin-updater'
-import { CDN_BASE_URL } from '@/shared/constants'
 import { useUpdateStore } from '@/shared/stores/updateStore'
 import { logFrontendInfo, logFrontendWarn } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
 
-// The `major` flag `latest.json` carries isn't part of the Tauri updater plugin's own Update
-// shape (see tauri.conf.json's `plugins.updater.endpoints`) - it's a field this project adds to
-// drive silent-vs-opt-in install behavior, so it has to be fetched separately from the same file.
+// The `major` flag isn't part of the Tauri updater plugin's own Update shape - it's a field the
+// release workflow adds to `latest.json` to drive silent-vs-opt-in install behavior. Moonly Idle
+// publishes `latest.json` as a GitHub Release asset (see tauri.conf.json's
+// `plugins.updater.endpoints`), so it's read from the plugin's own `rawJson` rather than fetched a
+// second time from the browser side.
 interface LatestManifest {
   version: string
   major: boolean
 }
 
-// Mirrors tauri.conf.json's `plugins.updater.endpoints` - GitHub primary, Cloudflare R2 fallback
-// for regions where raw.githubusercontent.com is unreliable (confirmed via real-world testing,
-// mainland China GFW DNS interference specifically targeting that host). This fetch is separate
-// from the Tauri updater plugin's own endpoint-array fallback (used for `check()`/
-// `downloadAndInstall()`) because `major` isn't part of the plugin's own `Update` shape, so the
-// plugin's internal fallback logic can't cover it - the two URLs are duplicated here rather than
-// shared with tauri.conf.json since the latter is plain JSON with no import mechanism.
-const GITHUB_LATEST_JSON_URL =
-  'https://raw.githubusercontent.com/zevnda/steam-game-idler/main/latest.json'
-const R2_LATEST_JSON_URL = `${CDN_BASE_URL}/updater/latest.json`
-
 export async function fetchLatest() {
   try {
-    const res = await fetch(GITHUB_LATEST_JSON_URL)
-    if (!res.ok) throw new Error(`GitHub latest.json responded with status ${res.status}`)
-    return (await res.json()) as LatestManifest
-  } catch (githubError) {
-    logFrontendWarn('update', 'GitHub latest.json check failed, falling back to Cloudflare R2', {
-      error: String(githubError),
-    })
-
-    try {
-      const res = await fetch(R2_LATEST_JSON_URL)
-      if (!res.ok) throw new Error(`R2 latest.json responded with status ${res.status}`)
-      return (await res.json()) as LatestManifest
-    } catch (r2Error) {
-      console.error('Error in (fetchLatest):', r2Error)
-      logFrontendWarn('update', 'update check failed on every configured endpoint', {
-        githubError: String(githubError),
-        r2Error: String(r2Error),
-      })
-      return null
-    }
+    const update = await checkForUpdate()
+    if (!update) return null
+    const latest: LatestManifest = { version: update.version, major: update.rawJson.major === true }
+    return latest
+  } catch (error) {
+    console.error('Error in (fetchLatest):', error)
+    logFrontendWarn('update', 'update check failed', { error: String(error) })
+    return null
   }
 }
 

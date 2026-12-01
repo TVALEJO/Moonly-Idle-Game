@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { openExternalLink } from '@/shared/utils/links'
+import { openExternalLink, RAW_REPO_URL } from '@/shared/utils/links'
 
 // Optional per-notification category in notifications.json, driving the popover's icon + label
 // (see Notifications.tsx's NOTIFICATION_TYPES). Optional and open-ended on purpose: the feed is
@@ -44,9 +44,7 @@ async function fetchNotifications() {
   }
 
   try {
-    const response = await fetch(
-      'https://raw.githubusercontent.com/zevnda/steam-game-idler/refs/heads/main/notifications.json',
-    )
+    const response = await fetch(`${RAW_REPO_URL}/notifications.json`)
     const data: AppNotification[] = await response.json()
     const limited = data.slice(0, MAX_NOTIFICATIONS)
     localStorage.setItem(CACHE_KEY, JSON.stringify(limited))

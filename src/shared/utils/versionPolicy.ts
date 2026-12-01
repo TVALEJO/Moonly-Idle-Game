@@ -1,4 +1,5 @@
 import { logFrontendWarn } from '@/shared/utils/frontendLogging'
+import { RAW_REPO_URL } from '@/shared/utils/links'
 
 // Remote version policy - lets an already-shipped build be retired without a new release reaching
 // it first. `version-policy.json` (repo root) is hand-edited, never CI-regenerated, and kept
@@ -15,8 +16,8 @@ export interface VersionPolicy {
 
 export type VersionPolicyStatus = 'supported' | 'outdated' | 'unsupported'
 
-const VERSION_POLICY_URL =
-  'https://raw.githubusercontent.com/zevnda/steam-game-idler/main/version-policy.json'
+// Moonly Idle: the hand-edited policy file at the root of the Moonly-Idle-Game repo.
+const VERSION_POLICY_URL = `${RAW_REPO_URL}/version-policy.json`
 
 // Last successfully fetched policy, so a block still applies on a launch where the fetch fails
 // (offline, GitHub unreachable) - the version is still just as unsupported as it was last time.
