@@ -23,6 +23,7 @@
 
 pub mod commands;
 mod discovery;
+pub mod history;
 pub mod settings;
 pub mod store_claim;
 
