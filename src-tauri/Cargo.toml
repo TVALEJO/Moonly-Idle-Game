@@ -1,6 +1,6 @@
 [package]
 name = "moonly-idle"
-version = "2.5.0"
+version = "2.6.0"
 authors = ["TVALEJO", "zevnda (original Steam Game Idler)"]
 license = "Elastic-2.0"
 repository = "https://github.com/TVALEJO/Moonly-Idle-Game"
