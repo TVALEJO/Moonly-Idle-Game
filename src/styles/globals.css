@@ -58,9 +58,16 @@ html[data-os='macos'] .modal__dialog--full .modal__close-trigger {
 }
 
 /* No page-level scrolling in this app shell - individual features that need scrollable regions
-   scope it to their own container instead. */
+   scope it to their own container instead.
+
+   The body is the window's opaque base. `html` stays transparent (above) only to hide the
+   webview's own white before this stylesheet loads; once it has, every pixel no component paints
+   must still be the theme's canvas, never the desktop behind the transparent window. Without this,
+   any area left unpainted (the dashboard's content area, an empty page, a page mid-transition)
+   showed whatever was behind the app. Follows the active theme through `--background`. */
 body {
   overflow: hidden;
+  background-color: var(--background);
 }
 
 :focus-visible,

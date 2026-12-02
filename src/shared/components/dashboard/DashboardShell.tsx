@@ -62,10 +62,9 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
     <div className='flex h-screen w-screen'>
       <Sidebar />
       {/* pt-14 matches the global Titlebar's height exactly, so page content starts right beneath
-          it and the frosted PageToolbar sits flush against it. No `bg-background` here (unlike Sidebar, which stays
-          solid regardless of a custom background) - `CustomBackground` is the sole owner of this
-          area's canvas, whether that's a plain solid layer or a Casual-tier image, see its own
-          doc comment. */}
+          it and the frosted PageToolbar sits flush against it. No background of its own: the
+          body's theme canvas (globals.css) shows through, so a background layer placed behind
+          the shell can show through here too while the Sidebar stays solid. */}
       {/* `page-transition-area`: what pageTransition.ts crossfades between pages */}
       <main className='page-transition-area min-w-0 flex-1 overflow-y-auto pt-14'>{children}</main>
 
