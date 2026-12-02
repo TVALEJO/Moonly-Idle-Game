@@ -251,6 +251,12 @@
         "description": "Tu perfil de Steam o los detalles de tus juegos parecen estar configurados como privados, por lo que el tiempo de juego, los juegos jugados recientemente y algunos juegos pueden estar incompletos. Haz tu perfil público o agrega tu clave de API web de Steam en Configuración para solucionar esto.",
         "changeSettings": "Cambiar ajustes de privacidad",
         "useOwnKey": "Agregar mi propia clave API"
+      },
+      "newBadge": "Nuevo",
+      "autoUpdate": {
+        "newGamesToast_one": "{{count}} juego nuevo en tu biblioteca",
+        "newGamesToast_other": "{{count}} juegos nuevos en tu biblioteca",
+        "newGamesMore": "{{names}} y {{count}} más"
       }
     },
     "idling": {
@@ -692,6 +698,17 @@
         },
         "closeToTray": {
           "label": "Cerrar en la bandeja"
+        },
+        "autoUpdateGamesList": {
+          "label": "Actualizar la lista de juegos automáticamente",
+          "description": "Revisa tu biblioteca de Steam en segundo plano y añade los juegos nuevos sin actualizar a mano. Los juegos nuevos se marcan como Nuevo.",
+          "every_one": "Cada {{count}} minuto",
+          "every_other": "Cada {{count}} minutos",
+          "everyOwnKey_one": "Cada {{count}} minuto (clave de API propia)",
+          "everyOwnKey_other": "Cada {{count}} minutos (clave de API propia)",
+          "notCheckedYet": "primera comprobación pendiente",
+          "lastChecked": "última comprobación {{time}}",
+          "saveFailed": "No se pudo guardar este ajuste. Inténtalo de nuevo."
         },
         "personaState": {
           "label": "En línea",

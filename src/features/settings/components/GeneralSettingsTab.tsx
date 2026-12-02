@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { TbExternalLink } from 'react-icons/tb'
 import { usePresenceSettings } from '../hooks/usePresenceSettings'
 import { errorMessageKey } from '../utils/errorMessageKey'
+import { AutoUpdateGamesListRow } from './general/AutoUpdateGamesListRow'
 import { CustomIdleStatusField } from './general/CustomIdleStatusField'
 import {
   Alert,
@@ -197,7 +198,7 @@ export const GeneralSettingsTab = ({
     }
   }
 
-  // Instant-apply, matching antiAway/autoUpdateGamesList - `onSaveOwnership` already re-fetches the
+  // Instant-apply, matching antiAway - `onSaveOwnership` already re-fetches the
   // games list itself once the setting's saved, so no extra logic is needed here.
   const handleToggleGamesOnly = async (next: boolean) => {
     const ok = await onSaveOwnership({ gamesOnly: next })
@@ -462,6 +463,8 @@ export const GeneralSettingsTab = ({
       >
         <ToggleSwitch isSelected={closeToTray} onChange={handleToggleCloseToTray} />
       </SettingsRow>
+
+      <AutoUpdateGamesListRow />
 
       <SettingsRow
         description={t('dashboard.settings.general.apiKey.description')}

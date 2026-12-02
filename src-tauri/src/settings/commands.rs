@@ -156,3 +156,13 @@ pub fn set_background_style(
         .map_err(AppError::SettingsIo)
         .map(build_response)
 }
+
+#[tauri::command]
+pub fn set_auto_update_games_list(
+    app_handle: AppHandle,
+    enabled: bool,
+) -> AppResult<SettingsResponse> {
+    super::set_auto_update_games_list(&app_handle, enabled)
+        .map_err(AppError::SettingsIo)
+        .map(build_response)
+}

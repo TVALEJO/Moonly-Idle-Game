@@ -321,6 +321,12 @@
         "description": "Your Steam profile or game details appear to be set to private, so playtime, recently played, and some games may be incomplete. Make your profile public, or add your own Steam Web API key in Settings to fix this.",
         "changeSettings": "Change privacy settings",
         "useOwnKey": "Add my own API key"
+      },
+      "newBadge": "New",
+      "autoUpdate": {
+        "newGamesToast_one": "{{count}} new game in your library",
+        "newGamesToast_other": "{{count}} new games in your library",
+        "newGamesMore": "{{names}} and {{count}} more"
       }
     },
     "playingElsewhere": {
@@ -892,6 +898,17 @@
         "closeToTray": {
           "label": "Close to tray",
           "description": "Keep Moonly Idle running in the background when you close the window."
+        },
+        "autoUpdateGamesList": {
+          "label": "Automatically update games list",
+          "description": "Check your Steam library in the background and add new games without a manual refresh. New games are marked as New.",
+          "every_one": "Every {{count}} minute",
+          "every_other": "Every {{count}} minutes",
+          "everyOwnKey_one": "Every {{count}} minute (own API key)",
+          "everyOwnKey_other": "Every {{count}} minutes (own API key)",
+          "notCheckedYet": "first check pending",
+          "lastChecked": "last checked {{time}}",
+          "saveFailed": "Couldn't save this setting. Please try again."
         },
         "personaState": {
           "label": "Online status",
