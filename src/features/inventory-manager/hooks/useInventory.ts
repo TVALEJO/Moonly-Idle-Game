@@ -78,31 +78,14 @@ export const useInventory = () => {
     [t, account],
   )
 
-  // Refuses to call the backend without manual cookies (Moonly Idle has no automatic cookie
-  // acquisition): clears the ref/saved cookies and drops back to the connect panel instead.
-  const enforceCookieGate = useCallback(
-    (manualCookies: SteamCookies | undefined) => {
-      if (!account) return false
-      if (manualCookies !== undefined) return true
-      manualCookiesRef.current = undefined
-      clearSavedSteamCookies(account)
-      setHasLoaded(false)
-      setItems([])
-      setHasVerifiedConnection(false)
-      return false
-    },
-    [account],
-  )
-
   // The actual "safe to show inventory content" gate `InventoryManagerPage` renders on - `hasLoaded`
   // alone isn't proof of that: it's also set by the cache-based instant paint below, which never
-  // goes through `enforceCookieGate` (nothing calls `connect` just to display a cache hit). Without
-  // this, an account with no saved manual cookies at all could keep showing stale cached items
-  // indefinitely, since neither of `useAutoConnectSteamCookies`'s branches ever fires for that
-  // combination to trigger a real re-check. True if either this session already proved a real
-  // connection, or `useAutoConnectSteamCookies` is actually about to run a background re-check for
-  // this account right now.
-  const willAutoVerifyInBackground = !!savedCookies
+  // talks to Steam (nothing calls `connect` just to display a cache hit). Without this, an account
+  // with no Steam Community session at all could keep showing stale cached items indefinitely.
+  // True if either this session already proved a real connection, or `useAutoConnectSteamCookies`
+  // is about to run a background re-check for this account right now (always for an agent
+  // account, otherwise only with a saved session - see that hook).
+  const willAutoVerifyInBackground = !!savedCookies || account?.mode === 'agent'
   const canAccessInventory = hasLoaded && (hasVerifiedConnection || willAutoVerifyInBackground)
 
   // Re-reads just the settings half of init() - exposed as `refreshSettings` so this page's own
@@ -165,7 +148,7 @@ export const useInventory = () => {
   // whether a gamer-tier agent-mode/saved-cookie auto-attempt actually worked.
   const connect = useCallback(
     async (manualCookies: SteamCookies | undefined) => {
-      if (!account || !enforceCookieGate(manualCookies)) return false
+      if (!account) return false
       setIsFetching(true)
       setErrorCode(null)
       try {
@@ -210,7 +193,7 @@ export const useInventory = () => {
         setIsFetching(false)
       }
     },
-    [enforceCookieGate, account, resolvedSteamId],
+    [account, resolvedSteamId],
   )
 
   // Deliberately separate from `isFetching` - that flag also covers the *first* connect (before
@@ -266,7 +249,7 @@ export const useInventory = () => {
   const listItems = useCallback(
     async (pairs: [string, string][], delay?: number) => {
       if (!account || pairs.length === 0) return null
-      if (!enforceCookieGate(manualCookiesRef.current)) return null
+      if (!account) return null
       setIsListing(true)
       try {
         const result = await invoke<ListItemsResult>('list_items', {
@@ -295,12 +278,12 @@ export const useInventory = () => {
         setIsListing(false)
       }
     },
-    [enforceCookieGate, account, settings?.currency, t, toastActionError],
+    [account, settings?.currency, t, toastActionError],
   )
 
   const removeListings = useCallback(async () => {
     if (!account) return null
-    if (!enforceCookieGate(manualCookiesRef.current)) return null
+    if (!account) return null
     setIsRemovingListings(true)
     try {
       const result = await invoke<RemoveListingsResult>('remove_market_listings', {
@@ -328,7 +311,7 @@ export const useInventory = () => {
     } finally {
       setIsRemovingListings(false)
     }
-  }, [enforceCookieGate, account, refresh, t, toastActionError])
+  }, [account, refresh, t, toastActionError])
 
   return {
     items,

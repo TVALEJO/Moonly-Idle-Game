@@ -37,8 +37,8 @@
       "getCookiesNote": "Debes obtener las cookies de",
       "savedFromSettingsNote": "Cargado desde las credenciales de Steam guardadas en la configuración.",
       "savedToast": "Credenciales guardadas",
-      "clearedToast": "Credenciales borradas",
-      "clearFailed": "No se pudieron borrar tus credenciales de Steam guardadas. ({{code}})"
+      "clearedToast": "Sesión de Steam borrada de este PC",
+      "clearFailed": "No se pudo borrar tu sesión de Steam guardada. ({{code}})"
     },
     "manualAdd": {
       "title": "Agregar juego manualmente",
@@ -91,7 +91,23 @@
       "nameDesc": "Nombre (Z-A)"
     },
     "noGamesQueued": "No hay juegos en cola",
-    "completedThisSessionCount": "Completados en esta sesión ({{count}})"
+    "completedThisSessionCount": "Completados en esta sesión ({{count}})",
+    "steamWebSession": {
+      "title": "Conéctate con Steam, sin copiar ni pegar",
+      "localConsent": "Moonly abre en una ventana la página oficial de inicio de sesión de Steam. Entra con tu contraseña o escanea el código QR con la app móvil de Steam. La sesión se guarda cifrada solo en este PC, se renueva sola y no se envía a nadie más que a Steam.",
+      "agentConsent": "Moonly usa el inicio de sesión de Steam que ya hiciste en Moonly, así que no tienes que volver a entrar. La sesión se crea cuando hace falta, nunca se guarda ni se muestra y no se envía a nadie más que a Steam.",
+      "connectButton": "Conectar con Steam",
+      "reconnectButton": "Volver a conectar",
+      "connected": "Conectado automáticamente. La sesión se renueva sola.",
+      "connectedToast": "Steam conectado",
+      "forgetButton": "Cerrar sesión y borrar todo",
+      "manualToggle": "Introducir cookies manualmente (avanzado)",
+      "errors": {
+        "connectFailed": "No se pudo conectar con Steam. Si cerraste la ventana de inicio de sesión antes de terminar, inténtalo de nuevo.",
+        "expired": "Tu sesión de Steam caducó y no se pudo renovar sola. Vuelve a conectar con Steam para continuar.",
+        "notConnected": "Conecta tu cuenta de Steam para continuar."
+      }
+    }
   },
   "update": {
     "downloading": "Descargando actualización..."
@@ -436,8 +452,8 @@
       },
       "errors": {
         "title": "No se pudo actualizar la obtención de cartas",
-        "sessionFailed": "No se pudo iniciar sesión en la Comunidad de Steam. Comprueba tus cookies e inténtalo de nuevo.",
-        "sessionExpired": "Tu sesión en la Comunidad de Steam ha caducado. Vuelve a conectarte para continuar.",
+        "sessionFailed": "No se pudo conectar con Steam Community. Vuelve a conectar con Steam o, si pegaste cookies, revísalas.",
+        "sessionExpired": "Tu sesión de Steam caducó y no se pudo renovar automáticamente. Vuelve a conectar para continuar.",
         "scrapeFailed": "No pude comprobar en Steam si había novedades sobre cartas coleccionables en este momento.",
         "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
       },

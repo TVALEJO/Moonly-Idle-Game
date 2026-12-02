@@ -54,8 +54,10 @@ export const SteamCredentialsTab = ({
   const { t } = useTranslation()
 
   // `undefined` is never sent by the manual-only panel; treat it as a no-op for type safety.
+  // No cookies means "Connect with Steam" already connected and saved the session on its own
+  // (`connect_steam_community`), so there's nothing left to save here.
   const handleConnect = async (manualCookies: SteamCookies | undefined) =>
-    manualCookies === undefined ? false : onSave(manualCookies)
+    manualCookies === undefined ? true : onSave(manualCookies)
 
   if (loadErrorCode) {
     return (

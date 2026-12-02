@@ -5,6 +5,9 @@ export interface SteamCookiesLike {
   sid: string
   sls: string
   sma?: string
+  // A session Moonly obtained by itself ("Connect with Steam"). Its values arrive blanked - only
+  // its existence reaches the frontend (see `get_steam_credentials`).
+  automatic?: boolean
 }
 
 interface SteamCookiesEntry {

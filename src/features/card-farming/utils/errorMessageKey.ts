@@ -22,6 +22,8 @@ const KNOWN_ERROR_KEYS: Record<string, TranslationKey> = {
   // throwing this) - distinct copy from `sessionFailed` since the fix here is "reconnect", not
   // "check your cookies" (see AppError::SteamCommunitySessionExpired's doc comment).
   steam_community_session_expired: 'dashboard.cardFarming.errors.sessionExpired',
+  // A local account that was never connected - the connect panel itself is the answer.
+  steam_community_not_connected: 'common.steamWebSession.errors.notConnected',
   card_farming_scrape_failed: 'dashboard.cardFarming.errors.scrapeFailed',
   // Not a session problem - the cookies are genuinely valid, Family View just blocks this content
   // class regardless. Deliberately not treated like `steam_community_session_expired`/`_failed`

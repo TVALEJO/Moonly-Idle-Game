@@ -2,13 +2,22 @@ import type { SteamCookiesLike } from '@/shared/stores/steamCookiesStore'
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TbExternalLink, TbSettings } from 'react-icons/tb'
+import {
+  TbBrandSteam,
+  TbChevronDown,
+  TbCircleCheckFilled,
+  TbExternalLink,
+  TbLogout,
+  TbSettings,
+} from 'react-icons/tb'
 import { EMPTY_MANUAL_COOKIES_FORM_VALUE, ManualCookiesForm } from './ManualCookiesForm'
-import { Button, toast, Typography } from '@heroui/react'
+import { Alert, Button, cn, toast, Typography } from '@heroui/react'
 import { PageBanner, PageBannerArea } from '@/shared/components/dashboard/PageBanner'
 import { useSavedSteamCookies } from '@/shared/hooks/useSavedSteamCookies'
+import { useSessionStore } from '@/shared/stores/sessionStore'
 import { DOCS_URL, openExternalLink } from '@/shared/utils/links'
 import { showErrorToast } from '@/shared/utils/showErrorToast'
+import { steamWebSessionErrorKey } from '@/shared/utils/steamWebSessionErrorKey'
 
 // Single source of truth for the Steam Credentials docs link - shared by every surface that shows
 // a "Learn more" button pointing at it (SteamCredentialsTab's own embedded title row, and this
@@ -76,11 +85,16 @@ interface SteamCookiesConnectPanelProps<T extends SteamCookiesLike> {
 // Shared shell for every "connect via Steam Community cookies" prompt - Card Farming's connect
 // panel, Inventory Manager's connect panel, and the Settings modal's Steam Credentials tab (folded
 // in 2026-07-18, see `variant`'s doc comment for how it adapts to that tab's embedded layout) - so
-// entering/clearing cookies looks and behaves identically everywhere instead of three hand-synced
-// near-duplicates. Moonly Idle: manual cookies only - Steam Game Idler's automatic cookie
-// acquisition was a paid feature and is not included. Deliberately
-// just a **connect** step - it never starts/fetches anything feature-specific itself, only
-// validates+persists cookies via the caller's `onConnect`.
+// connecting looks and behaves identically everywhere instead of three hand-synced near-duplicates.
+//
+// The main action is "Connect with Steam" (`connectAutomatically`): the user copies nothing.
+// Its text says what will happen before anything does - an agent account reuses its Moonly
+// sign-in; a local account gets Steam's own login page (password or QR) in a Moonly window - and
+// that the session stays encrypted on this PC and renews itself. Pasting cookies by hand stays
+// available, folded away as the advanced option. "Sign out and erase everything" removes the saved
+// session and the sign-in window's profile in one click. Deliberately just a **connect** step - it
+// never starts/fetches anything feature-specific itself; after connecting it calls the caller's
+// `onConnect` (with no cookies for an automatic session, the backend resolves it).
 //
 // Also backed by `useSavedSteamCookies` so the manual form prefills from (and saves back to) the
 // same OS-credential-store cookie set every surface shares - entering or clearing cookies on any
@@ -100,10 +114,16 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
   onConnect,
 }: SteamCookiesConnectPanelProps<T>) {
   const { t } = useTranslation()
-  const { savedCookies, isLoaded, save, clear } = useSavedSteamCookies<T>()
+  const account = useSessionStore(state => state.account)
+  const { savedCookies, isLoaded, save, clear, connectAutomatically } = useSavedSteamCookies<T>()
   const [cookiesForm, setCookiesForm] = useState(EMPTY_MANUAL_COOKIES_FORM_VALUE)
   const [prefilledFromSaved, setPrefilledFromSaved] = useState(false)
   const [isClearing, setIsClearing] = useState(false)
+  const [isAutoConnecting, setIsAutoConnecting] = useState(false)
+  const [autoErrorCode, setAutoErrorCode] = useState<string | null>(null)
+  const [showManual, setShowManual] = useState(false)
+  const isAgent = account?.mode === 'agent'
+  const isAutoConnected = !!savedCookies?.automatic
 
   // Prefills once per load, not on every `savedCookies` identity change - same "sync once" pattern
   // as SteamCredentialsTab's own effect. Doesn't overwrite anything the user's already typed.
@@ -116,12 +136,16 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
   // `prefilledFromSaved` rather than firing whenever `savedCookies` is falsy - that's also the
   // normal state for a first-time user who's mid-typing a brand-new set that never came from a
   // prefill, and blowing that away would be wrong.
+  //
+  // An automatic session never prefills anything: its values never reach the frontend at all.
+  // A manually-saved set also unfolds the manual section, since that's where it lives.
   useEffect(() => {
     if (!isLoaded) return
-    if (savedCookies && !prefilledFromSaved) {
+    if (savedCookies && !savedCookies.automatic && !prefilledFromSaved) {
       setCookiesForm({ sls: savedCookies.sls, sma: savedCookies.sma ?? '' })
       setPrefilledFromSaved(true)
-    } else if (!savedCookies && prefilledFromSaved) {
+      setShowManual(true)
+    } else if ((!savedCookies || savedCookies.automatic) && prefilledFromSaved) {
       setCookiesForm(EMPTY_MANUAL_COOKIES_FORM_VALUE)
       setPrefilledFromSaved(false)
     }
@@ -157,9 +181,25 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
     }
   }
 
-  // Wipes whatever's currently saved for this account (`clear_steam_credentials`) and resets the
-  // form back to empty - the one shared implementation every surface's Clear button now calls,
-  // rather than each hand-rolling `invoke('clear_steam_credentials', ...)` itself. A clear failure
+  // "Connect with Steam". Errors show inline under the button (`autoErrorCode`), since the
+  // host's own `errorSlot` belongs to its feature-specific connect.
+  const handleAutoConnect = async () => {
+    setAutoErrorCode(null)
+    setIsAutoConnecting(true)
+    const errorCode = await connectAutomatically()
+    if (errorCode) {
+      setIsAutoConnecting(false)
+      setAutoErrorCode(errorCode)
+      return
+    }
+    const ok = await onConnect(undefined)
+    setIsAutoConnecting(false)
+    if (ok && showSuccessToast) toast.success(t('common.steamWebSession.connectedToast'))
+  }
+
+  // "Sign out and erase everything" (`forget_steam_web_credentials`): removes the saved session -
+  // automatic or pasted - and the Steam sign-in window's profile, then resets the form back to
+  // empty. The one shared implementation every surface's button calls. A clear failure
   // (a credential-store IO error - rare) gets a generic toast rather than routing through the
   // caller's own feature-specific `errorSlot`/error-code mapping, since `clear_steam_credentials`
   // only ever throws one code (`steam_credentials_store_io_failed`) and every surface would show
@@ -183,27 +223,16 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
     }
     setCookiesForm(EMPTY_MANUAL_COOKIES_FORM_VALUE)
     setPrefilledFromSaved(false)
+    setAutoErrorCode(null)
     toast.success(t('common.manualCookies.clearedToast'))
   }
 
-  const manualForm = (
-    <>
-      {prefilledFromSaved && (
-        <Typography color='muted' type='body-xs'>
-          {savedCredentialsNote}
-        </Typography>
-      )}
-      <ManualCookiesForm isDisabled={isSubmitting} value={cookiesForm} onChange={setCookiesForm} />
-    </>
-  )
-
   const isStandalone = variant !== 'embedded'
 
-  // The intro: what the credentials are for, plus - on the manual tab only, where it's relevant -
-  // a second paragraph saying where the cookies come from. Owned here rather than by each host so
-  // that second paragraph can follow the selected tab.
+  // Where pasted cookies come from - only shown inside the manual section, the one place it's
+  // relevant.
   const cookiesSourceNote = (
-    <>
+    <Typography color='muted' type='body-xs'>
       {t('common.manualCookies.getCookiesNote')}{' '}
       <button
         type='button'
@@ -213,7 +242,7 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
         {STEAM_COMMUNITY_LABEL}
         <TbExternalLink fontSize={12} />
       </button>
-    </>
+    </Typography>
   )
 
   const buttonSize = isStandalone ? 'md' : 'sm'
@@ -225,62 +254,150 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
       {t('common.actions.settings')}
     </Button>
   )
+  const isBusy = isSubmitting || isAutoConnecting || isClearing
 
-  const content = (
-    <div className='flex flex-col gap-4'>
-      {/* The embedded host (SteamCredentialsTab) has no banner, so the intro goes here instead. */}
-      {!isStandalone && (
-        <div className='flex flex-col gap-2'>
-          <Typography color='muted' type='body-sm'>
-            {t('dashboard.settings.steamCredentials.description')}
+  // The main path: says exactly what will happen before the user agrees to it by pressing.
+  const automaticSection = (
+    <div className='flex flex-col gap-3 rounded-xl border border-border bg-surface/60 p-4'>
+      <div className='flex items-start gap-3'>
+        <TbBrandSteam className='mt-0.5 shrink-0 text-foreground' fontSize={22} />
+        <div className='flex flex-col gap-1'>
+          <Typography type='body-sm' className='font-semibold'>
+            {t('common.steamWebSession.title')}
           </Typography>
-          {cookiesSourceNote && (
-            <Typography color='muted' type='body-sm'>
-              {cookiesSourceNote}
-            </Typography>
-          )}
+          <Typography color='muted' type='body-xs'>
+            {t(
+              isAgent
+                ? 'common.steamWebSession.agentConsent'
+                : 'common.steamWebSession.localConsent',
+            )}
+          </Typography>
+        </div>
+      </div>
+
+      {isAutoConnected && (
+        <div className='flex items-center gap-2 text-success'>
+          <TbCircleCheckFilled fontSize={16} />
+          <Typography type='body-xs' className='text-success'>
+            {t('common.steamWebSession.connected')}
+          </Typography>
         </div>
       )}
 
-      <div className='flex flex-col gap-3'>{manualForm}</div>
-
-      {/* Between the inputs and the buttons, where the user is already looking after pressing
-          Save/Sign in, rather than above the tabs where it was easy to miss. */}
-      {errorSlot}
+      {autoErrorCode && (
+        <Alert status='danger'>
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Description>
+              {t(steamWebSessionErrorKey(autoErrorCode), { code: autoErrorCode })}
+            </Alert.Description>
+          </Alert.Content>
+        </Alert>
+      )}
 
       <div className='flex flex-wrap items-center gap-2'>
         <Button
           className={primaryButtonClassName}
           size={buttonSize}
-          isDisabled={!canSubmit || isClearing}
-          isPending={isSubmitting}
-          onPress={handleSubmit}
+          isDisabled={isSubmitting || isClearing}
+          isPending={isAutoConnecting}
+          onPress={handleAutoConnect}
         >
-          {submitLabel}
+          <TbBrandSteam fontSize={18} />
+          {t(
+            isAutoConnected
+              ? 'common.steamWebSession.reconnectButton'
+              : 'common.steamWebSession.connectButton',
+          )}
         </Button>
         {showClear && savedCookies && (
           <Button
             size={buttonSize}
-            isDisabled={isSubmitting}
+            isDisabled={isSubmitting || isAutoConnecting}
             isPending={isClearing}
             variant='secondary'
             onPress={handleClear}
           >
-            {t('common.actions.clear')}
-          </Button>
-        )}
-        {settingsButton}
-        {isStandalone && showLearnMoreLink && (
-          <Button
-            className='ml-auto inline-flex items-center gap-1'
-            variant='ghost'
-            onPress={() => openExternalLink(STEAM_CREDENTIALS_DOCS_URL)}
-          >
-            {t('common.learnMore')}
-            <TbExternalLink fontSize={16} />
+            <TbLogout fontSize={16} />
+            {t('common.steamWebSession.forgetButton')}
           </Button>
         )}
       </div>
+    </div>
+  )
+
+  // The fallback: pasting cookies by hand, folded away unless a pasted set is already saved.
+  const manualSection = (
+    <div className='flex flex-col gap-3'>
+      <button
+        type='button'
+        aria-expanded={showManual}
+        className='inline-flex w-fit cursor-pointer items-center gap-1 text-sm text-muted hover:text-foreground duration-150'
+        onClick={() => setShowManual(open => !open)}
+      >
+        <TbChevronDown
+          className={cn('duration-150', showManual ? 'rotate-0' : '-rotate-90')}
+          fontSize={16}
+        />
+        {t('common.steamWebSession.manualToggle')}
+      </button>
+
+      {showManual && (
+        <div className='flex flex-col gap-3 pl-5'>
+          {cookiesSourceNote}
+          {prefilledFromSaved && (
+            <Typography color='muted' type='body-xs'>
+              {savedCredentialsNote}
+            </Typography>
+          )}
+          <ManualCookiesForm isDisabled={isBusy} value={cookiesForm} onChange={setCookiesForm} />
+          <div>
+            <Button
+              size={buttonSize}
+              variant='secondary'
+              isDisabled={!canSubmit || isClearing || isAutoConnecting}
+              isPending={isSubmitting}
+              onPress={handleSubmit}
+            >
+              {submitLabel}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
+  const content = (
+    <div className='flex flex-col gap-4'>
+      {/* The embedded host (SteamCredentialsTab) has no banner, so the intro goes here instead. */}
+      {!isStandalone && (
+        <Typography color='muted' type='body-sm'>
+          {t('dashboard.settings.steamCredentials.description')}
+        </Typography>
+      )}
+
+      {automaticSection}
+
+      {/* Under the main action, where the user is already looking after pressing it. */}
+      {errorSlot}
+
+      {manualSection}
+
+      {isStandalone && (settingsButton || showLearnMoreLink) && (
+        <div className='flex flex-wrap items-center gap-2'>
+          {settingsButton}
+          {showLearnMoreLink && (
+            <Button
+              className='ml-auto inline-flex items-center gap-1'
+              variant='ghost'
+              onPress={() => openExternalLink(STEAM_CREDENTIALS_DOCS_URL)}
+            >
+              {t('common.learnMore')}
+              <TbExternalLink fontSize={16} />
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 
@@ -295,12 +412,7 @@ export function SteamCookiesConnectPanel<T extends SteamCookiesLike>({
     <PageBannerArea>
       <PageBanner
         art={art}
-        description={
-          <>
-            <p>{t('dashboard.settings.steamCredentials.description')}</p>
-            {cookiesSourceNote && <p>{cookiesSourceNote}</p>}
-          </>
-        }
+        description={<p>{t('dashboard.settings.steamCredentials.description')}</p>}
         title={title ?? ''}
       >
         {content}
