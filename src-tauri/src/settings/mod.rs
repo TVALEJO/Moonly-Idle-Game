@@ -95,6 +95,32 @@ pub struct Settings {
     /// switching never needs a download. Defaults `"inter"`.
     #[serde(default = "default_font")]
     pub font: String,
+    /// How much the custom background image is darkened under the content, as a percentage
+    /// (0-90) of the theme's `--background` colour laid over it - what keeps text readable on a
+    /// bright picture. Defaults to `DEFAULT_BACKGROUND_DIM`.
+    #[serde(default = "default_background_dim")]
+    pub background_dim: u8,
+    /// Blur radius in pixels (0-20) applied to the custom background image. Defaults `0`.
+    #[serde(default)]
+    pub background_blur: u8,
+}
+
+pub const DEFAULT_BACKGROUND_DIM: u8 = 55;
+pub const MAX_BACKGROUND_DIM: u8 = 90;
+pub const MAX_BACKGROUND_BLUR: u8 = 20;
+
+fn default_background_dim() -> u8 {
+    DEFAULT_BACKGROUND_DIM
+}
+
+/// Theme and font keys are short identifiers chosen in the frontend (`presets.ts`/`font.ts`).
+/// The backend doesn't keep the list, it only refuses anything that isn't a plain key, so a
+/// corrupted or hand-edited value can never reach the page as arbitrary text.
+pub fn is_valid_appearance_key(key: &str) -> bool {
+    (1..=32).contains(&key.len())
+        && key
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
 fn default_close_to_tray() -> bool {
@@ -132,6 +158,8 @@ impl Default for Settings {
             custom_background: None,
             disable_tooltips: false,
             font: default_font(),
+            background_dim: default_background_dim(),
+            background_blur: 0,
         }
     }
 }
@@ -271,6 +299,28 @@ pub(crate) fn set_custom_background(
     filename: Option<String>,
 ) -> Result<Settings, String> {
     mutate(app_handle, |settings| settings.custom_background = filename)
+}
+
+/// Sets the active theme preset key. Callers validate it with [`is_valid_appearance_key`].
+pub fn set_theme(app_handle: &tauri::AppHandle, theme: String) -> Result<Settings, String> {
+    mutate(app_handle, |settings| settings.theme = theme)
+}
+
+/// Sets the active font key. Callers validate it with [`is_valid_appearance_key`].
+pub fn set_font(app_handle: &tauri::AppHandle, font: String) -> Result<Settings, String> {
+    mutate(app_handle, |settings| settings.font = font)
+}
+
+/// Sets how the custom background is darkened and blurred, clamped to the supported ranges.
+pub fn set_background_style(
+    app_handle: &tauri::AppHandle,
+    dim: u8,
+    blur: u8,
+) -> Result<Settings, String> {
+    mutate(app_handle, |settings| {
+        settings.background_dim = dim.min(MAX_BACKGROUND_DIM);
+        settings.background_blur = blur.min(MAX_BACKGROUND_BLUR);
+    })
 }
 
 /// Sets the global disable-tooltips toggle. See [`Settings::disable_tooltips`].

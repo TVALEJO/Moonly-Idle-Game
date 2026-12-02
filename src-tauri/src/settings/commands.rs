@@ -125,3 +125,34 @@ pub fn set_disable_tooltips(app_handle: AppHandle, enabled: bool) -> AppResult<S
         .map_err(AppError::SettingsIo)
         .map(build_response)
 }
+
+#[tauri::command]
+pub fn set_theme(app_handle: AppHandle, theme: String) -> AppResult<SettingsResponse> {
+    if !super::is_valid_appearance_key(&theme) {
+        return Err(AppError::InvalidAppearanceKey(theme));
+    }
+    super::set_theme(&app_handle, theme)
+        .map_err(AppError::SettingsIo)
+        .map(build_response)
+}
+
+#[tauri::command]
+pub fn set_font(app_handle: AppHandle, font: String) -> AppResult<SettingsResponse> {
+    if !super::is_valid_appearance_key(&font) {
+        return Err(AppError::InvalidAppearanceKey(font));
+    }
+    super::set_font(&app_handle, font)
+        .map_err(AppError::SettingsIo)
+        .map(build_response)
+}
+
+#[tauri::command]
+pub fn set_background_style(
+    app_handle: AppHandle,
+    dim: u8,
+    blur: u8,
+) -> AppResult<SettingsResponse> {
+    super::set_background_style(&app_handle, dim, blur)
+        .map_err(AppError::SettingsIo)
+        .map(build_response)
+}

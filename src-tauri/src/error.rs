@@ -218,6 +218,12 @@ pub enum AppError {
 
     #[error("failed to read/write the custom background image: {0}")]
     CustomBackgroundIo(String),
+
+    #[error("not a supported background image: {0}")]
+    CustomBackgroundInvalid(String),
+
+    #[error("not a valid theme or font key: {0}")]
+    InvalidAppearanceKey(String),
 }
 
 impl AppError {
@@ -302,6 +308,8 @@ impl AppError {
             AppError::SteamCredentialsStoreIo(_) => "steam_credentials_store_io_failed".to_string(),
             AppError::ZoomFactorFailed(_) => "zoom_factor_failed".to_string(),
             AppError::CustomBackgroundIo(_) => "custom_background_io_failed".to_string(),
+            AppError::CustomBackgroundInvalid(_) => "custom_background_invalid".to_string(),
+            AppError::InvalidAppearanceKey(_) => "invalid_appearance_key".to_string(),
         }
     }
 }
