@@ -2,6 +2,8 @@ import type { AccountKey } from '@/shared/stores/sessionStore'
 import type { FreeGameClaimOutcome } from '../types'
 import { useCallback, useState } from 'react'
 import { fetchGamesList } from '@/features/games-list/hooks/useGamesListSync'
+import { useAutoRedeemFreeGamesStore } from '@/shared/stores/autoRedeemFreeGamesStore'
+import { useFreeGamesStore } from '@/shared/stores/freeGamesStore'
 import { getAccountKey, useSessionStore } from '@/shared/stores/sessionStore'
 import { invoke } from '@/shared/utils/invoke'
 
@@ -45,7 +47,14 @@ export const useClaimFreeGame = () => {
       })
 
       try {
-        const outcome = await invoke<FreeGameClaimOutcome>('claim_free_game', { account, appId })
+        // The name only labels the claim in the account's history.
+        const name = useFreeGamesStore.getState().games.find(game => game.appId === appId)?.name
+        const outcome = await invoke<FreeGameClaimOutcome>('claim_free_game', {
+          account,
+          appId,
+          name,
+          automatic: false,
+        })
         update(state => ({ ...state, outcomes: { ...state.outcomes, [appId]: outcome } }))
         if (outcome.outcome === 'granted') {
           // Refreshes this account's owned-games list, which is also what drops the game from
@@ -60,6 +69,7 @@ export const useClaimFreeGame = () => {
         console.error('Error in (claim_free_game):', error)
         update(state => ({ ...state, errorCodes: { ...state.errorCodes, [appId]: String(error) } }))
       } finally {
+        useAutoRedeemFreeGamesStore.getState().bumpHistory()
         update(state => {
           const pendingAppIds = new Set(state.pendingAppIds)
           pendingAppIds.delete(appId)

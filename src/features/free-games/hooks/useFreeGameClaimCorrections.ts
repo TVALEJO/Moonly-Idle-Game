@@ -3,8 +3,10 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from '@heroui/react'
 import { fetchGamesList } from '@/features/games-list/hooks/useGamesListSync'
+import { useAutoRedeemFreeGamesStore } from '@/shared/stores/autoRedeemFreeGamesStore'
 import { useFreeGamesStore } from '@/shared/stores/freeGamesStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
+import { invoke } from '@/shared/utils/invoke'
 
 type FreeGameClaimCorrectionPayload =
   | { mode: 'agent'; username: string; appId: number }
@@ -54,6 +56,11 @@ export const useFreeGameClaimCorrections = () => {
         // correctly shows up as owned everywhere else (games list, idling) without waiting on that
         // cache's own staleness window.
         fetchGamesList(account)
+
+        // Flips the claim's history entry from failed to claimed.
+        invoke('mark_free_game_claimed', { account, appId })
+          .then(() => useAutoRedeemFreeGamesStore.getState().bumpHistory())
+          .catch(error => console.error('Error in (mark_free_game_claimed):', error))
       },
     )
 

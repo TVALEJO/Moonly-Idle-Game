@@ -59,9 +59,9 @@ function writeSeenAppIds(appIds: Iterable<number>) {
 // - once the active account's owned-games list has finished its first load (see the polling effect
 // below) - immediately and on an hourly interval thereafter (matching `main`'s own polling cadence)
 // fetches the discovery list into `freeGamesStore`. Diffs it against whatever was last seen to send
-// a native OS notification (if enabled) for anything new, and separately attempts auto-redeem
-// against the full discovery list (not just what's new - see `autoRedeemForSignedInAccounts`'s own
-// doc comment) for every signed-in, gamer-tier, opted-in account. Only the very first fetch flips
+// a native OS notification (if enabled) for anything new. Auto-redeem reacts to the same store
+// update in `useAutoRedeemFreeGames`, against the full list (not just what's new). Only the very
+// first fetch flips
 // `freeGamesStore.phase` to 'ready' - every subsequent hourly poll writes through
 // `setGamesSilently` instead, so a scheduled re-poll can never re-trigger the page's initial
 // loading skeleton, mirroring `silentlyRefreshGamesList`'s identical restraint.
@@ -102,12 +102,9 @@ export const useFreeGamesWatcher = () => {
         store.setGamesSilently(games)
       }
 
-      // `seen` only tracks "has the user already been told about this" - it must stay scoped to
-      // the notification below, not to auto-redeem further down. Auto-redeem needs to keep trying
-      // on every poll regardless of whether a game was already seen (e.g. auto-redeem got turned
-      // on after the game was first discovered, or an earlier claim attempt didn't go through) -
-      // gating it on this same diff used to mean a game already marked "seen" silently never got
-      // another auto-redeem attempt again, with no error or log to explain why.
+      // `seen` only tracks "has the user already been told about this" - it stays scoped to the
+      // notification below. Auto-redeem (`useAutoRedeemFreeGames`) retries every listed game on
+      // each poll instead, so a game seen before it was turned on still gets claimed.
       const seen = readSeenAppIds()
       const newGames = games.filter(game => !seen.has(game.appId))
       // Persisted regardless of whether anything is new, so a game that later rotates out of the

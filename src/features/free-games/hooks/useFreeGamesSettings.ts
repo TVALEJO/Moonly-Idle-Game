@@ -1,6 +1,7 @@
 ﻿import type { FreeGamesSettings } from '../types'
 import { useCallback, useState } from 'react'
 import { useTabGatedLoad } from '@/features/settings/hooks/useTabGatedLoad'
+import { useAutoRedeemFreeGamesStore } from '@/shared/stores/autoRedeemFreeGamesStore'
 import { getAccountKey, useSessionStore } from '@/shared/stores/sessionStore'
 import { useSettingsModalStore } from '@/shared/stores/settingsModalStore'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
@@ -48,9 +49,13 @@ export const useFreeGamesSettings = () => {
       setIsSaving(true)
       setActionErrorCode(null)
       try {
-        setSettings(
-          await invoke<FreeGamesSettings>('set_free_games_settings', { account, settings: next }),
-        )
+        const saved = await invoke<FreeGamesSettings>('set_free_games_settings', {
+          account,
+          settings: next,
+        })
+        setSettings(saved)
+        // Starts or stops useAutoRedeemFreeGames for this account at once.
+        useAutoRedeemFreeGamesStore.getState().setEnabled(getAccountKey(account), saved.autoRedeem)
         const changedKeys = settings
           ? (Object.keys(next) as (keyof FreeGamesSettings)[]).filter(k => next[k] !== settings[k])
           : Object.keys(next)
