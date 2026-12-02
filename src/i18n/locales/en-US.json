@@ -608,7 +608,18 @@
         "nextTask": {
           "title": "Start another task when done",
           "description": "Once farming finishes, automatically start another automation."
+        },
+        "autoFarm": {
+          "title": "Automatically farm cards",
+          "description": "Every 30 minutes, check for games with card drops left and start farming them on your own. Skipped while farming or the Achievement Unlocker is already running.",
+          "nextCheck": "Next check at {{time}}"
         }
+      },
+      "autoFarm": {
+        "startedToast": "Automatic card farming started",
+        "startedDescription_one": "{{count}} game with {{drops}} card drops left",
+        "startedDescription_other": "{{count}} games with {{drops}} card drops left",
+        "needsSessionToast": "Automatic card farming needs a Steam connection. Open Card Farming and connect with Steam."
       }
     },
     "achievementUnlocker": {

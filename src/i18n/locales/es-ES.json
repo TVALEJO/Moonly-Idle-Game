@@ -487,7 +487,18 @@
         "nextTask": {
           "title": "Cuando termines, comienza otra tarea",
           "description": "Una vez que la cola esté vacía, inicie automáticamente otra automatización."
+        },
+        "autoFarm": {
+          "title": "Farmear cromos automáticamente",
+          "description": "Cada 30 minutos busca juegos con cromos pendientes y empieza a farmearlos solo. No lo hace si ya estás farmeando o si el desbloqueador de logros está en marcha.",
+          "nextCheck": "Próxima comprobación a las {{time}}"
         }
+      },
+      "autoFarm": {
+        "startedToast": "Farmeo automático de cromos iniciado",
+        "startedDescription_one": "{{count}} juego con {{drops}} cromos pendientes",
+        "startedDescription_other": "{{count}} juegos con {{drops}} cromos pendientes",
+        "needsSessionToast": "El farmeo automático necesita conexión con Steam. Abre Farmeo de cromos y conecta con Steam."
       }
     },
     "achievementUnlocker": {

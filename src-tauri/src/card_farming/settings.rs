@@ -12,9 +12,9 @@
 //! [`read_unlocked`] still recognizes the old on-disk wrapper shape well enough to migrate an
 //! existing file forward (discarding the caps, which have nowhere left to go).
 //!
-//! **`auto_farm_cards`** is the gamer-tier-gated automation toggle read back by
+//! **`auto_farm_cards`** is the "Automatically farm cards" toggle read back by
 //! `useAutoFarmCards.ts` (mounted in `DashboardShell`) - purely a persisted flag, no Rust-side
-//! automation or tier enforcement lives here.
+//! automation lives here.
 
 use std::fs;
 use std::path::PathBuf;
@@ -48,7 +48,7 @@ pub struct CardFarmingSettings {
     /// `achievement_unlocker::settings::AchievementUnlockerSettings::next_task`'s doc comment for
     /// why this stays a loose string rather than an enum.
     pub next_task: Option<String>,
-    /// Gamer-tier automation toggle - see this module's doc comment. `#[serde(default)]` so an
+    /// "Automatically farm cards" toggle - see this module's doc comment. `#[serde(default)]` so an
     /// existing on-disk settings file (serialized before this field existed) still deserializes.
     #[serde(default)]
     pub auto_farm_cards: bool,
