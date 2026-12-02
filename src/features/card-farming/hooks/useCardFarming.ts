@@ -75,23 +75,9 @@ export const useCardFarming = () => {
     }
   }, [state.sessionExpired, account])
 
-  // Refuses to call the backend without manual cookies (Moonly Idle has no automatic cookie
-  // acquisition): clears the ref/saved cookies and drops back to the connect panel instead.
-  const enforceCookieGate = useCallback(
-    (manualCookies: SteamCookies | undefined) => {
-      if (!account) return false
-      if (manualCookies !== undefined) return true
-      manualCookiesRef.current = undefined
-      clearSavedSteamCookies(account)
-      setConnected(false)
-      return false
-    },
-    [account],
-  )
-
   const connect = useCallback(
     async (manualCookies: SteamCookies | undefined) => {
-      if (!account || !enforceCookieGate(manualCookies)) return false
+      if (!account) return false
       setIsConnecting(true)
       setConnectErrorCode(null)
       // A successful reconnect must also clear any stale `errorCode` left over from an earlier
@@ -121,11 +107,11 @@ export const useCardFarming = () => {
       setIsConnecting(false)
       return failureCode === null
     },
-    [account, enforceCookieGate, browse],
+    [account, browse],
   )
 
   const start = useCallback(async () => {
-    if (!account || !enforceCookieGate(manualCookiesRef.current)) return
+    if (!account) return
     setIsStarting(true)
     setErrorCode(null)
     try {
@@ -154,7 +140,7 @@ export const useCardFarming = () => {
     } finally {
       setIsStarting(false)
     }
-  }, [account, enforceCookieGate])
+  }, [account])
 
   const stop = useCallback(async () => {
     if (!account) return
@@ -174,11 +160,11 @@ export const useCardFarming = () => {
   // Re-scrapes the browse list using the same cookies `connect` already proved work - used after
   // un-blacklisting a game (see CardFarmingPage's doc comment): that game has no cached
   // `remaining`/`playtimeHours` to restore it optimistically the way `removeBrowseGame` can, so a
-  // real refetch is the only way to bring it back. Also goes through `enforceCookieGate` - reuses
-  // `manualCookiesRef.current` directly, same exposure `connect`/`start` have - and the same
-  // session-failure handling, since the reused cookies can just as easily have died since.
+  // real refetch is the only way to bring it back. Reuses `manualCookiesRef.current` (undefined for
+  // an automatic session, which the backend resolves itself) and the same session-failure handling,
+  // since the reused session can just as easily have died since.
   const refreshBrowse = useCallback(async () => {
-    if (!account || !enforceCookieGate(manualCookiesRef.current)) return
+    if (!account) return
     const failureCode = await browse.refresh(manualCookiesRef.current)
     if (failureCode !== null) {
       setConnectErrorCode(failureCode)
@@ -188,7 +174,7 @@ export const useCardFarming = () => {
         setConnected(false)
       }
     }
-  }, [account, enforceCookieGate, browse])
+  }, [account, browse])
 
   return {
     state,

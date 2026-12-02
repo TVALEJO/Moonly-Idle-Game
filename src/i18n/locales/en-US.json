@@ -45,8 +45,8 @@
       "getCookiesNote": "You must get your cookies from",
       "savedFromSettingsNote": "Loaded from the Steam Credentials saved in Settings.",
       "savedToast": "Credentials saved",
-      "clearedToast": "Credentials cleared",
-      "clearFailed": "Couldn't clear your saved Steam credentials. ({{code}})"
+      "clearedToast": "Steam session erased from this PC",
+      "clearFailed": "Couldn't erase your saved Steam session. ({{code}})"
     },
     "manualAdd": {
       "title": "Add game manually",
@@ -107,7 +107,23 @@
       "nameDesc": "Name (Z-A)"
     },
     "noGamesQueued": "No games queued",
-    "completedThisSessionCount": "Completed this session ({{count}})"
+    "completedThisSessionCount": "Completed this session ({{count}})",
+    "steamWebSession": {
+      "title": "Connect with Steam, no copying or pasting",
+      "localConsent": "Moonly opens Steam's official sign-in page in a window. Sign in with your password or scan the QR code with the Steam mobile app. The session is stored encrypted on this PC only, renews itself, and is sent nowhere but Steam.",
+      "agentConsent": "Moonly uses the Steam sign-in you already completed in Moonly, so there is nothing to sign in to again. The session is created on demand, never stored or shown, and sent nowhere but Steam.",
+      "connectButton": "Connect with Steam",
+      "reconnectButton": "Connect again",
+      "connected": "Connected automatically. The session renews itself.",
+      "connectedToast": "Steam connected",
+      "forgetButton": "Sign out and erase everything",
+      "manualToggle": "Enter cookies manually (advanced)",
+      "errors": {
+        "connectFailed": "Couldn't connect to Steam. If you closed the sign-in window before finishing, try again.",
+        "expired": "Your Steam session expired and couldn't be renewed automatically. Connect with Steam again to continue.",
+        "notConnected": "Connect your Steam account to continue."
+      }
+    }
   },
   "versionPolicy": {
     "outdated": {
@@ -556,8 +572,8 @@
       },
       "errors": {
         "title": "Couldn't update card farming",
-        "sessionFailed": "Couldn't sign in to Steam Community. Check your cookies and try again.",
-        "sessionExpired": "Your Steam Community session has expired. Please reconnect to continue.",
+        "sessionFailed": "Couldn't connect to Steam Community. Connect with Steam again, or check your cookies if you pasted them.",
+        "sessionExpired": "Your Steam session expired and could not be renewed automatically. Please connect again to continue.",
         "scrapeFailed": "Couldn't check Steam for card drops right now.",
         "familyViewRestricted": "Family View is enabled on your Steam account. Disable Family View and try again.",
         "generic": "Something went wrong updating card farming. Please try again. ({{code}})"

@@ -22,7 +22,7 @@ const STEAM_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleW
 /// `automatic` marks a set Moonly obtained by itself rather than one the user pasted. Its value is
 /// never sent back to the frontend (see `commands::get_steam_credentials`), and an expired one is
 /// renewed instead of dropped.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SteamCookies {
     pub sid: String,
@@ -30,6 +30,18 @@ pub struct SteamCookies {
     pub sma: Option<String>,
     #[serde(default)]
     pub automatic: bool,
+}
+
+/// Never prints the values: `steamLoginSecure` and `steamMachineAuth` are bearer credentials, and a
+/// `{:?}` in a log line would write them to the log file.
+impl std::fmt::Debug for SteamCookies {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SteamCookies")
+            .field("sls", &"<redacted>")
+            .field("sma", &self.sma.as_ref().map(|_| "<redacted>"))
+            .field("automatic", &self.automatic)
+            .finish()
+    }
 }
 
 /// A plain `reqwest` client with the header set `steamcommunity.com` expects from a real browser -
