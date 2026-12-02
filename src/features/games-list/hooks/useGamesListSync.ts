@@ -1,4 +1,4 @@
-﻿import type { SignedInAccount } from '@/shared/stores/sessionStore'
+import type { SignedInAccount } from '@/shared/stores/sessionStore'
 import type { OwnedGame } from '../types'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -76,25 +76,40 @@ export async function fetchGamesList(
 }
 
 // Refreshes `account`'s entry in the background without ever touching `isRefreshing`/`phase` -
-// unlike `fetchGamesList` above, this must not flash the Games toolbar's refresh-button spinner
-// (driven by `isRefreshing`) or the page skeleton (driven by `phase`, see `GamesPage.tsx`) on every
-// tick. Used exclusively by `useAutoUpdateGamesListStatus`'s interval - errors are logged, not
-// surfaced to `errorCode`, since a silent background poll failing shouldn't replace whatever load/
-// manual-refresh error state is already showing.
+// unlike `fetchGamesList` above, this must not flash the Games toolbar's refresh-button spinner or
+// the page skeleton on every tick. Used by `useAutoUpdateGamesList`'s interval. Errors are logged,
+// not surfaced to `errorCode`, since a silent poll failing shouldn't replace whatever load or
+// manual-refresh state is showing.
+//
+// Returns the games that weren't in the list before (added to the entry's `newAppIds`) and how many
+// disappeared, or `null` when the check failed. Nothing counts as added on the very first load,
+// when there was no list to compare with.
 export async function silentlyRefreshGamesList(account: SignedInAccount) {
   const key = getAccountKey(account)
+  const before = useGamesListStore.getState().entries[key]
   try {
     const fresh = await invoke<OwnedGamesResult>('get_owned_games', {
       account,
       locale: i18n.language,
     })
+    const hadList = before?.phase === 'ready' && before.games.length > 0
+    const previousIds = new Set(before?.games.map(game => game.appId) ?? [])
+    const freshIds = new Set(fresh.games.map(game => game.appId))
+    const added = hadList ? fresh.games.filter(game => !previousIds.has(game.appId)) : []
+    const removedCount = hadList ? [...previousIds].filter(id => !freshIds.has(id)).length : 0
+    const newAppIds = [...(before?.newAppIds ?? []), ...added.map(game => game.appId)].filter(id =>
+      freshIds.has(id),
+    )
     useGamesListStore.getState().updateEntry(key, {
       games: fresh.games,
       possiblyPrivate: fresh.possiblyPrivate,
       lastFetchedAt: Date.now(),
+      newAppIds,
     })
+    return { added, removedCount }
   } catch (error) {
     console.error('Error in (get_owned_games) for silent auto-update:', error)
+    return null
   }
 }
 

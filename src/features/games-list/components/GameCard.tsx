@@ -4,6 +4,7 @@ import { TbPlayerPlayFilled, TbPlayerStopFilled, TbTrophyFilled } from 'react-ic
 import { GamePosterAction, GamePosterCard } from '@/shared/components/GamePosterCard'
 import { IdleTimer } from '@/shared/components/IdleTimer'
 import { useAchievementManagerStore } from '@/shared/stores/achievementManagerStore'
+import { useGamesListStore } from '@/shared/stores/gamesListStore'
 
 interface GameCardProps {
   game: OwnedGame
@@ -29,6 +30,8 @@ export const GameCard = ({
   const { t } = useTranslation()
   const openAchievementManager = useAchievementManagerStore(state => state.open)
   const displayName = game.name ?? t('dashboard.games.unknownName', { appId: game.appId })
+  // Added to the library while the app was open (see useAutoUpdateGamesList).
+  const isNew = useGamesListStore(state => state.newAppIds.includes(game.appId))
 
   return (
     <GamePosterCard
@@ -52,8 +55,15 @@ export const GameCard = ({
       }
       appId={game.appId}
       badge={
-        isIdling &&
-        idleStartTime !== undefined && <IdleTimer appId={game.appId} startTime={idleStartTime} />
+        isIdling && idleStartTime !== undefined ? (
+          <IdleTimer appId={game.appId} startTime={idleStartTime} />
+        ) : (
+          isNew && (
+            <span className='rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-accent-foreground uppercase'>
+              {t('dashboard.games.newBadge')}
+            </span>
+          )
+        )
       }
       name={displayName}
     />

@@ -194,6 +194,7 @@ pub fn run() {
             settings::commands::set_close_to_tray,
             settings::commands::set_free_game_notifications,
             settings::commands::set_disable_tooltips,
+            settings::commands::set_auto_update_games_list,
             settings::commands::set_theme,
             settings::commands::set_font,
             settings::commands::set_background_style,

@@ -14,6 +14,9 @@ export interface GamesListEntry {
   // src-tauri/src/games/mod.rs::OwnedGamesResult). Agent-mode accounts never depend on the Steam
   // Web API for completeness, so this stays false for them regardless of privacy settings.
   possiblyPrivate: boolean
+  // Games that showed up in the library during this session's automatic updates
+  // (`useAutoUpdateGamesList`), badged "New" on their cards until the app restarts.
+  newAppIds: number[]
 }
 
 const EMPTY_ENTRY: GamesListEntry = {
@@ -23,6 +26,7 @@ const EMPTY_ENTRY: GamesListEntry = {
   errorCode: null,
   lastFetchedAt: null,
   possiblyPrivate: false,
+  newAppIds: [],
 }
 
 interface GamesListStore {
@@ -42,6 +46,7 @@ interface GamesListStore {
   errorCode: string | null
   lastFetchedAt: number | null
   possiblyPrivate: boolean
+  newAppIds: number[]
   // Makes `key` the active account, seeding an empty "loading" entry the first time it's seen, and
   // pointing the denormalized view at whatever it already has cached otherwise - never touches any
   // other account's entry.
@@ -69,6 +74,7 @@ export const useGamesListStore = create<GamesListStore>((set, get) => ({
   errorCode: null,
   lastFetchedAt: null,
   possiblyPrivate: false,
+  newAppIds: [],
   setActiveAccount: key => {
     const { entries } = get()
     const entry = entries[key] ?? EMPTY_ENTRY

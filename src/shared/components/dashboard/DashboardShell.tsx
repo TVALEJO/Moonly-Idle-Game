@@ -11,6 +11,7 @@ import { useCardFarmingSync } from '@/features/card-farming/hooks/useCardFarming
 import { useFreeGameClaimCorrections } from '@/features/free-games/hooks/useFreeGameClaimCorrections'
 import { useFreeGamesWatcher } from '@/features/free-games/hooks/useFreeGamesWatcher'
 import { useAchievementProgressSync } from '@/features/games-list/hooks/useAchievementProgressSync'
+import { useAutoUpdateGamesList } from '@/features/games-list/hooks/useAutoUpdateGamesList'
 import { useGamesListSync } from '@/features/games-list/hooks/useGamesListSync'
 import { useIdlingSync } from '@/features/idling/hooks/useIdlingSync'
 import { SettingsModal } from '@/features/settings/components/SettingsModal'
@@ -42,6 +43,7 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
   // hook's own doc comment.
   useIdlingSync()
   useGamesListSync()
+  useAutoUpdateGamesList()
   useAchievementProgressSync()
   useCardFarmingSync()
   useAchievementUnlockerSync()

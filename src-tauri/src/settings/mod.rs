@@ -59,10 +59,9 @@ pub struct Settings {
     /// `impl Default` below since a derived `Default` can't express a non-`bool::default()` field.
     #[serde(default = "default_close_to_tray")]
     pub close_to_tray: bool,
-    /// Gamer-tier-gated: whether the frontend should silently poll `get_owned_games` for the
-    /// active account on an interval instead of only refreshing on account-switch/staleness or a
-    /// manual refresh click. Tier enforcement happens entirely on the frontend (`hasGamerAccess`).
-    /// Defaults `false`.
+    /// Whether the frontend silently polls `get_owned_games` for the active account on an interval
+    /// (`useAutoUpdateGamesList`), instead of only refreshing on account switch, staleness or a
+    /// manual refresh. Defaults `false`.
     #[serde(default)]
     pub auto_update_games_list: bool,
     /// Whether `free_games::discovery`'s background poll (frontend-driven, see
@@ -297,6 +296,16 @@ pub(crate) fn set_custom_background(
     filename: Option<String>,
 ) -> Result<Settings, String> {
     mutate(app_handle, |settings| settings.custom_background = filename)
+}
+
+/// Sets the "automatically update games list" toggle. See [`Settings::auto_update_games_list`].
+pub fn set_auto_update_games_list(
+    app_handle: &tauri::AppHandle,
+    enabled: bool,
+) -> Result<Settings, String> {
+    mutate(app_handle, |settings| {
+        settings.auto_update_games_list = enabled
+    })
 }
 
 /// Sets the active theme preset key. Callers validate it with [`is_valid_appearance_key`].
