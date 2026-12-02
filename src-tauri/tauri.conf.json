@@ -13,6 +13,7 @@
   "bundle": {
     "active": true,
     "category": "Utility",
+    "publisher": "Moonly Idle",
     "copyright": "Copyright © 2026 TVALEJO. Based on Steam Game Idler, Copyright © 2024-2026 zevnda (Elastic License 2.0)",
     "targets": "all",
     "externalBin": [],
