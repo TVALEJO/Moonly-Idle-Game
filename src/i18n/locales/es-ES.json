@@ -707,6 +707,19 @@
             "offline": "Desconectado"
           }
         },
+        "customIdleStatus": {
+          "label": "Estado personalizado al idlear",
+          "description": "Muestra a tus amigos tu propio mensaje en vez del nombre del juego que estás idleando.",
+          "placeholder": "Por ejemplo: farmeando cromos en la luna",
+          "previewName": "Tú",
+          "previewDefault": "Jugando al juego que idleas",
+          "liveHint": "Tus amigos ya lo ven, mientras idleas.",
+          "idleHint": "Tus amigos lo verán en cuanto empieces a idlear un juego tuyo.",
+          "hiddenHint": "Tu estado es Invisible o Desconectado, así que tus amigos no lo verán. Cambia tu estado en línea arriba para mostrarlo.",
+          "savedToast": "Estado personalizado guardado",
+          "clearedToast": "Estado personalizado borrado",
+          "saveFailed": "No se pudo guardar tu estado personalizado. Inténtalo de nuevo."
+        },
         "gamesOnly": {
           "label": "Mostrar solo juegos",
           "description": "Solo se mostrarán los juegos que posees y los juegos compartidos en familia en tu biblioteca, ocultando el contenido descargable, las bandas sonoras, los vídeos y las herramientas. Al cambiar esta configuración, se actualizará tu lista de juegos."

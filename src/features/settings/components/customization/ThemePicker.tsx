@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TbCheck } from 'react-icons/tb'
 import { customizationErrorMessageKey } from '../../utils/errorMessageKey'
-import { CustomizationSection } from './CustomizationSection'
 import { cn, toast } from '@heroui/react'
+import { SettingsBlock } from '@/shared/components/SettingsBlock'
 import { useActiveThemeStore } from '@/shared/stores/activeThemeStore'
 import { selectTheme } from '@/shared/theme/appearance'
 import { THEME_OPTIONS } from '@/shared/theme/presets'
@@ -26,7 +26,7 @@ export const ThemePicker = () => {
   }
 
   return (
-    <CustomizationSection
+    <SettingsBlock
       description={t('dashboard.settings.customization.theme.description')}
       title={t('dashboard.settings.customization.theme.label')}
     >
@@ -67,6 +67,6 @@ export const ThemePicker = () => {
           )
         })}
       </div>
-    </CustomizationSection>
+    </SettingsBlock>
   )
 }

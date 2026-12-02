@@ -907,6 +907,19 @@
             "offline": "Offline"
           }
         },
+        "customIdleStatus": {
+          "label": "Custom status while idling",
+          "description": "Show your own message to friends instead of the name of the game you are idling.",
+          "placeholder": "For example: farming cards on the moon",
+          "previewName": "You",
+          "previewDefault": "Playing the game you are idling",
+          "liveHint": "Friends can see it now, while you idle.",
+          "idleHint": "Friends will see it once you start idling a game you own.",
+          "hiddenHint": "Your online status is Invisible or Offline, so friends won't see it. Change your online status above to show it.",
+          "savedToast": "Custom status saved",
+          "clearedToast": "Custom status cleared",
+          "saveFailed": "Couldn't save your custom status. Please try again."
+        },
         "gamesOnly": {
           "label": "Show games only",
           "description": "Only show owned games and family-shared games in your library, hiding DLC, soundtracks, videos, and tools. Changing this refreshes your games list."

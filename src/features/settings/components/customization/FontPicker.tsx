@@ -2,8 +2,8 @@ import type { FontPreset } from '@/shared/theme/font'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { customizationErrorMessageKey } from '../../utils/errorMessageKey'
-import { CustomizationSection } from './CustomizationSection'
 import { ListBox, Select, toast, Typography } from '@heroui/react'
+import { SettingsBlock } from '@/shared/components/SettingsBlock'
 import { useActiveThemeStore } from '@/shared/stores/activeThemeStore'
 import { selectFont } from '@/shared/theme/appearance'
 import { FONT_LABEL_KEYS, FONT_STACKS, isFontPreset } from '@/shared/theme/font'
@@ -28,7 +28,7 @@ export const FontPicker = () => {
   }
 
   return (
-    <CustomizationSection
+    <SettingsBlock
       description={t('dashboard.settings.customization.font.description')}
       title={t('dashboard.settings.customization.font.label')}
     >
@@ -59,6 +59,6 @@ export const FontPicker = () => {
           {t('dashboard.settings.customization.font.sample')}
         </Typography>
       </div>
-    </CustomizationSection>
+    </SettingsBlock>
   )
 }

@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { TbAlertTriangle, TbCircleCheck, TbPhoto, TbPhotoPlus, TbTrash } from 'react-icons/tb'
 import { useBackgroundEditor } from '../../hooks/useBackgroundEditor'
 import { customizationErrorMessageKey } from '../../utils/errorMessageKey'
-import { CustomizationSection } from './CustomizationSection'
 import { Alert, Button, Label, Slider, Spinner, Typography } from '@heroui/react'
 import { BackgroundLayer } from '@/shared/components/background/BackgroundLayer'
+import { SettingsBlock } from '@/shared/components/SettingsBlock'
 import { MAX_BACKGROUND_BLUR, MAX_BACKGROUND_DIM } from '@/shared/stores/customBackgroundStore'
 
 interface StyleSliderProps {
@@ -70,7 +70,7 @@ export const BackgroundPicker = () => {
         })
 
   return (
-    <CustomizationSection
+    <SettingsBlock
       description={t('dashboard.settings.customization.background.description')}
       title={t('dashboard.settings.customization.background.label')}
     >
@@ -201,6 +201,6 @@ export const BackgroundPicker = () => {
           </Alert.Content>
         </Alert>
       )}
-    </CustomizationSection>
+    </SettingsBlock>
   )
 }

@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react'
 import { Separator, Typography } from '@heroui/react'
 
-interface CustomizationSectionProps {
+interface SettingsBlockProps {
   title: ReactNode
   description: ReactNode
   children: ReactNode
 }
 
-// A titled block whose control spans the full width underneath (theme grid, font list, background
-// editor) - the stacked counterpart of `SettingsRow`, with the same type scale and divider.
-export const CustomizationSection = ({
-  title,
-  description,
-  children,
-}: CustomizationSectionProps) => (
+// A titled block whose control spans the full width underneath (theme grid, background editor,
+// custom idle status) - the stacked counterpart of `SettingsRow`, with the same type scale and
+// divider.
+export const SettingsBlock = ({ title, description, children }: SettingsBlockProps) => (
   <>
     <section className='flex flex-col gap-3'>
       <div className='flex flex-col gap-0.5'>

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { TbExternalLink } from 'react-icons/tb'
 import { usePresenceSettings } from '../hooks/usePresenceSettings'
 import { errorMessageKey } from '../utils/errorMessageKey'
+import { CustomIdleStatusField } from './general/CustomIdleStatusField'
 import {
   Alert,
   Avatar,
@@ -20,6 +21,7 @@ import {
   Typography,
 } from '@heroui/react'
 import { LanguageSwitch } from '@/shared/components/LanguageSwitch'
+import { SettingsBlock } from '@/shared/components/SettingsBlock'
 import { SettingsRow } from '@/shared/components/SettingsRow'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
 import { useAccountSummaryStore } from '@/shared/stores/accountSummaryStore'
@@ -106,9 +108,6 @@ export const GeneralSettingsTab = ({
   const accountSummary = useAccountSummaryStore(state =>
     activeAccountKey ? state.summaries[activeAccountKey] : undefined,
   )
-  // Casual tier (2026-07-15) - a background-refresh convenience, not a heavier automation, so it
-  // moved down from gamer-only to give Casual its first real functional (non-cosmetic) perk. See
-  // PRO_TIER.md.
   // Agent-mode only - the hook itself no-ops (empty settings, no load/save) for a CLI-mode
   // account, so it's always safe to call.
   const presence = usePresenceSettings()
@@ -216,6 +215,23 @@ export const GeneralSettingsTab = ({
     if (!ok && presence.actionErrorCode) {
       toast.danger(t(errorMessageKey(presence.actionErrorCode), { code: presence.actionErrorCode }))
     }
+  }
+
+  const handleSaveCustomIdleStatus = async (customIdleStatus: string | null) => {
+    if (!presence.settings) return false
+    const ok = await presence.save({ ...presence.settings, customIdleStatus })
+    if (ok) {
+      toast.success(
+        t(
+          customIdleStatus
+            ? 'dashboard.settings.general.customIdleStatus.savedToast'
+            : 'dashboard.settings.general.customIdleStatus.clearedToast',
+        ),
+      )
+    } else {
+      toast.danger(t('dashboard.settings.general.customIdleStatus.saveFailed'))
+    }
+    return ok
   }
 
   const handleToggleRunAtStartup = async (next: boolean) => {
@@ -357,8 +373,6 @@ export const GeneralSettingsTab = ({
       {/* Agent-mode only (no CLI-mode equivalent) - see presence_settings.rs's module doc comment. */}
       {activeAccount?.mode === 'agent' && (
         <>
-          {/* Free for every agent-mode account - only the custom idle status message below stays
-              Gamer-gated. */}
           <SettingsRow
             description={t('dashboard.settings.general.personaState.description')}
             title={t('dashboard.settings.general.personaState.label')}
@@ -390,6 +404,22 @@ export const GeneralSettingsTab = ({
               </Select.Popover>
             </Select.Root>
           </SettingsRow>
+
+          <SettingsBlock
+            description={t('dashboard.settings.general.customIdleStatus.description')}
+            title={t('dashboard.settings.general.customIdleStatus.label')}
+          >
+            {presence.isLoading || !presence.settings ? (
+              <Skeleton className='h-24 w-full max-w-sm rounded-xl' />
+            ) : (
+              <CustomIdleStatusField
+                isDisabled={presence.isSaving}
+                personaState={presence.settings.personaState}
+                saved={presence.settings.customIdleStatus}
+                onSave={handleSaveCustomIdleStatus}
+              />
+            )}
+          </SettingsBlock>
 
           <SettingsRow
             description={t('dashboard.settings.general.gamesOnly.description')}
