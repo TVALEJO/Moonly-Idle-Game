@@ -5,6 +5,7 @@ import { Alert, Button, toast } from '@heroui/react'
 import { SettingsRow } from '@/shared/components/SettingsRow'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
 import { useFreeGameNotificationsStore } from '@/shared/stores/freeGameNotificationsStore'
+import { useSessionStore } from '@/shared/stores/sessionStore'
 
 interface FreeGamesSettingsTabProps {
   onSaveFreeGameNotifications: (enabled: boolean) => Promise<boolean>
@@ -22,13 +23,11 @@ interface FreeGamesSettingsTabProps {
 }
 
 // The Free Games category of the (app-wide) SettingsModal - the app-wide notification toggle
-// (`free_game_notifications`, see settings::Settings's doc comment) plus this account's
-// gamer-tier-gated auto-redeem toggle (`free_games::settings::FreeGamesSettings`). Auto-redeem's
-// controls genuinely differ per sign-in mode (see useFreeGamesSettings.ts's doc comments): agent
-// mode is a plain switch (no store session needed at all to auto-redeem - see
-// `free_games/mod.rs`'s doc comment), CLI mode instead uses sign-in/sign-out buttons that double as
-// the on/off control, matching `main`'s own CLI-only automation flow but scoped to this account's
-// own webview profile rather than `main`'s shared one.
+// (`free_game_notifications`, see settings::Settings's doc comment) plus this account's auto-redeem
+// toggle (`free_games::settings::FreeGamesSettings`), free for every account. The toggle is the same
+// in both sign-in modes: a Steam Sign-in account needs nothing else, while turning it on for a
+// local-mode account first signs in to the Steam Store once in a window (see useFreeGamesSettings'
+// `establishSession`), and that account also gets a button to sign the store session out again.
 export const FreeGamesSettingsTab = ({
   onSaveFreeGameNotifications,
   notificationsActionErrorCode,
@@ -49,6 +48,12 @@ export const FreeGamesSettingsTab = ({
   // ever opened, same split GeneralSettingsTab's antiAway toggle uses.
   const notificationsEnabled = useFreeGameNotificationsStore(state => state.enabled)
   const setNotificationsEnabled = useFreeGameNotificationsStore(state => state.setEnabled)
+  const isLocal = useSessionStore(state => state.account?.mode === 'local')
+  const autoRedeem = settings?.autoRedeem ?? false
+  const isBusy = isLoading || isEstablishingSession || isClearingSession || settings === null
+
+  const handleToggleAutoRedeem = (next: boolean) =>
+    next && isLocal ? onEstablishSession() : onToggleAutoRedeem(next)
 
   const handleToggleNotifications = async (next: boolean) => {
     const ok = await onSaveFreeGameNotifications(next)
@@ -89,6 +94,44 @@ export const FreeGamesSettingsTab = ({
         title={t('dashboard.settings.freeGames.notifications.label')}
       >
         <ToggleSwitch isSelected={notificationsEnabled} onChange={handleToggleNotifications} />
+      </SettingsRow>
+
+      <SettingsRow
+        description={
+          <>
+            {t('dashboard.settings.freeGames.autoRedeem.description')}
+            {isLocal && (
+              <span className='mt-1 block'>
+                {t('dashboard.settings.freeGames.autoRedeem.localNote')}
+              </span>
+            )}
+            {actionErrorCode && (
+              <span className='mt-1 block text-danger'>
+                {t(freeGamesErrorMessageKey(actionErrorCode), { code: actionErrorCode })}
+              </span>
+            )}
+          </>
+        }
+        showDivider={false}
+        title={t('dashboard.settings.freeGames.autoRedeem.label')}
+      >
+        <div className='flex shrink-0 items-center gap-3'>
+          {isLocal && autoRedeem && (
+            <Button
+              isPending={isClearingSession}
+              size='sm'
+              variant='secondary'
+              onPress={onClearSession}
+            >
+              {t('common.actions.signOut')}
+            </Button>
+          )}
+          <ToggleSwitch
+            isDisabled={isBusy}
+            isSelected={autoRedeem}
+            onChange={handleToggleAutoRedeem}
+          />
+        </div>
       </SettingsRow>
     </div>
   )

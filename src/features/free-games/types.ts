@@ -12,3 +12,15 @@ export type FreeGameClaimOutcome =
 export interface FreeGamesSettings {
   autoRedeem: boolean
 }
+
+// Mirrors src-tauri/src/free_games/history.rs's `HistoryEntry`.
+export interface FreeGameHistoryEntry {
+  appId: number
+  name: string
+  claimedAtMs: number
+  status: 'claimed' | 'failed'
+  // Steam's message or an error code, only for a failed claim.
+  reason: string | null
+  // True when auto-redeem claimed it, false for a manual Claim click.
+  automatic: boolean
+}

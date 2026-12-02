@@ -394,6 +394,26 @@
       },
       "correction": {
         "granted": "{{name}} was actually claimed successfully — the earlier failure notice was wrong."
+      },
+      "tabs": {
+        "available": "Available",
+        "history": "History"
+      },
+      "autoRedeem": {
+        "claimedTitle": "Free game claimed",
+        "claimedToast": "{{name}} was added to your library.",
+        "failedToast": "Couldn't claim {{name}} automatically. Moonly will try again later."
+      },
+      "history": {
+        "automatic": "Automatic",
+        "manual": "Manual",
+        "loadFailed": "Couldn't load the claim history",
+        "emptyTitle": "No claims yet",
+        "emptyDescription": "Games you claim here, by hand or automatically, show up in this list.",
+        "summary_one": "{{count}} game claimed, {{automatic}} automatically",
+        "summary_other": "{{count}} games claimed, {{automatic}} automatically",
+        "confirmClearTitle": "Clear the claim history?",
+        "confirmClearDescription": "This removes the list of claimed games from this PC. The games stay in your Steam library."
       }
     },
     "achievements": {
@@ -1040,6 +1060,11 @@
         "errors": {
           "ioFailed": "Couldn't read or write this account's free-games settings.",
           "generic": "Something went wrong updating your free-games settings. Please try again. ({{code}})"
+        },
+        "autoRedeem": {
+          "label": "Automatically claim free games",
+          "description": "Adds every free game listed on Steam to this account's library as soon as Moonly finds it. The list is checked every hour.",
+          "localNote": "The first time, a Steam Store sign-in window opens. After that it works on its own."
         }
       },
       "gameSettings": {

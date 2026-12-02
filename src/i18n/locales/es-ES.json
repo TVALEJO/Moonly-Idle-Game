@@ -313,6 +313,26 @@
       },
       "correction": {
         "granted": "{{name}} en realidad, la reclamación fue exitosa; el aviso de fallo anterior era erróneo."
+      },
+      "tabs": {
+        "available": "Disponibles",
+        "history": "Historial"
+      },
+      "autoRedeem": {
+        "claimedTitle": "Juego gratis canjeado",
+        "claimedToast": "{{name}} se añadió a tu biblioteca.",
+        "failedToast": "No se pudo canjear {{name}} automáticamente. Moonly lo volverá a intentar más tarde."
+      },
+      "history": {
+        "automatic": "Automático",
+        "manual": "Manual",
+        "loadFailed": "No se pudo cargar el historial",
+        "emptyTitle": "Aún no has canjeado nada",
+        "emptyDescription": "Los juegos que canjees aquí, a mano o automáticamente, aparecerán en esta lista.",
+        "summary_one": "{{count}} juego canjeado, {{automatic}} automáticamente",
+        "summary_other": "{{count}} juegos canjeados, {{automatic}} automáticamente",
+        "confirmClearTitle": "¿Borrar el historial?",
+        "confirmClearDescription": "Esto borra la lista de juegos canjeados de este PC. Los juegos siguen en tu biblioteca de Steam."
       }
     },
     "achievements": {
@@ -834,6 +854,11 @@
         "errors": {
           "ioFailed": "No se pudo leer ni escribir la configuración de juegos gratuitos de esta cuenta.",
           "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
+        },
+        "autoRedeem": {
+          "label": "Canjear juegos gratis automáticamente",
+          "description": "Añade a la biblioteca de esta cuenta cada juego gratis de Steam en cuanto Moonly lo encuentra. La lista se revisa cada hora.",
+          "localNote": "La primera vez se abre una ventana para iniciar sesión en la Tienda de Steam. Después funciona solo."
         }
       },
       "gameSettings": {

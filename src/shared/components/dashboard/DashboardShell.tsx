@@ -9,6 +9,7 @@ import { useAchievementUnlockerSync } from '@/features/achievement-unlocker/hook
 import { useAutoIdleStartup } from '@/features/auto-idle/hooks/useAutoIdleStartup'
 import { useAutoFarmCards } from '@/features/card-farming/hooks/useAutoFarmCards'
 import { useCardFarmingSync } from '@/features/card-farming/hooks/useCardFarmingSync'
+import { useAutoRedeemFreeGames } from '@/features/free-games/hooks/useAutoRedeemFreeGames'
 import { useFreeGameClaimCorrections } from '@/features/free-games/hooks/useFreeGameClaimCorrections'
 import { useFreeGamesWatcher } from '@/features/free-games/hooks/useFreeGamesWatcher'
 import { useAchievementProgressSync } from '@/features/games-list/hooks/useAchievementProgressSync'
@@ -57,6 +58,7 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
   useAccountSummaries()
   useAntiAwayStatus()
   useFreeGamesWatcher()
+  useAutoRedeemFreeGames()
   useFreeGameClaimCorrections()
   useDisableTooltipsSync()
   useSteamMonitor()
