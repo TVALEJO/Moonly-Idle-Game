@@ -128,29 +128,87 @@ fn write_unlocked(
     atomic_write_json(&path, settings).map_err(|e| AppError::PresenceSettingsIo(e.to_string()))
 }
 
+/// Longest custom status Moonly accepts, in characters. A short line is what fits where friends
+/// see "Playing <game>" in their friends list and chat windows.
+pub const MAX_CUSTOM_IDLE_STATUS_CHARS: usize = 64;
+
+/// Cleans a custom status before it is saved or sent to Steam: control characters (line breaks,
+/// tabs) are dropped, surrounding whitespace is trimmed, and the text is cut to
+/// [`MAX_CUSTOM_IDLE_STATUS_CHARS`]. Nothing left means "no custom status".
+pub fn normalize_custom_idle_status(status: Option<String>) -> Option<String> {
+    let cleaned: String = status?.chars().filter(|c| !c.is_control()).collect();
+    let trimmed: String = cleaned
+        .trim()
+        .chars()
+        .take(MAX_CUSTOM_IDLE_STATUS_CHARS)
+        .collect();
+    let trimmed = trimmed.trim_end();
+    (!trimmed.is_empty()).then(|| trimmed.to_string())
+}
+
 pub async fn get(app_handle: &AppHandle, steam_id: &str) -> AppResult<PresenceSettings> {
     let _guard = WRITE_LOCK.lock().await;
-    // Moonly Idle: the custom idle status was a paid feature in Steam Game Idler, so any value
-    // left over from an older settings file is ignored.
     read_unlocked(app_handle, steam_id).map(|settings| PresenceSettings {
-        custom_idle_status: None,
+        custom_idle_status: normalize_custom_idle_status(settings.custom_idle_status),
         ..settings
     })
 }
 
 /// Whole-struct replace, not a dot-path merge - same convention as every other typed settings
-/// module (see `achievement_unlocker::settings::set`'s doc comment). Only the persona state is
-/// kept; `custom_idle_status` is always cleared (see `get`).
+/// module (see `achievement_unlocker::settings::set`'s doc comment). The custom status is
+/// normalized first (see [`normalize_custom_idle_status`]).
 pub async fn set(
     app_handle: &AppHandle,
     steam_id: &str,
     settings: PresenceSettings,
 ) -> AppResult<PresenceSettings> {
     let settings = PresenceSettings {
-        custom_idle_status: None,
+        custom_idle_status: normalize_custom_idle_status(settings.custom_idle_status),
         ..settings
     };
     let _guard = WRITE_LOCK.lock().await;
     write_unlocked(app_handle, steam_id, &settings)?;
     Ok(settings)
+}
+
+#[cfg(test)]
+mod custom_status_tests {
+    use super::{normalize_custom_idle_status, MAX_CUSTOM_IDLE_STATUS_CHARS};
+
+    #[test]
+    fn empty_or_blank_means_none() {
+        assert_eq!(normalize_custom_idle_status(None), None);
+        assert_eq!(normalize_custom_idle_status(Some(String::new())), None);
+        assert_eq!(
+            normalize_custom_idle_status(Some(
+                "  
+	 "
+                .into()
+            )),
+            None
+        );
+    }
+
+    #[test]
+    fn trims_and_drops_control_characters() {
+        assert_eq!(
+            normalize_custom_idle_status(Some(
+                "  En la luna
+  "
+                .into()
+            )),
+            Some("En la luna".to_string())
+        );
+        assert_eq!(
+            normalize_custom_idle_status(Some("ab".into())),
+            Some("ab".to_string())
+        );
+    }
+
+    #[test]
+    fn cuts_to_the_limit_by_characters_not_bytes() {
+        let long = "ñ".repeat(MAX_CUSTOM_IDLE_STATUS_CHARS + 10);
+        let normalized = normalize_custom_idle_status(Some(long)).unwrap();
+        assert_eq!(normalized.chars().count(), MAX_CUSTOM_IDLE_STATUS_CHARS);
+    }
 }
