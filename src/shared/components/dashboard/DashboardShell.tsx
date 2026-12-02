@@ -7,6 +7,7 @@ import { AchievementManagerOverlay } from '@/features/achievement-manager/compon
 import { AchievementOrderOverlay } from '@/features/achievement-unlocker/components/AchievementOrderOverlay'
 import { useAchievementUnlockerSync } from '@/features/achievement-unlocker/hooks/useAchievementUnlockerSync'
 import { useAutoIdleStartup } from '@/features/auto-idle/hooks/useAutoIdleStartup'
+import { useAutoFarmCards } from '@/features/card-farming/hooks/useAutoFarmCards'
 import { useCardFarmingSync } from '@/features/card-farming/hooks/useCardFarmingSync'
 import { useFreeGameClaimCorrections } from '@/features/free-games/hooks/useFreeGameClaimCorrections'
 import { useFreeGamesWatcher } from '@/features/free-games/hooks/useFreeGamesWatcher'
@@ -46,6 +47,7 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
   useAutoUpdateGamesList()
   useAchievementProgressSync()
   useCardFarmingSync()
+  useAutoFarmCards()
   useAchievementUnlockerSync()
   useAutoIdleStartup()
   useAgentReauthWatcher()

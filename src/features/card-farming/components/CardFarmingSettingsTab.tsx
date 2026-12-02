@@ -8,7 +8,8 @@ import { InputField } from '@/shared/components/InputField'
 import { ModalDragRegion } from '@/shared/components/ModalDragRegion'
 import { SettingsRow } from '@/shared/components/SettingsRow'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
-import { useSessionStore } from '@/shared/stores/sessionStore'
+import { useAutoFarmCardsStore } from '@/shared/stores/autoFarmCardsStore'
+import { getAccountKey, useSessionStore } from '@/shared/stores/sessionStore'
 import { DOCS_URL, openExternalLink } from '@/shared/utils/links'
 
 // Where the "Hours until farmable" description's "Learn more" link goes - the docs page explaining
@@ -28,10 +29,9 @@ interface CardFarmingSettingsTabProps {
 // The card-farming category of the (app-wide) SettingsModal - mirrors
 // AchievementUnlockerSettingsTab.tsx's shape exactly (draft-state-plus-auto-save, per-field
 // layout, every field committing on change rather than an explicit Save button - see that file's
-// doc comment for why). `autoFarmCards` is gated exactly like that tab's `multipleGames` toggle
-// (real ToggleSwitch, never `isDisabled`, `TierBadge` + `onChange` rerouted to
-// `openWithTier('gamer')` when ungated) - the actual periodic check/farm loop it enables lives in
-// `useAutoFarmCards.ts` (mounted in DashboardShell), not here; this tab only persists the flag.
+// doc comment for why). `autoFarmCards` only persists the flag and mirrors it into
+// `autoFarmCardsStore`; the periodic check/farm loop lives in `useAutoFarmCards.ts` (mounted in
+// DashboardShell).
 // Blacklisting/whitelisting each live in their own tab on `CardFarmingPage` now, not this settings
 // tab - see `card_farming::blacklist`/`card_farming::whitelist`'s doc comments. `nextTask` reuses
 // the sidebar's own nav labels (`dashboard.sidebar.nav.achievementUnlocker`/`autoIdle`) rather than
@@ -48,8 +48,9 @@ export const CardFarmingSettingsTab = ({
   onRefresh,
   onSave,
 }: CardFarmingSettingsTabProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const account = useSessionStore(state => state.account)
+  const nextCheckAt = useAutoFarmCardsStore(state => state.nextCheckAt)
   const isAgentMode = account?.mode === 'agent'
   const [draft, setDraft] = useState<CardFarmingSettings | null>(null)
   // Shown when turning `allowMultiGameFarming` on for the first time ever (per account) - see the
@@ -78,6 +79,13 @@ export const CardFarmingSettingsTab = ({
       }
     }
     return ok
+  }
+
+  const handleAutoFarmChange = async (value: boolean) => {
+    if (!draft || !account) return
+    if (await commit({ ...draft, autoFarmCards: value })) {
+      useAutoFarmCardsStore.getState().setEnabled(getAccountKey(account), value)
+    }
   }
 
   const handleAllowMultiGameFarmingChange = (value: boolean) => {
@@ -153,6 +161,27 @@ export const CardFarmingSettingsTab = ({
           value={draft.hoursUntilFarmable}
           onCommit={hours => commit({ ...draft, hoursUntilFarmable: hours })}
         />
+      </SettingsRow>
+
+      <SettingsRow
+        description={
+          <>
+            {t('dashboard.cardFarming.settings.autoFarm.description')}
+            {draft.autoFarmCards && nextCheckAt !== null && (
+              <span className='mt-1 block text-accent'>
+                {t('dashboard.cardFarming.settings.autoFarm.nextCheck', {
+                  time: new Date(nextCheckAt).toLocaleTimeString(i18n.language, {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  }),
+                })}
+              </span>
+            )}
+          </>
+        }
+        title={t('dashboard.cardFarming.settings.autoFarm.title')}
+      >
+        <ToggleSwitch isSelected={draft.autoFarmCards} onChange={handleAutoFarmChange} />
       </SettingsRow>
 
       <SettingsRow
