@@ -1,9 +1,13 @@
-﻿// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
-// Moonly Idle keeps only the free customization options (tooltips, game card style). Steam Game
-// Idler's theme presets, fonts and custom backgrounds were a paid feature and are not included.
+// Portions derived from Steam Game Idler (c) zevnda, Elastic License 2.0 - modified for Moonly Idle.
+// Themes, fonts and the custom background are Moonly Idle's own (see src/shared/theme), available
+// to everyone. They apply and save on their own through `appearance.ts`, independent of the
+// settings modal's loaded `settings` object.
 import type { Settings } from '../types'
 import { useTranslation } from 'react-i18next'
 import { customizationErrorMessageKey } from '../utils/errorMessageKey'
+import { BackgroundPicker } from './customization/BackgroundPicker'
+import { FontPicker } from './customization/FontPicker'
+import { ThemePicker } from './customization/ThemePicker'
 import { Alert, Button, ListBox, Select, Skeleton, toast } from '@heroui/react'
 import { SettingsRow } from '@/shared/components/SettingsRow'
 import { ToggleSwitch } from '@/shared/components/ToggleSwitch'
@@ -64,7 +68,9 @@ export const CustomizationSettingsTab = ({
   if (isLoading || !settings) {
     return (
       <div className='flex flex-col gap-4'>
-        {Array.from({ length: 2 }, (_, index) => (
+        <Skeleton className='h-40 w-full rounded-xl' />
+        <Skeleton className='h-28 w-full rounded-xl' />
+        {Array.from({ length: 3 }, (_, index) => (
           <Skeleton key={index} className='h-10 w-full rounded-lg' />
         ))}
       </div>
@@ -73,6 +79,10 @@ export const CustomizationSettingsTab = ({
 
   return (
     <div className='flex flex-col gap-4'>
+      <ThemePicker />
+      <BackgroundPicker />
+      <FontPicker />
+
       <SettingsRow
         description={t('dashboard.settings.customization.tooltips.description')}
         title={t('dashboard.settings.customization.tooltips.label')}

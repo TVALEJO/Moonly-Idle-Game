@@ -72,8 +72,7 @@ pub struct Settings {
     #[serde(default = "default_free_game_notifications")]
     pub free_game_notifications: bool,
     /// Active theme preset key (`"default"` or a `src/shared/theme/presets.ts` key) - a UI
-    /// preference of this installation, not of which Steam account is active. Casual-tier gating
-    /// for non-default presets is enforced entirely on the frontend (`hasCasualAccess`). Defaults
+    /// preference of this installation, not of which Steam account is active. Defaults
     /// `"default"`.
     #[serde(default = "default_theme")]
     pub theme: String,
@@ -81,17 +80,16 @@ pub struct Settings {
     /// `app_data_dir/customization/`, or `None` if no background is set - see
     /// `customization::set_background`/`clear_background`, which own the actual file on disk. Kept
     /// as just a filename (never a base64 blob) so this JSON file stays small regardless of image
-    /// size. Casual-tier gated, same as `theme`. Defaults `None`.
+    /// size. Defaults `None`.
     #[serde(default)]
     pub custom_background: Option<String>,
     /// Global tooltip-visibility override, consumed by `AppTooltip` (the one shared wrapper every
-    /// tooltip in the app goes through). Free-tier, unlike `theme`/`custom_background`. Defaults
-    /// `false` (tooltips shown), matching `main`.
+    /// tooltip in the app goes through). Defaults `false` (tooltips shown), matching `main`.
     #[serde(default)]
     pub disable_tooltips: bool,
     /// Active app-wide font key (`"inter"` or a `src/shared/theme/font.ts` `FontPreset` key) - a
-    /// UI preference of this installation, matching `theme`. Casual-tier gated the same way. All
-    /// fonts are pre-bundled at build time (self-hosted, no runtime network dependency), so
+    /// UI preference of this installation, matching `theme`. All fonts are pre-bundled at build
+    /// time (self-hosted, no runtime network dependency), so
     /// switching never needs a download. Defaults `"inter"`.
     #[serde(default = "default_font")]
     pub font: String,

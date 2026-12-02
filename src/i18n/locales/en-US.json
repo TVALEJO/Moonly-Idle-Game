@@ -919,6 +919,55 @@
       },
       "customization": {
         "title": "Customization",
+        "theme": {
+          "label": "Theme",
+          "description": "Moonly's own color themes. The whole app changes as soon as you pick one.",
+          "presets": {
+            "default": "Classic",
+            "moonly": "Moonlight",
+            "midnight": "Midnight",
+            "aurora": "Aurora",
+            "forest": "Forest",
+            "eclipse": "Eclipse",
+            "nebula": "Nebula",
+            "crimson": "Crimson",
+            "oled": "OLED black"
+          }
+        },
+        "font": {
+          "label": "Font",
+          "description": "The typeface used across the app. All fonts are included, no download needed.",
+          "sample": "The quick brown fox jumps over the lazy dog - 0123456789",
+          "options": {
+            "inter": "Inter",
+            "poppins": "Poppins",
+            "nunito": "Nunito",
+            "outfit": "Outfit",
+            "spaceGrotesk": "Space Grotesk",
+            "lexend": "Lexend",
+            "jetbrainsMono": "JetBrains Mono",
+            "system": "System font"
+          }
+        },
+        "background": {
+          "label": "Background image",
+          "description": "Show your own picture behind the dashboard. PNG, JPEG, WebP or GIF, up to 15 MB. It stays on this PC.",
+          "dialogTitle": "Choose a background image",
+          "fileFilter": "Images",
+          "empty": "No background image yet.",
+          "choose": "Choose image",
+          "change": "Change image",
+          "remove": "Remove background",
+          "apply": "Apply background",
+          "previewTitle": "Preview",
+          "previewText": "This is how text will look on your background.",
+          "dim": "Darken",
+          "blur": "Blur",
+          "readable": "Text is easy to read",
+          "hardToRead": "Text may be hard to read",
+          "contrastRatio": "({{ratio}}:1)",
+          "makeReadable": "Fix readability"
+        },
         "tooltips": {
           "label": "Disable tooltips",
           "description": "Hide hover tooltips throughout the app."
@@ -930,7 +979,7 @@
           "banner": "Banner art"
         },
         "errors": {
-          "backgroundInvalid": "That image couldn't be used - check the file type and size and try again.",
+          "backgroundInvalid": "That image couldn't be used. Pick a PNG, JPEG, WebP or GIF file of 15 MB or less.",
           "generic": "Something went wrong updating customization settings. Please try again. ({{code}})"
         }
       },

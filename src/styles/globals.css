@@ -6,8 +6,8 @@
    _document.tsx. Overriding Tailwind's `--font-sans` token (rather than setting `font-family`
    directly on `html`/`body`) means every existing `font-sans` utility class and HeroUI component
    (which reads this same token via Preflight) picks up Inter with no per-component changes. Inter
-   is the free-tier default (see `font.ts`'s `FONT_CSS_VARS`/`applyFont.ts`) - every other bundled
-   font, including Poppins, is a selectable Casual-tier override. */
+   is the default; every other font in `font.ts`'s `FONT_STACKS` is an override `applyFont.ts`
+   writes inline on <html>. */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 

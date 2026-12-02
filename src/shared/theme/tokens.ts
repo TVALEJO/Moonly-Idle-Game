@@ -1,5 +1,4 @@
-// The token contract every theme (a fixed preset in `presets.ts`, or - later - a Gamer-tier
-// user-picked custom theme) must conform to. One key per CSS custom property `theme.css` defines
+// The token contract every theme preset in `presets.ts` conforms to. One key per CSS custom property `theme.css` defines
 // for the `[data-theme='dark']` elevation model (see that file's own doc comment for what each
 // tier means) - success/warning/danger/spacing/radius stay HeroUI's stock values regardless
 // of theme, matching `main`'s own minimal-touch approach to its equivalent skin system.

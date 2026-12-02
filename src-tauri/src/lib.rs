@@ -198,6 +198,7 @@ pub fn run() {
             settings::commands::set_font,
             settings::commands::set_background_style,
             customization::get_custom_background,
+            customization::preview_custom_background,
             customization::set_custom_background,
             customization::clear_custom_background,
             achievements::commands::get_achievement_data,

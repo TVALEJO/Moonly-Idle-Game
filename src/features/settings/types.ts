@@ -15,6 +15,8 @@ export interface Settings {
   theme: string
   font: string
   customBackground: string | null
+  backgroundDim: number
+  backgroundBlur: number
   disableTooltips: boolean
 }
 

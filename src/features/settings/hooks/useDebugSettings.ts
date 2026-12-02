@@ -28,8 +28,7 @@ import { useCustomBackgroundStore } from '@/shared/stores/customBackgroundStore'
 import { useDisableTooltipsStore } from '@/shared/stores/disableTooltipsStore'
 import { useSessionStore } from '@/shared/stores/sessionStore'
 import { useSettingsModalStore } from '@/shared/stores/settingsModalStore'
-import { applyFont, FONT_STORAGE_KEY } from '@/shared/theme/applyFont'
-import { applyThemePreset, THEME_STORAGE_KEY } from '@/shared/theme/applyTheme'
+import { showSavedAppearance } from '@/shared/theme/appearance'
 import { logFrontendInfo } from '@/shared/utils/frontendLogging'
 import { invoke } from '@/shared/utils/invoke'
 import { preserveKeysAndClearData } from '@/shared/utils/update'
@@ -253,7 +252,7 @@ export function useDebugSettings({
   const resetSettings = useCallback(async () => {
     setIsResetting(true)
     try {
-      await invoke<ResetSettingsResult>('reset_settings', { account })
+      const reset = await invoke<ResetSettingsResult>('reset_settings', { account })
       refreshGeneralSettings()
       if (account) {
         refreshAchievementUnlockerSettings()
@@ -272,14 +271,11 @@ export function useDebugSettings({
 
       // `refreshGeneralSettings()` only updates this modal's own local snapshot - every denormalized
       // live-sync store (theme/font/tooltips/carousels/background/anti-away/auto-update-games-list)
-      // is hydrated once on app boot (see e.g. useTheme.ts) and otherwise only reacts when its own
+      // is hydrated once on app boot (see e.g. useAppearance.ts) and otherwise only reacts when its own
       // settings tab's save handler writes it directly. Without this, a reset would silently persist
       // to defaults on disk while the running app kept showing/using the old values until the next
       // relaunch - mirror every individual save handler's own instant-apply call here instead.
-      applyThemePreset('default')
-      localStorage.setItem(THEME_STORAGE_KEY, 'default')
-      applyFont(null)
-      localStorage.setItem(FONT_STORAGE_KEY, 'inter')
+      showSavedAppearance(reset.settings)
       useDisableTooltipsStore.getState().setDisabled(false)
       useCustomBackgroundStore.getState().setDataUrl(null)
       useAntiAwayStore.getState().setEnabled(false)

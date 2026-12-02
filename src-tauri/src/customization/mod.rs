@@ -190,6 +190,14 @@ pub struct SetBackgroundResponse {
     pub data_url: String,
 }
 
+/// Reads a picked image without saving it, for the settings preview. Same checks as saving, so an
+/// image that previews fine is one `set_custom_background` will accept.
+#[tauri::command]
+pub fn preview_custom_background(path: PathBuf) -> AppResult<String> {
+    let (format, bytes) = read_image(&path)?;
+    Ok(data_url(format, &bytes))
+}
+
 #[tauri::command]
 pub fn get_custom_background(app_handle: AppHandle) -> AppResult<Option<String>> {
     load_background(&app_handle)

@@ -80,8 +80,8 @@ const FREE_GAMES_GENERIC_KEY: TranslationKey = 'dashboard.settings.freeGames.err
 export const freeGamesErrorMessageKey = (code: string) =>
   FREE_GAMES_ERROR_KEYS[code] ?? FREE_GAMES_GENERIC_KEY
 
-// Covers the codes reachable from the Customization tab's own commands (set_theme,
-// set_disable_tooltips, set_show_*_carousel, set/clear_custom_background) - kept separate for the
+// Covers the codes reachable from the Customization tab's own commands (set_theme, set_font,
+// set_background_style, set_disable_tooltips, preview/set/clear_custom_background) - kept separate for the
 // same reason as the other per-tab mappers above. `custom_background_io_failed`/`settings_io_failed`
 // reuse the general ioFailed message rather than a bespoke one - only an invalid picked image needs
 // a more specific explanation than "couldn't read or write your settings file."

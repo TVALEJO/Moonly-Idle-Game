@@ -26,8 +26,7 @@ import { useVersionPolicy } from '@/shared/hooks/useVersionPolicy'
 import { useZoomControls } from '@/shared/hooks/useZoomControls'
 import { useUpdateStore } from '@/shared/stores/updateStore'
 import { useVersionPolicyStore } from '@/shared/stores/versionPolicyStore'
-import { useFont } from '@/shared/theme/useFont'
-import { useTheme } from '@/shared/theme/useTheme'
+import { useAppearance } from '@/shared/theme/useAppearance'
 import '@/styles/globals.css'
 import '@/i18n'
 
@@ -128,13 +127,9 @@ const AppContent = ({ Component, pageProps, onBootstrapPhaseChange }: AppContent
   // `/dashboard/*` (unlike every other shortcut this rewrite has - see `useDashboardShortcuts.ts`'s
   // doc comment for why those are scoped to DashboardShell instead).
   useZoomControls()
-  // Same root-level reasoning as useZoomControls above - theme is an app-wide preference visible
-  // on the pre-dashboard sign-in screens too, not just /dashboard/*. See useTheme.ts's own doc
-  // comment for how it avoids flashing to `default` before subscription tier is confirmed.
-  useTheme()
-  // Same root-level reasoning as useTheme above, for the app-wide font choice - see useFont.ts's
-  // own doc comment.
-  useFont()
+  // Same root-level reasoning as useZoomControls above - theme, font and background are app-wide
+  // preferences, visible on the pre-dashboard sign-in screens too, not just /dashboard/*.
+  useAppearance()
   // Blocks window refresh (which would desync the frontend from server-side idling/automation
   // state) and replaces the native right-click menu with a Copy/Paste-only one - see
   // useContextMenu.ts's own doc comment for the full reasoning. Root-mounted for the same reason as

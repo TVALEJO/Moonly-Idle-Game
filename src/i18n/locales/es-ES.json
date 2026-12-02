@@ -719,12 +719,61 @@
       },
       "customization": {
         "title": "Personalización",
+        "theme": {
+          "label": "Tema",
+          "description": "Los temas de color propios de Moonly. Toda la aplicación cambia en cuanto eliges uno.",
+          "presets": {
+            "default": "Clásico",
+            "moonly": "Luz de luna",
+            "midnight": "Medianoche",
+            "aurora": "Aurora",
+            "forest": "Bosque",
+            "eclipse": "Eclipse",
+            "nebula": "Nebulosa",
+            "crimson": "Carmesí",
+            "oled": "Negro OLED"
+          }
+        },
+        "font": {
+          "label": "Fuente",
+          "description": "La tipografía de toda la aplicación. Todas vienen incluidas, sin descargas.",
+          "sample": "El veloz murciélago hindú comía feliz cardillo y kiwi - 0123456789",
+          "options": {
+            "inter": "Inter",
+            "poppins": "Poppins",
+            "nunito": "Nunito",
+            "outfit": "Outfit",
+            "spaceGrotesk": "Space Grotesk",
+            "lexend": "Lexend",
+            "jetbrainsMono": "JetBrains Mono",
+            "system": "Fuente del sistema"
+          }
+        },
+        "background": {
+          "label": "Imagen de fondo",
+          "description": "Pon tu propia imagen detrás del panel. PNG, JPEG, WebP o GIF, hasta 15 MB. Se queda en este PC.",
+          "dialogTitle": "Elige una imagen de fondo",
+          "fileFilter": "Imágenes",
+          "empty": "Todavía no tienes imagen de fondo.",
+          "choose": "Elegir imagen",
+          "change": "Cambiar imagen",
+          "remove": "Quitar fondo",
+          "apply": "Aplicar fondo",
+          "previewTitle": "Vista previa",
+          "previewText": "Así se verá el texto sobre tu fondo.",
+          "dim": "Oscurecer",
+          "blur": "Desenfoque",
+          "readable": "El texto se lee bien",
+          "hardToRead": "El texto puede costar de leer",
+          "contrastRatio": "({{ratio}}:1)",
+          "makeReadable": "Ajustar legibilidad"
+        },
         "tooltips": {
           "label": "Desactivar sugerencias",
           "description": "Ocultar las sugerencias emergentes en toda la aplicación."
         },
         "errors": {
-          "backgroundInvalid": "No se pudo utilizar esa imagen; compruebe el tipo y el tamaño del archivo e inténtelo de nuevo.",
+          "backgroundInvalid": "No se pudo usar esa imagen. Elige un archivo PNG, JPEG, WebP o GIF de 15 MB o menos.",
           "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
         }
       },
