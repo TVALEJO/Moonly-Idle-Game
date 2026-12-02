@@ -1,9 +1,8 @@
 //! Steam Community session cookies (`sid`/`sls`/`sma`) and the HTTP-client/cookie-header plumbing
 //! shared by every feature that authenticates against `steamcommunity.com` via cookie auth rather
-//! than either sign-in backend's own session. `card_farming` (badge/gamecards pages) was this
-//! module's original home; `inventory` (inventory/market pages) needs the exact same cookies and
-//! the exact same acquire-or-derive-or-manual resolution flow (see [`session`]'s doc comment), so
-//! this was extracted to the crate level once `inventory` became a second real consumer.
+//! than either sign-in backend's own session. `card_farming` (badge/gamecards pages) and
+//! `inventory` (inventory/market pages) both use it, through the same automatic-or-manual
+//! resolution flow in [`session`].
 
 pub mod commands;
 pub mod credentials;
@@ -15,17 +14,22 @@ use serde::{Deserialize, Serialize};
 
 const STEAM_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
-/// Steam Community session cookies - either pasted manually by the user (the free-tier path),
-/// extracted from a hidden login webview ([`session::acquire`]), or derived from an agent-mode
-/// account's live daemon session ([`session::derive_from_agent_session`]). `sma` mirrors `main`'s
-/// optional `steamMachineAuth{steamId}` cookie (only set for accounts with a pending Steam Guard
-/// machine confirmation).
+/// Steam Community session cookies - pasted manually by the user, read from a Moonly sign-in
+/// window (`steam_web_login`), or derived from an agent-mode account's live daemon session (see
+/// [`session`]). `sma` is the optional `steamMachineAuth{steamId}` cookie (only set for accounts
+/// with a pending Steam Guard machine confirmation).
+///
+/// `automatic` marks a set Moonly obtained by itself rather than one the user pasted. Its value is
+/// never sent back to the frontend (see `commands::get_steam_credentials`), and an expired one is
+/// renewed instead of dropped.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SteamCookies {
     pub sid: String,
     pub sls: String,
     pub sma: Option<String>,
+    #[serde(default)]
+    pub automatic: bool,
 }
 
 /// A plain `reqwest` client with the header set `steamcommunity.com` expects from a real browser -
@@ -75,6 +79,7 @@ mod tests {
             sid: "sid".to_string(),
             sls: "sls".to_string(),
             sma: sma.map(str::to_string),
+            automatic: false,
         }
     }
 

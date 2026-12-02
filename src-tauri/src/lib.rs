@@ -33,6 +33,7 @@ mod steam_agent;
 mod steam_community;
 mod steam_utility_exe;
 mod steam_web_api;
+mod steam_web_login;
 mod tray;
 mod updater;
 mod zoom;
@@ -242,6 +243,8 @@ pub fn run() {
             steam_community::commands::set_steam_credentials,
             steam_community::commands::validate_and_save_steam_credentials,
             steam_community::commands::clear_steam_credentials,
+            steam_community::commands::connect_steam_community,
+            steam_community::commands::forget_steam_web_credentials,
             debug::commands::get_log_file_path,
             debug::commands::get_settings_file_path,
             debug::commands::get_log_lines,

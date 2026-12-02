@@ -1,4 +1,4 @@
-use tauri::State;
+use tauri::{AppHandle, State};
 
 use crate::error::{AppError, AppResult};
 use crate::games::commands::{resolve_steam_id, GamesAccount};
@@ -6,15 +6,53 @@ use crate::steam_agent::AgentManager;
 
 use super::{credentials, session, session::SessionStatus, SteamCookies};
 
-/// `Ok(None)` if `account` has never saved manual credentials - see `credentials.rs`'s doc
-/// comment for why this is CLI-mode only and never touched by `reset_settings`.
+/// `Ok(None)` if `account` has no saved credentials - see `credentials.rs`'s doc comment for why
+/// this is never touched by `reset_settings`. A set Moonly obtained by itself comes back with its
+/// values blanked: the frontend only needs to know one exists, and the cookie never has to reach
+/// the page (manual sets come back as typed, to prefill the form the user pasted them into).
 #[tauri::command]
 pub async fn get_steam_credentials(
     agent_manager: State<'_, AgentManager>,
     account: GamesAccount,
 ) -> AppResult<Option<SteamCookies>> {
     let steam_id = resolve_steam_id(&account, &agent_manager).await?;
-    credentials::get(&steam_id)
+    Ok(credentials::get(&steam_id)?.map(|cookies| {
+        if cookies.automatic {
+            SteamCookies {
+                sid: String::new(),
+                sls: String::new(),
+                sma: None,
+                automatic: true,
+            }
+        } else {
+            cookies
+        }
+    }))
+}
+
+/// Connects `account`'s Steam Community session automatically, at the user's request - see
+/// `session::connect_automatically`. For a local account this may show Steam's login window and
+/// wait for the user to sign in.
+#[tauri::command]
+pub async fn connect_steam_community(
+    app_handle: AppHandle,
+    agent_manager: State<'_, AgentManager>,
+    account: GamesAccount,
+) -> AppResult<()> {
+    let steam_id = resolve_steam_id(&account, &agent_manager).await?;
+    session::connect_automatically(&app_handle, &agent_manager, &account, &steam_id).await
+}
+
+/// "Sign out and erase everything": removes every Steam web credential Moonly keeps for `account`
+/// on this PC - see `session::forget`.
+#[tauri::command]
+pub async fn forget_steam_web_credentials(
+    app_handle: AppHandle,
+    agent_manager: State<'_, AgentManager>,
+    account: GamesAccount,
+) -> AppResult<()> {
+    let steam_id = resolve_steam_id(&account, &agent_manager).await?;
+    session::forget(&app_handle, &steam_id).await
 }
 
 /// Raw, unvalidated store write - only safe to call once `cookies` are already known-good (e.g.
@@ -34,6 +72,7 @@ pub async fn set_steam_credentials(
     // comment) - never persist whatever placeholder it sent instead of a real one.
     let cookies = SteamCookies {
         sid: session::generate_session_id(),
+        automatic: false,
         ..cookies
     };
     let result = credentials::set(&steam_id, &cookies);
@@ -64,6 +103,7 @@ pub async fn validate_and_save_steam_credentials(
     // cookies get their `sessionid` minted fresh there), so it has to do the same override itself.
     let cookies = SteamCookies {
         sid: session::generate_session_id(),
+        automatic: false,
         ..cookies
     };
     match session::validate(&steam_id, &cookies).await? {

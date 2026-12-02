@@ -734,6 +734,7 @@ impl AgentManager {
             sid: crate::steam_community::session::generate_session_id(),
             sls: web_session.steam_login_secure,
             sma: None,
+            automatic: true,
         };
         let cookie_header = crate::steam_community::cookie_header("", &cookies);
 
@@ -938,10 +939,10 @@ impl AgentManager {
         ok_or_agent_error(response)
     }
 
-    /// Derives this account's Steam Community web session via the daemon's `get_web_session`
-    /// command - see `Daemon/Bot/AuthFlow.cs::GetWebSessionAsync`. `card_farming::session`'s only
-    /// caller: this is what lets a gamer-tier agent-mode account farm cards without ever showing a
-    /// login prompt, unlike CLI mode's webview-based `session::acquire`.
+    /// Derives this account's Steam web session via the daemon's `get_web_session` command - see
+    /// `Daemon/Bot/AuthFlow.cs::GetWebSessionAsync`. Each call mints a fresh one from the saved
+    /// refresh token, so an agent-mode account never needs a login window for Steam Community or
+    /// the store (`steam_community::session`, `claim_free_game`).
     pub async fn get_web_session(&self, username: &str) -> AppResult<WebSession> {
         let key = Self::key_for(username);
         let process = self.existing(&key).await?;

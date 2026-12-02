@@ -24,7 +24,7 @@ use crate::error::{AppError, AppResult};
 use crate::games::{self, commands::GamesAccount};
 use crate::idling::{self, IdleTarget, IdlingManager};
 use crate::steam_agent::{self, AgentManager};
-use crate::steam_community::credentials;
+use crate::steam_community::{self, credentials};
 
 use super::refund_window;
 use super::settings;
@@ -770,12 +770,16 @@ async fn run_cycle(
     app_handle: AppHandle,
     steam_id: String,
     account: GamesAccount,
-    cookies: SteamCookies,
+    mut cookies: SteamCookies,
     state: Arc<Mutex<FarmingState>>,
     stopped: Arc<AtomicBool>,
     excluded_app_ids: Arc<Mutex<HashSet<u32>>>,
     wake: Arc<Notify>,
 ) {
+    // A cycle can run for many hours, longer than one Steam web session lasts. When the session
+    // expires mid-cycle it's renewed once without asking (`session::renew`); only a renewal that
+    // fails, or one that dies again before a single good scrape, ends the cycle as expired.
+    let mut renewed_since_last_scrape = false;
     // Session-scoped, survives across outer-loop iterations - see `FarmingProgress::active_since`'s
     // doc comment for why entries persist only while a game stays continuously selected as a
     // target, and `resolve_candidates`'s doc comment for how a dropped-out entry gets reconciled.
@@ -827,6 +831,7 @@ async fn run_cycle(
         {
             Ok(c) => {
                 consecutive_scrape_failures = 0;
+                renewed_since_last_scrape = false;
                 c
             }
             Err(AppError::CardFarmingScrapeFailed(reason))
@@ -864,6 +869,46 @@ async fn run_cycle(
                     CycleOutcome::Stopped => break,
                     CycleOutcome::Completed | CycleOutcome::Woken => continue,
                 }
+            }
+            Err(AppError::SteamCommunitySessionExpired(_)) if !renewed_since_last_scrape => {
+                renewed_since_last_scrape = true;
+                let agent_manager = app_handle.state::<AgentManager>();
+                match steam_community::session::renew(
+                    &app_handle,
+                    &agent_manager,
+                    &account,
+                    &steam_id,
+                )
+                .await
+                {
+                    Ok(Some(renewed)) => {
+                        tracing::info!(
+                            steam_id,
+                            "card farming: steam community session expired mid-cycle, renewed automatically"
+                        );
+                        cookies = renewed;
+                        if !new_completed.is_empty() {
+                            state.lock().await.completed.extend(new_completed);
+                            emit_state(&app_handle, &steam_id, &state).await;
+                        }
+                        continue;
+                    }
+                    Ok(None) => {}
+                    Err(e) => {
+                        tracing::warn!(steam_id, error = %e.code(), "card farming: renewing the expired session failed");
+                    }
+                }
+                let _ = credentials::clear(&steam_id);
+                let mut s = state.lock().await;
+                s.session_expired = true;
+                s.completed.extend(new_completed);
+                drop(s);
+                emit_state(&app_handle, &steam_id, &state).await;
+                tracing::warn!(
+                    steam_id,
+                    "card farming: steam community session expired mid-cycle and could not be renewed, stopping"
+                );
+                break;
             }
             Err(AppError::SteamCommunitySessionExpired(id)) => {
                 let _ = credentials::clear(&id);
