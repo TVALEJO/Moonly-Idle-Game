@@ -145,6 +145,12 @@ pub enum AppError {
     #[error("Steam Community session expired for {0}")]
     SteamCommunitySessionExpired(String),
 
+    /// A local-mode account has no Steam Community session saved at all yet - it has never been
+    /// connected (or was signed out). Distinct from `SteamCommunitySessionExpired` so the frontend
+    /// shows the connect prompt without telling the user something expired.
+    #[error("Steam Community is not connected for {0}")]
+    SteamCommunityNotConnected(String),
+
     /// Steam Community served its "Family View" PIN gate page (HTTP 403, `<title>Family
     /// View</title>`, a `data-featuretarget="parentalunlock"` marker) instead of the requested
     /// data - the account itself is fine and the session cookies are genuinely valid, but Family
@@ -276,6 +282,7 @@ impl AppError {
             AppError::SteamCommunitySessionExpired(_) => {
                 "steam_community_session_expired".to_string()
             }
+            AppError::SteamCommunityNotConnected(_) => "steam_community_not_connected".to_string(),
             AppError::FamilyViewRestricted(_) => "family_view_restricted".to_string(),
             AppError::CardFarmingScrapeFailed(_) => "card_farming_scrape_failed".to_string(),
             AppError::SteamUtility(code) => code.clone(),

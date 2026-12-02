@@ -1,12 +1,18 @@
-//! Automatic Steam Community session/cookie acquisition (gamer-tier only, gated by whichever
-//! feature's frontend is calling in - see `card_farming::mod.rs`/`inventory::mod.rs`). Genuinely
-//! per-backend: CLI mode has no live network session of its own, so [`acquire`]'s hidden webview -
-//! adapted from `local_steam::free_game_claim::ensure_store_session`, but targeting
-//! `steamcommunity.com` instead of the store, and extracting actual cookie *values* (not just
-//! presence) since callers authenticate via a plain `reqwest` client, not the webview's own cookie
-//! jar - is the only option. Agent mode's daemon already holds a live, authenticated SteamKit2
-//! connection, which can mint web-session cookies directly (see [`derive_from_agent_session`])
-//! with no webview and no login prompt at all.
+//! Where Card Farming and the Inventory Manager get their Steam Community session from, with no
+//! copying or pasting by the user. Available to every account, no tiers.
+//!
+//! - **Agent mode** (Moonly's own sign-in): the daemon mints a fresh web session from the account's
+//!   saved refresh token on every call ([`from_agent`]). Nothing extra is stored and no window is
+//!   ever shown; when Steam revokes the refresh token, the account's normal re-sign-in prompt
+//!   covers it.
+//! - **Local mode** (the installed Steam client, which can't hand out a web session): the user
+//!   signs in once on Steam's own login page in a Moonly window ([`connect_automatically`],
+//!   password or QR). The cookie is saved in the OS credential store, and when it expires it's
+//!   renewed silently from the window's persistent profile ([`from_saved`]). Only when Steam's
+//!   long-lived login is gone too does the user see "sign in again".
+//! - **Manual cookies** stay available as a fallback in both modes.
+//!
+//! [`forget`] wipes everything for an account in one go. Cookie values are never logged.
 
 use std::time::Duration;
 
@@ -17,6 +23,7 @@ use tauri::AppHandle;
 use crate::error::{AppError, AppResult};
 use crate::games::commands::GamesAccount;
 use crate::steam_agent::AgentManager;
+use crate::steam_web_login;
 
 use super::{cookie_header, credentials, steam_client, SteamCookies};
 
@@ -33,46 +40,169 @@ pub(crate) fn generate_session_id() -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Resolves the cookies a Steam Community call should use: no tier check here regardless of
-/// mode - the caller supplying `manual` at all is the casual/free-tier fallback. Branches on
-/// sign-in mode - agent mode derives cookies directly from its live daemon session
-/// ([`derive_from_agent_session`]) when no manual override is given, local mode falls back to the
-/// automatic webview flow in [`acquire`], its only option. No cross-mode fallback: if agent mode's
-/// derivation fails, that's surfaced as a real error rather than silently falling through to a
-/// webview/login prompt, which would defeat the reason this path exists.
+/// Resolves the cookies a Steam Community call should use.
 ///
-/// Every manually-supplied cookie set (either mode) and every Local-mode result also goes through
-/// [`ensure_valid`] - a webview-acquired or manually-pasted cookie set can look present while the
-/// underlying Steam session has actually expired (~24h manual-credentials expiry), and neither the
-/// OS credential store nor the webview's own persisted profile track that on their own. Only a
-/// freshly-derived agent-mode session skips this (see [`derive_from_agent_session`]'s own doc
-/// comment on why it's always fresh).
+/// `manual` (cookies the user pasted) wins when given and is only validated: a dead manual set
+/// has no session behind it to renew, so it's cleared and reported expired ([`ensure_valid`]).
+/// Without it, agent mode derives a fresh session ([`from_agent`]) and local mode uses the set
+/// saved for the account, renewing it if it expired ([`from_saved`]).
 pub async fn resolve(
-    _app_handle: &AppHandle,
+    app_handle: &AppHandle,
     agent_manager: &AgentManager,
     account: &GamesAccount,
     steam_id: &str,
     manual: Option<SteamCookies>,
 ) -> AppResult<SteamCookies> {
-    // `sessionid` is just a CSRF double-submit token - Steam never checks it against anything
-    // server-side beyond "does this match the cookie" (see `generate_session_id`'s doc comment), so
-    // the frontend no longer collects one from the user. Every manually-supplied cookie set gets a
-    // freshly minted one here rather than trusting whatever (if anything) the caller sent.
-    let manual = manual.map(|cookies| SteamCookies {
-        sid: generate_session_id(),
-        ..cookies
-    });
-
-    // Moonly Idle: manual cookies only. Automatic acquisition (hidden login webview / agent-session
-    // derivation) is a paid feature in Steam Game Idler and is not included here.
-    let _ = (agent_manager, account);
     match manual {
         Some(cookies) => {
+            // `sessionid` is just a CSRF double-submit token - Steam never checks it against
+            // anything server-side beyond "does this match the cookie" (see
+            // `generate_session_id`), so every manual set gets a freshly minted one.
+            let cookies = SteamCookies {
+                sid: generate_session_id(),
+                automatic: false,
+                ..cookies
+            };
             tracing::info!(steam_id, "steam community: using manually-supplied cookies");
             ensure_valid(steam_id, cookies).await
         }
-        None => Err(AppError::SteamCommunitySessionExpired(steam_id.to_string())),
+        None => match account {
+            GamesAccount::Agent { username } => from_agent(agent_manager, username).await,
+            GamesAccount::Local { .. } => from_saved(app_handle, steam_id).await,
+        },
     }
+}
+
+fn automatic_cookies(sls: String) -> SteamCookies {
+    SteamCookies {
+        sid: generate_session_id(),
+        sls,
+        sma: None,
+        automatic: true,
+    }
+}
+
+/// A fresh web session minted by the account's agent daemon from its refresh token. Always new,
+/// so it skips validation; a revoked refresh token fails here and the account's own re-sign-in
+/// flow takes over.
+async fn from_agent(agent_manager: &AgentManager, username: &str) -> AppResult<SteamCookies> {
+    let session = agent_manager.get_web_session(username).await?;
+    tracing::info!("steam community: derived a web session from the agent sign-in");
+    Ok(automatic_cookies(session.steam_login_secure))
+}
+
+/// The local account's saved cookie set, renewed when it no longer authenticates.
+///
+/// A set Moonly obtained itself is renewed silently from the sign-in window's profile
+/// (`steam_web_login::refresh_silently`) and saved again. A pasted set, or one whose long-lived
+/// Steam login is gone too, is cleared and reported expired so the frontend asks to sign in again.
+async fn from_saved(app_handle: &AppHandle, steam_id: &str) -> AppResult<SteamCookies> {
+    let Some(saved) = credentials::get(steam_id)? else {
+        return Err(AppError::SteamCommunityNotConnected(steam_id.to_string()));
+    };
+
+    match validate(steam_id, &saved).await? {
+        SessionStatus::Valid { .. } => Ok(saved),
+        SessionStatus::Inconclusive => Err(AppError::SteamCommunitySessionFailed(
+            "could not confirm Steam Community session validity".to_string(),
+        )),
+        SessionStatus::LoggedOut => {
+            if saved.automatic {
+                if let Some(renewed) = renew_local(app_handle, steam_id).await? {
+                    return Ok(renewed);
+                }
+            }
+            let _ = credentials::clear(steam_id);
+            tracing::info!(
+                steam_id,
+                "steam community: session expired and could not be renewed, saved credentials cleared"
+            );
+            Err(AppError::SteamCommunitySessionExpired(steam_id.to_string()))
+        }
+    }
+}
+
+/// Renews a local account's session with no window and saves it. `None` when Steam's long-lived
+/// login in the profile is gone too.
+async fn renew_local(app_handle: &AppHandle, steam_id: &str) -> AppResult<Option<SteamCookies>> {
+    let Some(sls) =
+        steam_web_login::refresh_silently(app_handle, steam_id, &steam_web_login::COMMUNITY)
+            .await?
+    else {
+        return Ok(None);
+    };
+    let renewed = automatic_cookies(sls);
+    if !matches!(
+        validate(steam_id, &renewed).await?,
+        SessionStatus::Valid { .. }
+    ) {
+        return Ok(None);
+    }
+    credentials::set(steam_id, &renewed)?;
+    tracing::info!(steam_id, "steam community: session renewed silently");
+    Ok(Some(renewed))
+}
+
+/// A replacement for a session that just stopped working mid-task (a farming cycle running for
+/// hours outlives one). Agent mode mints a new one; local mode renews silently. Never shows a
+/// window: `None` means the user has to sign in again.
+pub async fn renew(
+    app_handle: &AppHandle,
+    agent_manager: &AgentManager,
+    account: &GamesAccount,
+    steam_id: &str,
+) -> AppResult<Option<SteamCookies>> {
+    match account {
+        GamesAccount::Agent { username } => from_agent(agent_manager, username).await.map(Some),
+        GamesAccount::Local { .. } => renew_local(app_handle, steam_id).await,
+    }
+}
+
+/// Connects the account's Steam Community session with no copying or pasting, at the user's
+/// request. Agent mode derives one from the existing sign-in; local mode opens Steam's own login
+/// page in a Moonly window (skipped when the account is still signed in there) and saves the
+/// result in the OS credential store. Either way the session must authenticate and not be blocked
+/// by Family View before it counts as connected.
+pub async fn connect_automatically(
+    app_handle: &AppHandle,
+    agent_manager: &AgentManager,
+    account: &GamesAccount,
+    steam_id: &str,
+) -> AppResult<()> {
+    let cookies = match account {
+        GamesAccount::Agent { username } => from_agent(agent_manager, username).await?,
+        GamesAccount::Local { .. } => automatic_cookies(
+            steam_web_login::ensure_signed_in(app_handle, steam_id, &steam_web_login::COMMUNITY)
+                .await?,
+        ),
+    };
+
+    match validate(steam_id, &cookies).await? {
+        SessionStatus::Valid { .. } => {}
+        SessionStatus::LoggedOut => {
+            return Err(AppError::SteamCommunitySessionExpired(steam_id.to_string()))
+        }
+        SessionStatus::Inconclusive => {
+            return Err(AppError::SteamCommunitySessionFailed(
+                "could not confirm Steam Community session validity".to_string(),
+            ))
+        }
+    }
+    ensure_not_family_view_blocked(steam_id, &cookies).await?;
+
+    if matches!(account, GamesAccount::Local { .. }) {
+        credentials::set(steam_id, &cookies)?;
+    }
+    tracing::info!(steam_id, "steam community: connected automatically");
+    Ok(())
+}
+
+/// Removes every Steam web credential Moonly keeps for the account on this PC: the saved cookie
+/// set and the sign-in window's whole profile (store session included). An agent-mode account's
+/// own sign-in is left alone - it's removed by signing that account out.
+pub async fn forget(app_handle: &AppHandle, steam_id: &str) -> AppResult<()> {
+    credentials::clear(steam_id)?;
+    steam_web_login::forget_account(app_handle, steam_id).await
 }
 
 /// Whether a resolved cookie set still authenticates against Steam Community. Ported from `main`'s
@@ -222,27 +352,11 @@ pub async fn validate(steam_id: &str, cookies: &SteamCookies) -> AppResult<Sessi
     Ok(SessionStatus::Inconclusive)
 }
 
-/// Confirms `cookies` still authenticate before handing them back to a caller. Only the automatic/
-/// webview-acquired path (`!is_manual`) gets a silent retry on [`SessionStatus::LoggedOut`]:
-/// re-navigating the account's persisted webview profile (see [`acquire`]) picks up a refreshed
-/// cookie for free if the underlying browser-level Steam session is still alive, with no prompt
-/// unless it's genuinely dead too (in which case `acquire` shows its own real, visible login
-/// window, same as a first-time connect). A manually-pasted cookie set has no such session to
-/// refresh, so it goes straight to the expired outcome - mirrors `main`'s gamer-tier-only
-/// `autoRevalidateSteamCredentials` silent-retry, except the gate here is "was this cookie set
-/// resolved automatically" rather than a tier check, since only the automatic path ever has a live
-/// webview session to refresh (see `commands.rs`'s doc comment on why no Rust-side tier check
-/// exists at all).
-///
-/// On a definitive, unrecoverable [`SessionStatus::LoggedOut`], clears whatever manually-saved
-/// credentials exist for this account (`credentials::clear`) so the next connect attempt starts
-/// clean instead of silently re-trying the same dead cookies, and returns
-/// `AppError::SteamCommunitySessionExpired` so the frontend can prompt the user to reconnect rather
-/// than showing a generic error (see that error's doc comment).
-///
-/// The retry passes `force_relogin: true` to [`acquire`] - without it, `acquire`'s own cached-cookie
-/// short-circuit would just re-find the exact values [`validate`] already confirmed are dead
-/// (`extract_cookies` only checks presence, never server-side validity), making the retry a no-op.
+/// Confirms a manually-pasted cookie set still authenticates before handing it back. A pasted set
+/// has no session behind it to renew (unlike an automatic one, see [`from_saved`]), so a definitive
+/// [`SessionStatus::LoggedOut`] clears the saved credentials (so the next connect starts clean
+/// instead of retrying the same dead cookies) and returns `AppError::SteamCommunitySessionExpired`
+/// so the frontend asks the user to reconnect rather than showing a generic error.
 async fn ensure_valid(steam_id: &str, cookies: SteamCookies) -> AppResult<SteamCookies> {
     match validate(steam_id, &cookies).await? {
         SessionStatus::Valid { user } => {
