@@ -1,4 +1,4 @@
-//! Per-account free-games settings - just the gamer-tier-gated auto-redeem toggle. Persisted to
+//! Per-account free-games settings - just the auto-redeem toggle. Persisted to
 //! its own file in the same per-SteamID64 directory `achievement_unlocker::settings`/
 //! `card_farming::settings` use this same pattern for (own typed struct, own file, whole-struct
 //! get/set).
@@ -27,9 +27,8 @@ static WRITE_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FreeGamesSettings {
-    /// Gamer-tier-gated (no Rust-side enforcement): whether
-    /// `useFreeGamesWatcher.ts`'s background poll should automatically call `claim_free_game` for
-    /// this account whenever a new free game is discovered. For a CLI-mode account, turning this on
+    /// Whether `useAutoRedeemFreeGames.ts`'s background check should call `claim_free_game` for
+    /// this account whenever an unowned free game is listed. For a CLI-mode account, turning this on
     /// is also when the frontend calls `ensure_free_games_store_session` to establish (or refresh)
     /// this account's persisted Steam store session up front, rather than surprising the user with
     /// a login window during an unattended background poll later - see `free_games::commands`'s
@@ -41,6 +40,27 @@ fn settings_file_path(app_handle: &AppHandle, steam_id: &str) -> AppResult<PathB
     Ok(platform::cache_dir(app_handle)?
         .join(steam_id)
         .join(SETTINGS_FILE_NAME))
+}
+
+fn read_unlocked(app_handle: &AppHandle, steam_id: &str) -> AppResult<FreeGamesSettings> {
+    let path = settings_file_path(app_handle, steam_id)?;
+    if !path.exists() {
+        return Ok(FreeGamesSettings::default());
+    }
+    let contents =
+        fs::read_to_string(&path).map_err(|e| AppError::FreeGamesSettingsIo(e.to_string()))?;
+    match serde_json::from_str(&contents) {
+        Ok(settings) => Ok(settings),
+        Err(e) => {
+            tracing::warn!(steam_id, error = %e, "free games settings: file unreadable, using defaults");
+            Ok(FreeGamesSettings::default())
+        }
+    }
+}
+
+pub async fn get(app_handle: &AppHandle, steam_id: &str) -> AppResult<FreeGamesSettings> {
+    let _guard = WRITE_LOCK.lock().await;
+    read_unlocked(app_handle, steam_id)
 }
 
 fn write_unlocked(
