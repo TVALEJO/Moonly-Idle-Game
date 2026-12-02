@@ -83,18 +83,6 @@ jobs:
             throw "Tag v$tag does not match tauri.conf.json ($app) / package.json ($pkg)"
           }
 
-      # Created first, with notes generated from the merged PRs, so tauri-action uploads into it.
-      - name: Create release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release view $env:TAG *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $env:TAG --title "Moonly Idle $env:TAG" --generate-notes --verify-tag
-            if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
-          }
-
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -124,6 +112,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Uploads into a draft release: while it is a draft, GitHub's "latest" release (and so the
+      # updater's latest.json URL) keeps pointing at the previous version, so installed apps never
+      # see a release whose files are still being built.
       - name: Build, sign and upload
         uses: tauri-apps/tauri-action@v0
         env:
@@ -137,7 +128,21 @@ jobs:
         with:
           tagName: ${{ env.TAG }}
           releaseName: Moonly Idle ${{ env.TAG }}
-          releaseDraft: false
+          releaseDraft: true
           prerelease: false
           includeUpdaterJson: true
           args: --bundles nsis
+
+      # Everything is uploaded: add notes generated from the merged PRs and make it the latest
+      # release, which is when installed apps start updating.
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $notes = gh api "repos/$env:GITHUB_REPOSITORY/releases/generate-notes" -f tag_name=$env:TAG --jq .body
+          if ($LASTEXITCODE -ne 0) { throw "generating release notes failed" }
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+          gh release edit $env:TAG --draft=false --latest --title "Moonly Idle $env:TAG" --notes-file release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw "publishing the release failed" }
