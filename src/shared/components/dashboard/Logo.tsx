@@ -7,7 +7,7 @@ interface LogoProps {
   className?: string
 }
 
-// Moonly Idle's purple moon mark (`public/logo.png`, the same art as the app icon). `className` is
+// Moonly Idle's logo (`public/logo.png`, the same art as the app icon). `className` is
 // merged onto the default so call sites can adjust size or opacity.
 export const Logo = ({ width = 20, height = 20, className = '' }: LogoProps) => {
   return (
