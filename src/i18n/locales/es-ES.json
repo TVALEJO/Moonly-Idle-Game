@@ -3,6 +3,7 @@
     "actions": {
       "submit": "Enviar",
       "cancel": "Cancelar",
+      "close": "Cerrar",
       "tryAgain": "Inténtelo de nuevo",
       "continue": "Continuar",
       "refresh": "Actualizar",
@@ -16,14 +17,21 @@
       "done": "Hecho",
       "copy": "Copiar",
       "paste": "Pegar",
-      "add": "Añadir"
+      "add": "Añadir",
+      "ok": "Aceptar"
     },
     "gameCardMenu": {
       "startIdling": "Iniciar Cultivo",
       "stopIdling": "Detener Cultivo",
       "manageAchievements": "Gestionar Logros",
-      "viewOnSteam": "Ver en Steam"
+      "customOrder": "Orden personalizado y espera entre logros",
+      "viewOnSteam": "Ver en Steam",
+      "copyAppId": "Copiar App ID",
+      "appIdCopied": "App ID copiado",
+      "cardFarmingBlacklist": "Lista negra de farmeo de cromos",
+      "lists": "Listas"
     },
+    "copyFailed": "No se pudo copiar al portapapeles",
     "minutes": "minutos",
     "zeroUnlimitedHint": "0 = Sin límite",
     "errorBoundary": {
@@ -65,7 +73,11 @@
       "timeout": "Steam tardó demasiado en responder. Inténtalo de nuevo.",
       "sessionNotFound": "Tu sesión de Steam ya no está activa. Inicia sesión de nuevo.",
       "steamIdUnknown": "Tu ID de Steam aún no se ha resuelto. Inténtalo de nuevo en un momento.",
-      "steamNotRunning": "Steam no se está ejecutando. Por favor, inicia Steam e inténtalo de nuevo."
+      "steamNotRunning": "Steam no se está ejecutando. Por favor, inicia Steam e inténtalo de nuevo.",
+      "steamNotReady": "Steam está abierto, pero aún no ha iniciado sesión. Inicia sesión en Steam o espera a que termine de arrancar e inténtalo de nuevo.",
+      "steamClientOutdated": "Tu cliente de Steam está desactualizado. Reinicia Steam para que se actualice e inténtalo de nuevo.",
+      "gameNotOwned": "La cuenta de Steam iniciada en este PC no tiene este juego.",
+      "steamGameUnavailable": "Steam no pudo cargar este juego ahora mismo. Si es un juego compartido con Familias de Steam, puede que otra persona lo esté usando. Inténtalo de nuevo cuando termine."
     },
     "notifications": "Notificaciones",
     "menu": "Menú",
@@ -73,7 +85,9 @@
     "learnMore": "Aprende más",
     "status": {
       "saved": "Guardado con éxito",
-      "cleared": "Borrado"
+      "cleared": "Borrado",
+      "paused": "En pausa",
+      "running": "En marcha"
     },
     "steamWarning": {
       "title": "Aviso",
@@ -84,7 +98,9 @@
     },
     "tabs": {
       "allGames": "Todos los juegos",
-      "queue": "Cola"
+      "queue": "Cola",
+      "overview": "Resumen",
+      "details": "Detalles"
     },
     "sort": {
       "nameAsc": "Nombre (A-Z)",
@@ -109,8 +125,24 @@
       }
     }
   },
+  "versionPolicy": {
+    "outdated": {
+      "title": "Actualización recomendada",
+      "description": "Esta versión de Moonly Idle dejará de funcionar pronto. Actualiza ahora para seguir usándola sin interrupciones."
+    },
+    "unsupported": {
+      "title": "Actualización necesaria",
+      "description": "Esta versión de Moonly Idle ya no es compatible. Actualiza a la última versión para seguir usando la aplicación."
+    },
+    "currentVersion": "Tu versión: {{version}}",
+    "installUpdate": "Instalar actualización",
+    "downloadUpdate": "Descargar actualización",
+    "remindLater": "Recordármelo más tarde"
+  },
   "update": {
-    "downloading": "Descargando actualización..."
+    "downloading": "Descargando actualización...",
+    "failed": "No se pudo completar la actualización. Comprueba tu conexión a internet e inténtalo de nuevo.",
+    "continueWithoutUpdating": "Continuar sin actualizar"
   },
   "toast": {
     "checkUpdate": {
@@ -120,6 +152,21 @@
   },
   "notifications": {
     "markAllRead": "Marcar todo como leído",
+    "unread": "Sin leer",
+    "read": "Leídas",
+    "open": "Abrir",
+    "caughtUp": "Estás al día",
+    "caughtUpDescription": "No hay nada nuevo. Las notificaciones anteriores están en Leídas.",
+    "noneRead": "No hay notificaciones leídas",
+    "noneReadDescription": "Aquí aparecerán las notificaciones que ya hayas leído.",
+    "types": {
+      "update": "Actualización",
+      "issue": "Problema conocido",
+      "giveaway": "Sorteo",
+      "testing": "Pruebas",
+      "news": "Noticias",
+      "announcement": "Anuncio"
+    },
     "empty": "Sin notificaciones todavía"
   },
   "menu": {
@@ -140,15 +187,20 @@
     "show": "Mostrar",
     "recenter": "Restablecer posición de Windows",
     "update": "Buscar actualizaciones..",
-    "quit": "Salir"
+    "quit": "Salir",
+    "noUpdates": "No hay actualizaciones disponibles"
   },
   "auth": {
     "landing": {
+      "heading": "Iniciar sesión",
+      "subtitle": "Elige cómo quieres conectarte. Podrás añadir más cuentas después.",
       "agentButton": "Iniciar sesión en Steam",
+      "localButton": "Inicio de sesión local",
       "localAlreadySignedIn": "Ya hay una cuenta de cliente de Steam local iniciada; solo se puede iniciar sesión una cuenta a la vez.",
       "acknowledge": "Al hacer clic en \"Continuar\", aceptas los <0>Términos de Servicio</0> y reconoces que has leído nuestra <1>Política de privacidad</1>."
     },
     "signIn": {
+      "title": "Iniciar sesión con Steam",
       "usernameLabel": "Nombre de usuario",
       "usernamePlaceholder": "Introduce tu nombre de usuario de Steam",
       "passwordLabel": "Contraseña",
@@ -167,7 +219,11 @@
         "submitButton": "Verificar"
       },
       "qrCode": {
-        "instructions": "Utiliza la aplicación Steam Móvil para iniciar sesión mediante código QR."
+        "scanLabel": "O escanéalo con tu móvil",
+        "instructions": "Utiliza la aplicación Steam Móvil para iniciar sesión mediante código QR.",
+        "scanned": "Apruébalo en la aplicación Steam Móvil.",
+        "approved": "Aprobado. Iniciando sesión...",
+        "newCode": "Usar un código nuevo"
       },
       "errors": {
         "title": "No es posible iniciar sesión",
@@ -178,6 +234,10 @@
     },
     "localSignIn": {
       "title": "Selecciona una cuenta",
+      "continueAs": "Continuar como {{name}}",
+      "restartNotice": "Steam se reiniciará y cambiará a {{name}}.",
+      "mostRecent": "Última sesión iniciada en este PC",
+      "lastUsed": "Último uso: {{when}}",
       "noAccounts": "No se encontraron cuentas de Steam en este dispositivo. Inicia sesión en el cliente de Steam al menos una vez y luego actualiza la página.",
       "errors": {
         "steamNotFound": "No se pudo encontrar una instalación local de Steam.",
@@ -221,7 +281,15 @@
           "modalTitle": "Iniciaste sesión en otro dispositivo",
           "modalDescription": "Se ha iniciado sesión en {{account}} desde otro dispositivo, por lo que su automatización se ha pausado. Inicie sesión de nuevo para continuar.",
           "reconnect": "Reconectar",
-          "useDifferentMethod": "Utilice un método de inicio de sesión diferente"
+          "sessionReplacedExplainer": "Suele ocurrir cuando otra copia de Moonly Idle, o una herramienta similar, inicia sesión en esta cuenta. Si reconectas aquí, se cerrará esa otra sesión.",
+          "useDifferentMethod": "Utilice un método de inicio de sesión diferente",
+          "sessionEnded": {
+            "badge": "Hay que iniciar sesión",
+            "modalTitle": "Steam cerró esta sesión",
+            "modalDescription": "Steam cerró la sesión de {{account}}, así que se ha detenido todo lo que estaba en marcha en ella. Vuelve a iniciar sesión para continuar.",
+            "explainer": "Puede ocurrir después de cambiar tu contraseña de Steam o de cerrar sesión en todos los dispositivos.",
+            "signInAgain": "Volver a iniciar sesión"
+          }
         }
       }
     },
@@ -234,7 +302,9 @@
         "playtimeDesc": "Tiempo Jugado (Más-Menos)",
         "playtimeAsc": "Tiempo Jugado (Menos-Más)",
         "recentlyPlayedDesc": "Jugados recientemente (más recientes primero)",
-        "recentlyPlayedAsc": "Jugados recientemente (más antiguos primero)"
+        "recentlyPlayedAsc": "Jugados recientemente (más antiguos primero)",
+        "achievementsDesc": "Progreso (de mayor a menor)",
+        "achievementsAsc": "Progreso (de menor a mayor)"
       },
       "empty": {
         "title": "No se encontraron juegos",
@@ -259,11 +329,22 @@
         "newGamesMore": "{{names}} y {{count}} más"
       }
     },
+    "playingElsewhere": {
+      "title": "En pausa mientras juegas",
+      "description": "Esta cuenta está jugando en otra sesión de Steam, así que el farmeo y la automatización están en pausa. Todo se reanuda solo alrededor de un minuto después de que esa sesión deje de jugar.",
+      "descriptionWithGame": "Esta cuenta está jugando a {{game}} en otra sesión de Steam, así que el farmeo y la automatización están en pausa. Todo se reanuda solo alrededor de un minuto después de que esa sesión deje de jugar."
+    },
     "idling": {
       "stopAll": "Detener todo",
       "sections": {
         "manual": "Ralentí manual",
         "other": "Otros"
+      },
+      "empty": {
+        "title": "Ahora mismo no se está farmeando nada.",
+        "description": "Ve a la página Juegos, pasa el cursor sobre un juego y pulsa el botón de reproducir. Aparecerá aquí mientras se farmea.",
+        "browseGames": "Ver tus juegos",
+        "setUpAutoIdle": "Configurar el farmeo automático"
       },
       "errors": {
         "startFailed": "No se ha podido iniciar el farmeo de este juego.",
@@ -352,7 +433,29 @@
       "noDescription": "Sin descripción",
       "protectedTooltip": "Establecido por el servidor del juego y no puede ser cambiado por los clientes.",
       "edited": "Editado",
+      "pendingChanges_one": "{{count}} cambio",
+      "pendingChanges_other": "{{count}} cambios",
+      "incrementOnly": "Solo aumenta",
       "incrementOnlyTooltip": "Esta estadística solo puede aumentar, nunca disminuir.",
+      "sets": {
+        "baseGame": "Juego base",
+        "dlc": "DLC",
+        "notOwned": "No lo tienes"
+      },
+      "archived": {
+        "badge": "Archivado"
+      },
+      "views": {
+        "all": "Todos los logros"
+      },
+      "filters": {
+        "all": "Todos",
+        "locked": "Bloqueados",
+        "unlocked": "Desbloqueados"
+      },
+      "selection": {
+        "selectAll": "Seleccionar todo"
+      },
       "sort": {
         "percent": "% de desbloqueo global",
         "unlocked": "Desbloqueado primero",
@@ -443,6 +546,14 @@
         "title": "¿Estás cultivando varios juegos a la vez?",
         "description": "Jugar varias partidas a la vez puede ralentizar la obtención de cartas por partida. Si no ves que aparezcan cartas durante un tiempo, prueba a desactivar esta opción."
       },
+      "presenceNotice": {
+        "title": "Antes de empezar",
+        "description": "Tu estado es En línea, así que tus amigos pueden recibir un aviso cada vez que el farmeo de cromos inicie un juego. Te recomendamos cambiarlo a Desconectado.",
+        "stayOnline": "Seguir en línea y empezar",
+        "appearOffline": "Aparecer desconectado y empezar",
+        "dontShowAgain": "No volver a mostrar",
+        "offlineFailed": "No se pudo cambiar tu estado. El farmeo empezó con tu estado actual."
+      },
       "confirmClearBlacklist": {
         "title": "¿Eliminar la lista negra de granjas de tarjetas?",
         "description": "Esto eliminará todos los {{count}} juegos de la lista negra de Cultivo de cartas."
@@ -460,8 +571,13 @@
         "title": "No te quedan más cromos por obtener",
         "description": "En todos los juegos que poseo, las cartas que se pueden obtener mediante cultivo ya se han conseguido todas o no hay ninguna disponible en este momento."
       },
+      "whitelistEmpty": {
+        "title": "No hay juegos en la lista blanca",
+        "description": "Añade juegos desde la pestaña Juegos con drops para farmear solo esos. Déjala vacía para farmear todos los juegos con drops."
+      },
       "blacklistEmpty": {
-        "title": "No hay juegos en la lista negra"
+        "title": "No hay juegos en la lista negra",
+        "description": "Añade juegos desde la pestaña Juegos con drops para no farmearlos nunca. Déjala vacía para farmear todos los juegos con drops."
       },
       "progress": {
         "activeTitleReadyFarm": "Cultivando ({{count}})",
@@ -473,6 +589,10 @@
         "completedRefundWindow": "Todavía dentro del plazo de reembolso (se puede volver a cultivar {{date}})",
         "completedSkippedUnplayed": "Eliminado de la lista blanca: no tiene tiempo de reproducción registrado",
         "completedSkippedPlayed": "Eliminado de la lista blanca: ya tiene tiempo de juego",
+        "droppedThisSession": "Obtenidos en esta sesión",
+        "stillToDrop": "Por obtener",
+        "cardsProgress": "{{done}} de {{total}} cromos",
+        "nextDropCheck": "Próxima comprobación de drops",
         "dropsRemaining_one": "{{count}} drop restante",
         "dropsRemaining_other": "{{count}} drops restantes"
       },
@@ -481,6 +601,7 @@
         "sessionFailed": "No se pudo conectar con Steam Community. Vuelve a conectar con Steam o, si pegaste cookies, revísalas.",
         "sessionExpired": "Tu sesión de Steam caducó y no se pudo renovar automáticamente. Vuelve a conectar para continuar.",
         "scrapeFailed": "No pude comprobar en Steam si había novedades sobre cartas coleccionables en este momento.",
+        "familyViewRestricted": "La Vista familiar está activada en tu cuenta de Steam. Desactívala e inténtalo de nuevo.",
         "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
       },
       "settings": {
@@ -557,8 +678,56 @@
         }
       },
       "order": {
+        "unlocksAt": "Se desbloquea a las",
+        "rightAway": "Al instante",
+        "timeRange": "{{from}} – {{to}}",
+        "timeline": {
+          "start": "El desbloqueador inicia este juego",
+          "end": "El desbloqueador terminó el juego"
+        },
+        "wait": {
+          "firstNone": "Desbloquear nada más iniciar el juego",
+          "firstSet": "Esperar {{duration}} desde que inicia el juego",
+          "random": "Espera aleatoria",
+          "randomRange": "Espera aleatoria · {{min}}–{{max}} min",
+          "none": "Sin espera",
+          "set": "Esperar {{duration}}",
+          "firstHeading": "Espera antes del primer desbloqueo",
+          "heading": "Espera antes de desbloquear <name>{{name}}</name>",
+          "randomPreset": "Aleatoria",
+          "custom": "Personalizada",
+          "hours": "Horas",
+          "hoursUnit": "h",
+          "minutesUnit": "m"
+        },
+        "duration": {
+          "days": "{{d}}d",
+          "daysHours": "{{d}}d {{h}}h",
+          "hours": "{{h}}h",
+          "hoursMinutes": "{{h}}h {{m}}m",
+          "minutes": "{{m}} min",
+          "minutesSeconds": "{{m}}m {{s}}s",
+          "seconds": "{{s}}s"
+        },
+        "summary": {
+          "unlocking": "Se desbloquearán {{included}} de {{total}}",
+          "finishes": "tardará alrededor de <time>{{duration}}</time>",
+          "finishesRange": "tardará entre <time>{{from}}</time> y <time>{{to}}</time>"
+        },
         "reset": "Reiniciar",
         "skipped": "Saltado",
+        "protectedSection": {
+          "title": "Logros protegidos"
+        },
+        "unownedDlcSection": {
+          "title": "De DLC que no tienes"
+        },
+        "archivedSection": {
+          "title": "Logros archivados"
+        },
+        "protectedAlert": {
+          "description": "El desbloqueador se salta los juegos con algún logro protegido, así que este orden no se usará."
+        },
         "empty": {
           "title": "Ya no queda nada por pedir",
           "description": "Este juego no tiene logros restantes por desbloquear."
@@ -580,6 +749,10 @@
         "scanningCount": "{{checked}} De {{total}} verificado",
         "starting": "Iniciando…",
         "waitingForSchedule": "Esperando la ventana de desbloqueo programada",
+        "waitingForSteam": "Esperando a Steam",
+        "waitingGames_one": "{{games}} sigue en la cola y se volverá a comprobar.",
+        "waitingGames_other": "{{games}} siguen en la cola y se volverán a comprobar.",
+        "retryingIn": "Nueva comprobación en {{time}}",
         "currentGame": "Juego actual",
         "upNext": "A continuación",
         "completedCount": "{{unlocked}}/{{total}} desbloqueado",
@@ -587,6 +760,10 @@
         "completedMaxPlaytimeWithCount": "{{unlocked}}/{{total}} Desbloqueado (tiempo de juego máximo alcanzado)",
         "completedMaxPlaytime": "Tiempo máximo de juego alcanzado",
         "completedNothingToUnlock": "No queda nada por desbloquear",
+        "unlockedThisSession": "Desbloqueados en esta sesión",
+        "stillToUnlock": "Por desbloquear",
+        "achievementsProgress": "{{done}} de {{total}} logros",
+        "nextAchievement": "Próximo logro",
         "remaining_one": "{{count}} logro restante",
         "remaining_other": "{{count}} logros restantes"
       },
@@ -594,7 +771,8 @@
         "title": "No se ha podido actualizar el desbloqueador de logros",
         "queueCacheIoFailed": "No se pudo leer ni escribir en la cola de desbloqueo de logros.",
         "settingsIoFailed": "No se ha podido leer o guardar la configuración del desbloqueador de logros.",
-        "orderIoFailed": "No pude leer ni escribir el orden de los logros de este juego."
+        "orderIoFailed": "No pude leer ni escribir el orden de los logros de este juego.",
+        "libraryRunInProgress": "No se puede iniciar mientras se bloquean o desbloquean los logros de todos los juegos desde los ajustes de Depurar. Inténtalo de nuevo cuando termine."
       }
     },
     "autoIdle": {
@@ -612,18 +790,28 @@
       }
     },
     "inventoryManager": {
+      "fetchPrice": "Obtener precio de mercado",
       "fetchingPrice": "Obteniendo Precio…",
+      "priceLabel": "Precio del artículo",
+      "unlockHint": "Haz clic para desbloquearlo y ponerlo a la venta",
       "badgeLevel": "Nivel de insignia {{level}}",
       "noBadge": "Sin insignia fabricada",
       "actions": {
         "listSelected": "Lista seleccionada ({{count}})",
+        "sellAll": "Vender todo ({{count}})",
         "removeListings": "Eliminar listados",
+        "lockItem": "Bloquear este artículo para que nunca se ponga a la venta automáticamente",
+        "listOne": "Vender",
         "cardExchange": "Ver en SteamCardExchange"
       },
       "confirm": {
         "listSelected": {
           "title": "¿Mostrar {{count}} elementos seleccionados?",
           "description": "Esto mostrará todos los artículos seleccionados con su precio correspondiente. Tiempo estimado: {{time}}. Deje la aplicación en ejecución hasta que finalice el proceso."
+        },
+        "sellAll": {
+          "title": "¿Poner a la venta todos los artículos visibles?",
+          "description": "Se obtendrá el precio de mercado y se pondrán a la venta hasta {{count}} artículos de los que se muestran ahora, según la preferencia y los límites de precio de los ajustes de tu inventario. Tiempo estimado: {{time}}. Deja la aplicación abierta hasta que termine el proceso."
         },
         "removeListings": {
           "title": "¿Eliminar todos los anuncios activos?",
@@ -640,7 +828,8 @@
         "sale": "En oferta",
         "dupes": "Duplicados",
         "badge": "Tiene insignia",
-        "locked": "Bloqueado"
+        "locked": "Bloqueado",
+        "selected": "Seleccionados"
       },
       "sort": {
         "label": "Ordenar por",
@@ -650,7 +839,8 @@
       },
       "empty": {
         "title": "Ítems no encontrados",
-        "description": "No se encontraron artículos comercializables que coincidan con la búsqueda y los filtros actuales."
+        "description": "No se encontraron artículos comercializables que coincidan con la búsqueda y los filtros actuales.",
+        "noItemsDescription": "Aún no tienes artículos que se puedan vender en el Mercado de Steam. Los cromos que farmees aparecerán aquí."
       },
       "priceData": {
         "sellOrders": "Órdenes de venta",
@@ -663,6 +853,7 @@
         },
         "pricePreference": {
           "title": "Precio predeterminado",
+          "description": "Qué precio usar al poner a la venta varios artículos a la vez.",
           "options": {
             "highestBuyOrder": "Orden de compra más alta",
             "lowestSellOrder": "Orden de venta más baja"
@@ -673,9 +864,11 @@
           "description": "Agrega {{value}} a cada precio de lista, ya sea que se complete automáticamente o se ingrese manualmente."
         },
         "sellLimit": {
+          "title": "Límite de precio",
           "description": "Solo poner a la venta artículos con un precio entre {{min}} y {{max}}."
         },
         "sellDelay": {
+          "title": "Espera entre ventas",
           "description": "Espere {{value}} segundos entre cada elemento listado para evitar la limitación de velocidad."
         }
       },
@@ -683,14 +876,18 @@
         "noListings": "No tienes anuncios activos en el mercado.",
         "removedListings": "Se eliminaron {{count}} de {{total}} anuncios",
         "removeFailed": "No se pudo eliminar ningún anuncio.",
+        "noneEligible": "Ningún artículo se podía poner a la venta. Revisa los límites de precio en los ajustes de tu inventario.",
         "priceFetchCooldown": "Por favor, espere {{seconds}} segundos antes de obtener más precios de artículos",
         "itemLocked": "Este artículo está bloqueado y no se puede publicar.",
+        "priceOutOfRange": "{{price}} está fuera del límite de precio que configuraste ({{min}}-{{max}}).",
         "listed_one": "{{count}} artículo listado",
         "listed_other": "{{count}} artículos listados",
         "listFailed_one": "{{count}} artículo no pudo ser listado",
         "listFailed_other": "{{count}} artículos no pudieron ser listados",
         "skippedLocked_one": "Se ha omitido {{count}} artículo bloqueado",
-        "skippedLocked_other": "Se han omitido {{count}} artículos bloqueados"
+        "skippedLocked_other": "Se han omitido {{count}} artículos bloqueados",
+        "skippedOutOfRange_one": "Se ha omitido {{count}} artículo fuera de tu límite de precio",
+        "skippedOutOfRange_other": "Se han omitido {{count}} artículos fuera de tu límite de precio"
       },
       "errors": {
         "title": "No se pudo actualizar su inventario",
@@ -722,13 +919,16 @@
           "description": "Actualiza periódicamente tu estado en Steam para que no aparezcas ausente mientras estás inactivo."
         },
         "runAtStartup": {
-          "label": "Ejecutar al iniciar"
+          "label": "Ejecutar al iniciar",
+          "description": "Abre Moonly Idle automáticamente al iniciar sesión en tu ordenador."
         },
         "startMinimized": {
-          "label": "Iniciar minimizado"
+          "label": "Iniciar minimizado",
+          "description": "Inicia Moonly Idle en segundo plano, sin abrir su ventana."
         },
         "closeToTray": {
-          "label": "Cerrar en la bandeja"
+          "label": "Cerrar en la bandeja",
+          "description": "Mantén Moonly Idle funcionando en segundo plano al cerrar la ventana."
         },
         "autoUpdateGamesList": {
           "label": "Actualizar la lista de juegos automáticamente",
@@ -833,6 +1033,12 @@
           "label": "Desactivar sugerencias",
           "description": "Ocultar las sugerencias emergentes en toda la aplicación."
         },
+        "gameCardStyle": {
+          "label": "Estilo de las tarjetas de juego",
+          "description": "Elige la forma de las tarjetas en tus listas de juegos.",
+          "cover": "Portada",
+          "banner": "Banner"
+        },
         "errors": {
           "backgroundInvalid": "No se pudo usar esa imagen. Elige un archivo PNG, JPEG, WebP o GIF de 15 MB o menos.",
           "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
@@ -905,6 +1111,10 @@
         "toggleSettings": "Mostrar u ocultar configuración",
         "toggleSidebar": "Ocultar/mostrar barra lateral"
       },
+      "help": {
+        "title": "Ayuda",
+        "troubleshooting": "Solución de problemas"
+      },
       "debug": {
         "title": "Depurar",
         "system": {
@@ -937,8 +1147,28 @@
           "confirmTitle": "¿Borrar todos los datos locales?",
           "confirmDescription": "Cierra la sesión de todas las cuentas, detiene cualquier automatización en ejecución, borra los registros y elimina los datos de las aplicaciones almacenados localmente en este dispositivo (búsquedas recientes, bloqueos de inventario, etc.). Esta acción es irreversible."
         },
+        "lockAllAchievements": {
+          "button": "Bloquear los logros de todas las apps",
+          "confirmTitle": "¿Bloquear todos los logros de todas las apps?",
+          "confirmDescription": "Bloquea todos los logros de todas las apps de esta cuenta (juegos, mods, herramientas y más). Puede tardar varios minutos, o incluso horas si la biblioteca es grande, y no se puede deshacer.",
+          "success": "Se bloquearon {{achievements}} logros en {{games}} apps",
+          "partial": "Se bloquearon {{achievements}} logros en {{games}} apps. No se pudieron actualizar {{failed}} apps; consulta el registro para ver los detalles."
+        },
+        "allAchievementsRun": {
+          "running": "Recorriendo tu biblioteca. Deja la aplicación abierta hasta que termine.",
+          "progress": "{{completed}} de {{total}} apps listas · {{achievements}} logros cambiados. Deja la aplicación abierta hasta que termine."
+        },
+        "unlockAllAchievements": {
+          "button": "Desbloquear los logros de todas las apps",
+          "confirmTitle": "¿Desbloquear todos los logros de todas las apps?",
+          "confirmDescription": "Desbloquea todos los logros de todas las apps de esta cuenta (juegos, mods, herramientas y más). Puede tardar varios minutos, o incluso horas si la biblioteca es grande.",
+          "success": "Se desbloquearon {{achievements}} logros en {{games}} apps",
+          "partial": "Se desbloquearon {{achievements}} logros en {{games}} apps. No se pudieron actualizar {{failed}} apps; consulta el registro para ver los detalles."
+        },
         "errors": {
-          "logIoFailed": "No se pudo leer ni escribir el archivo de registro."
+          "logIoFailed": "No se pudo leer ni escribir el archivo de registro.",
+          "achievementUnlockerRunning": "Detén primero el desbloqueador de logros: desharía los cambios o actuaría sobre los mismos logros.",
+          "libraryRunInProgress": "Ya se están bloqueando o desbloqueando los logros de todos los juegos. Espera a que termine."
         }
       },
       "footer": {
@@ -949,6 +1179,7 @@
         "title": "No se ha podido cargar la configuración",
         "ioFailed": "No se pudo leer ni escribir el archivo de configuración.",
         "apiKeyInvalid": "Steam rechazó esa clave API. Revísala y vuelve a intentarlo.",
+        "credentialStoreFailed": "No se pudo acceder al almacén seguro de credenciales de tu sistema para guardar la clave de API.",
         "generic": "Se produjo un error al actualizar la configuración. Inténtalo de nuevo. ({{code}})"
       }
     }
